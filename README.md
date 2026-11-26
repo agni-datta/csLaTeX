@@ -21,7 +21,7 @@ LaTeX packages for mathematics, theoretical computer science, cryptography and t
 | [csdeferproofs](csdeferproofs/README.md)    | 3.0.2   | Inline proofs or proofs deferred to an appendix.                     |
 | [csextras](csextras/README.md)              | 2.0     | Optional tables, diagrams, lists, bibliography and other utilities.  |
 | [cslecture](cslecture/README.md)            | 4.0.1   | Individual lectures, course books and scribe notes.                  |
-| [cspresentation](cspresentations/README.md) | 4.0.0   | Flat Nord Beamer theme with Inter text and sans-serif mathematics.   |
+| [cspresentation](cspresentations/README.md) | 4.1.0   | Flat Nord Beamer themes with sans-serif text and mathematics.           |
 | [csresume](csresume/README.md)              | 5.14.1  | Academic CVs and résumés.                                            |
 | [csthm](csthm/README.md)                    | 4.2.1   | Theorem and proof environments.                                      |
 | [cswhitepaper](cswhitepaper/README.md)      | 5.2     | Technical reports and author annotations.                            |

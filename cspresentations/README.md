@@ -3,14 +3,14 @@ title: README
 aliases: README
 linter-yaml-title-alias: README
 date created: Monday, October 12th 2026, 12:22:57 am
-date modified: 2026-11-25
+date modified: 2026-11-26
 ---
 
 <!-- @format -->
 
-## cspresentation 4.0.0
+## cspresentation 4.1.0
 
-A flat Nord light theme for Beamer. Slides use a Snow Storm background, Polar Night text, and restrained Frost accents. Titles, theorem statements, and blocks use typography and spacing for hierarchy. The footer shows the frame number.
+A flat Nord theme for Beamer. Select `dark` for Polar Night slides with Beamer’s native sans-serif text, Computer Modern Sans mathematics, and full-width Frost rules below titles. The default uses Snow Storm slides with Inter. Blocks use typography and spacing for hierarchy, and the footer shows the frame number.
 
 ### Quick start
 
@@ -18,7 +18,7 @@ Copy `cspresentation.sty` beside the deck or install it in a personal TEXMF tree
 
 ```latex
 \documentclass[aspectratio=169,t]{beamer}
-\usepackage{cspresentation}
+\usepackage[dark]{cspresentation}
 
 \title{Random Walks on Finite Graphs}
 \subtitle{Stationarity and mixing}
@@ -42,14 +42,20 @@ Copy `cspresentation.sty` beside the deck or install it in a personal TEXMF tree
 \end{document}
 ```
 
-Use `latexmk -lualatex slides.tex` for the OpenType build. XeLaTeX and pdfLaTeX are also supported.
+Use `latexmk -pdf slides.tex` for the example. In the dark theme, pdfLaTeX uses Computer Modern Sans for text, while LuaLaTeX and XeLaTeX use Latin Modern Sans. The `sansmathfonts` package supplies the math fonts for all three engines.
+
+Omit `dark` to use Inter. Use `latexmk -lualatex slides.tex` for the OpenType build. XeLaTeX and pdfLaTeX are also supported.
 
 - LuaLaTeX and XeLaTeX use the Inter OpenType faces, with regular and semibold text weights. Inter also supplies ordinary mathematical letters and numerals. Fira Math supplies operators, extensible delimiters, and the other mathematical glyphs. Install Beamer, PGF/TikZ, Inter, Fira Math, `fontspec`, and `unicode-math` through your TeX distribution. [Fira Math](https://firamath.github.io/)
 - pdfLaTeX uses the Type 1 Inter faces and the math fonts provided by `sansmathfonts`. Install Beamer, PGF/TikZ, `inter`, and `sansmathfonts` through your TeX distribution.
 
+### Presenter notes
+
+Add `notes` to the package options to build a presenter PDF with each slide on the left and its Beamer `\note{...}` text on the right. Omit `notes` for the audience PDF. To select notes at build time, pass `-usepretex='\PassOptionsToPackage{notes}{cspresentation}'` to latexmk.
+
 ### Palette
 
-The theme defines all 16 Nord colors for use with `xcolor` and TikZ. Text accents blend the corresponding Frost or Aurora color with Polar Night for legibility on Snow Storm. [Nord palette](https://www.nordtheme.com/docs/colors-and-palettes/)
+The theme defines all 16 Nord colors for use with `xcolor` and TikZ. Use `nordForeground`, `nordBackground`, `nordMuted`, `nordAccent`, `nordRule`, `nordAlert`, `nordPositive`, and `nordCaution` for colors that follow the selected theme. [Nord palette](https://www.nordtheme.com/docs/colors-and-palettes/)
 
 | Family      | Color names                                                      |
 | ----------- | ---------------------------------------------------------------- |
@@ -66,7 +72,7 @@ The theme defines all 16 Nord colors for use with `xcolor` and TikZ. Text accent
 | `\slidegood{text}`, `\bad{text}`, `\warn{text}` | Green, red, and orange accents                                                     |
 | `\code{text}`                                   | Inline monospace text                                                              |
 | `\citeref{text}`                                | Small, muted reference in brackets                                                 |
-| `\slidesource{text}`                            | Unnumbered attribution below the body of the current frame                         |
+| `\slidesource{text}`, `\slidesource*{text}`      | Unnumbered attribution, with the star omitting the “Source:” label                 |
 | `\reveal{2-}{text}`                             | Accent text visible from overlay 2 onward, with space reserved on earlier overlays |
 | `\csrule`                                       | Thin Frost rule across the current line width                                      |
 

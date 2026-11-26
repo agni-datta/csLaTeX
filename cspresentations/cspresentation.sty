@@ -4,7 +4,7 @@
 % Author: Agni Datta | https://github.com/agni-datta/csLaTeX
 % License: LaTeX Project Public License v1.3c
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{cspresentation}[2026/11/25 v4.0.0 Nord Beamer theme]
+\ProvidesPackage{cspresentation}[2026/11/26 v4.1.0 Nord Beamer theme]
 
 \@ifclassloaded{beamer}{}{%
     \PackageError{cspresentation}{The beamer document class is required}%
@@ -12,56 +12,65 @@
     \endinput
 }
 
+\newif\ifcspr@dark
+\newif\ifcspr@notes
+\DeclareOption{dark}{\cspr@darktrue}
+\DeclareOption{notes}{\cspr@notestrue}
+\ProcessOptions\relax
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Fonts
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\RequirePackage{iftex}
-\usefonttheme{professionalfonts}
-\ifPDFTeX
+\ifcspr@dark
     \RequirePackage[onlymath]{sansmathfonts}
-    \RequirePackage[sfdefault,semibold,proportional,math]{inter}
 \else
-    \RequirePackage{fontspec}
-    \defaultfontfeatures[Inter]{
-        Extension=.otf,
-        UprightFont=*-Regular,
-        ItalicFont=*-Italic,
-        BoldFont=*-SemiBold,
-        BoldItalicFont=*-SemiBoldItalic,
-        Ligatures=TeX
-    }
-    \setmainfont{Inter}
-    \setsansfont{Inter}
+    \RequirePackage{iftex}
+    \usefonttheme{professionalfonts}
+    \ifPDFTeX
+        \RequirePackage[onlymath]{sansmathfonts}
+        \RequirePackage[sfdefault,semibold,proportional,math]{inter}
+    \else
+        \RequirePackage{fontspec}
+        \defaultfontfeatures[Inter]{
+            Extension=.otf,
+            UprightFont=*-Regular,
+            ItalicFont=*-Italic,
+            BoldFont=*-SemiBold,
+            BoldItalicFont=*-SemiBoldItalic,
+            Ligatures=TeX
+        }
+        \setmainfont{Inter}
+        \setsansfont{Inter}
 
-    \RequirePackage{unicode-math}
-    % Use a full OpenType math font for symbols and stretchy delimiters.
-    % Inter supplies the upright and italic letters and numerals.
-    \setmathfont{FiraMath-Regular.otf}[
-        Scale=MatchLowercase,
-        BoldFont=FiraMath-Regular.otf,
-        BoldFeatures={FakeBold=1.35}
-    ]
-    \setmathfont{Inter-Regular.otf}[
-        range=up/{Latin,latin,Greek,greek,num},
-        BoldFont=Inter-SemiBold.otf,
-        Script=Default
-    ]
-    \setmathfont{Inter-Italic.otf}[
-        range=it/{Latin,latin,Greek,greek},
-        BoldFont=Inter-SemiBoldItalic.otf,
-        Script=Default
-    ]
-    \setmathfont{Inter-SemiBold.otf}[
-        range=bfup/{Latin,latin,Greek,greek,num},
-        BoldFont=Inter-SemiBold.otf,
-        Script=Default
-    ]
-    \setmathfont{Inter-SemiBoldItalic.otf}[
-        range=bfit/{Latin,latin,Greek,greek},
-        BoldFont=Inter-SemiBoldItalic.otf,
-        Script=Default
-    ]
+        \RequirePackage{unicode-math}
+        % Fira Math supplies operators and delimiters. Inter supplies letters and numerals.
+        \setmathfont{FiraMath-Regular.otf}[
+            Scale=MatchLowercase,
+            BoldFont=FiraMath-Regular.otf,
+            BoldFeatures={FakeBold=1.35}
+        ]
+        \setmathfont{Inter-Regular.otf}[
+            range=up/{Latin,latin,Greek,greek,num},
+            BoldFont=Inter-SemiBold.otf,
+            Script=Default
+        ]
+        \setmathfont{Inter-Italic.otf}[
+            range=it/{Latin,latin,Greek,greek},
+            BoldFont=Inter-SemiBoldItalic.otf,
+            Script=Default
+        ]
+        \setmathfont{Inter-SemiBold.otf}[
+            range=bfup/{Latin,latin,Greek,greek,num},
+            BoldFont=Inter-SemiBold.otf,
+            Script=Default
+        ]
+        \setmathfont{Inter-SemiBoldItalic.otf}[
+            range=bfit/{Latin,latin,Greek,greek},
+            BoldFont=Inter-SemiBoldItalic.otf,
+            Script=Default
+        ]
+    \fi
 \fi
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -102,28 +111,44 @@
 \colorlet{NordGreen}{nordGreen}
 \colorlet{NordPurple}{nordPurple}
 
-% Blend with Polar Night so small accent text remains legible on Snow Storm.
-\colorlet{cspr@accent}{nordFrost3!58!nordDark0}
-\colorlet{cspr@alert}{nordRed!60!nordDark0}
-\colorlet{cspr@positive}{nordGreen!40!nordDark0}
-\colorlet{cspr@caution}{nordOrange!45!nordDark0}
+\ifcspr@dark
+    \colorlet{nordBackground}{nordDark0}
+    \colorlet{nordForeground}{nordSnow2}
+    \colorlet{nordMuted}{nordSnow0}
+    \colorlet{nordAccent}{nordFrost1}
+    \colorlet{nordRule}{nordFrost2}
+    \colorlet{nordAlert}{nordRed!65!nordSnow2}
+    \colorlet{nordPositive}{nordGreen}
+    \colorlet{nordCaution}{nordOrange!70!nordSnow2}
+    \colorlet{cspr@notebackground}{nordDark1}
+\else
+    \colorlet{nordBackground}{nordSnow2}
+    \colorlet{nordForeground}{nordDark0}
+    \colorlet{nordMuted}{nordDark3}
+    \colorlet{nordAccent}{nordFrost3!58!nordDark0}
+    \colorlet{nordRule}{nordFrost3}
+    \colorlet{nordAlert}{nordRed!60!nordDark0}
+    \colorlet{nordPositive}{nordGreen!40!nordDark0}
+    \colorlet{nordCaution}{nordOrange!45!nordDark0}
+    \colorlet{cspr@notebackground}{nordSnow1}
+\fi
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Beamer Colors and Fonts
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\setbeamercolor*{normal text}{fg=nordDark0,bg=nordSnow2}
+\setbeamercolor*{normal text}{fg=nordForeground,bg=nordBackground}
 \setbeamercolor*{background canvas}{parent=normal text}
-\setbeamercolor*{structure}{fg=cspr@accent}
-\setbeamercolor*{alerted text}{fg=cspr@alert}
-\setbeamercolor*{example text}{fg=cspr@positive}
+\setbeamercolor*{structure}{fg=nordAccent}
+\setbeamercolor*{alerted text}{fg=nordAlert}
+\setbeamercolor*{example text}{fg=nordPositive}
 \setbeamercolor*{button}{parent=structure}
-\hypersetup{allcolors=cspr@accent}
+\hypersetup{allcolors=nordAccent}
 
-\setbeamercolor*{title}{fg=nordDark0}
+\setbeamercolor*{title}{parent=normal text}
 \setbeamercolor*{frametitle}{parent=title}
 \setbeamercolor*{author}{parent=title}
-\setbeamercolor*{subtitle}{fg=nordDark3}
+\setbeamercolor*{subtitle}{fg=nordMuted}
 \setbeamercolor*{framesubtitle}{parent=subtitle}
 \setbeamercolor*{institute}{parent=subtitle}
 \setbeamercolor*{date}{parent=subtitle}
@@ -135,7 +160,7 @@
 \setbeamercolor*{block title}{parent=structure}
 \setbeamercolor*{block title alerted}{parent=alerted text}
 \setbeamercolor*{block title example}{parent=example text}
-\setbeamercolor*{block body}{fg=nordDark0}
+\setbeamercolor*{block body}{fg=nordForeground}
 \setbeamercolor*{block body alerted}{parent=block body}
 \setbeamercolor*{block body example}{parent=block body}
 
@@ -153,6 +178,14 @@
 \setbeamerfont{footnote}{size=\footnotesize}
 \setbeamerfont{page number in head/foot}{size=\scriptsize}
 
+\ifcspr@dark
+    \setbeamerfont{title}{size=\huge}
+    \setbeamercolor*{footnote}{fg=nordRule}
+    \setbeamercolor*{page number in head/foot}{fg=nordRule}
+    \setbeamercolor*{bibliography entry location}{fg=nordMuted}
+    \setbeamercolor*{bibliography entry note}{fg=nordMuted}
+\fi
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Frame Templates
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -168,6 +201,15 @@
 \setbeamertemplate{itemize subsubitem}{\tiny\textbullet}
 \renewcommand{\footnoterule}{}
 
+\newcommand{\cspr@headingrule}{%
+    \nointerlineskip
+    \hbox to\linewidth{%
+        \hskip-\beamer@leftmargin
+        \color{nordRule}\vrule width\paperwidth height .75pt depth 0pt
+        \hss
+    }%
+}
+
 \setbeamertemplate{frametitle}{%
     \vskip.85em
     \begingroup
@@ -179,7 +221,13 @@
             \insertframesubtitle\par}%
     \fi
     \endgroup
-    \vskip.35em
+    \ifcspr@dark
+        \smallskip
+        \cspr@headingrule
+        \vskip.45em
+    \else
+        \vskip.35em
+    \fi
 }
 
 \setbeamertemplate{footline}{%
@@ -192,7 +240,7 @@
         \ifbeamer@noframenumbering\else\insertframenumber\fi
         \hskip\beamer@rightmargin
     }%
-    \vskip.5em
+    \ifcspr@dark\vskip.55em\else\vskip.5em\fi
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -208,7 +256,11 @@
             {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
     \fi
     \vskip.85em
-        {\color{nordFrost3}\rule{2.4em}{1pt}\par}%
+    \ifcspr@dark
+        \cspr@headingrule
+    \else
+        {\color{nordRule}\rule{2.4em}{1pt}\par}%
+    \fi
     \ifx\beamer@andstripped\@empty\else
         \vskip.9em
             {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}%
@@ -244,36 +296,53 @@
 \setbeamertemplate{subsection page}{\cspr@divider{\insertsubsectionhead}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Presenter Notes
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ifcspr@notes
+    \setbeameroption{show notes on second screen=right}
+    % Slides and notes share logical page numbers.
+    \hypersetup{pageanchor=false}
+    \setbeamertemplate{note page}{%
+        \nointerlineskip
+        \insertvrule{\paperheight}{cspr@notebackground}%
+        \vskip-\paperheight
+        \vskip1em
+        {\normalsize\color{nordForeground}\raggedright\insertnote\par}%
+    }
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Diagrams
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \RequirePackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \tikzset{
-    darrow/.style={-Stealth,draw=cspr@accent,line width=.7pt},
-    ideabox/.style={text=nordDark3,font=\small,align=left},
-    keybox/.style={text=cspr@caution,font=\small\bfseries,align=left},
-    mainnode/.style={text=cspr@accent,font=\small\bfseries,align=center}
+    darrow/.style={-Stealth,draw=nordAccent,line width=.7pt},
+    ideabox/.style={text=nordMuted,font=\small,align=left},
+    keybox/.style={text=nordCaution,font=\small\bfseries,align=left},
+    mainnode/.style={text=nordAccent,font=\small\bfseries,align=center}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Slide Commands
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\NewDocumentCommand{\bad}{m}{\textcolor{cspr@alert}{#1}}
-\NewDocumentCommand{\citeref}{m}{{\footnotesize\textcolor{nordDark3}{[#1]}}}
-\NewDocumentCommand{\code}{m}{\textcolor{cspr@accent}{\texttt{#1}}}
-\NewDocumentCommand{\csrule}{}{{\color{nordFrost3}\rule{\linewidth}{.4pt}}}
-\NewDocumentCommand{\kw}{m}{\textcolor{cspr@accent}{\textbf{#1}}}
-\NewDocumentCommand{\reveal}{mm}{\onslide<#1>{\textcolor{cspr@accent}{#2}}}
-\NewDocumentCommand{\slidegood}{m}{\textcolor{cspr@positive}{#1}}
-\NewDocumentCommand{\warn}{m}{\textcolor{cspr@caution}{#1}}
+\NewDocumentCommand{\bad}{m}{\textcolor{nordAlert}{#1}}
+\NewDocumentCommand{\citeref}{m}{{\footnotesize\textcolor{nordMuted}{[#1]}}}
+\NewDocumentCommand{\code}{m}{\textcolor{nordAccent}{\texttt{#1}}}
+\NewDocumentCommand{\csrule}{}{{\color{nordRule}\rule{\linewidth}{.4pt}}}
+\NewDocumentCommand{\kw}{m}{\textcolor{nordAccent}{\textbf{#1}}}
+\NewDocumentCommand{\reveal}{mm}{\onslide<#1>{\textcolor{nordAccent}{#2}}}
+\NewDocumentCommand{\slidegood}{m}{\textcolor{nordPositive}{#1}}
+\NewDocumentCommand{\warn}{m}{\textcolor{nordCaution}{#1}}
 
-\NewDocumentCommand{\slidesource}{m}{%
+\NewDocumentCommand{\slidesource}{sm}{%
     \begingroup
     \let\@thefnmark\@empty
     \setbeamertemplate{footnote}{\noindent\insertfootnotetext\par}%
-    \beamer@framefootnotetext{Source:~#1}%
+    \beamer@framefootnotetext{\IfBooleanF{#1}{Source:~}#2}%
     \endgroup
 }
 
