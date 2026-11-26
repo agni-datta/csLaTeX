@@ -1,91 +1,71 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Cspresentation
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Author  : Agni Datta
-% GitHub  : https://github.com/agni-datta/csLaTeX
-% License : LPPL v1.3c
-
+% Author: Agni Datta | https://github.com/agni-datta/csLaTeX
+% License: LaTeX Project Public License v1.3c
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{cspresentation}[2026/06/23 v3.2 Beamer-theme overlay for academic slideshows]
+\ProvidesPackage{cspresentation}[2026/11/25 v4.0.0 Nord Beamer theme]
 
-\makeatletter
+\@ifclassloaded{beamer}{}{%
+    \PackageError{cspresentation}{The beamer document class is required}%
+    {Use \string\documentclass{beamer} before loading cspresentation.}%
+    \endinput
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Core packages
+% Fonts
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \RequirePackage{iftex}
-\@ifpackageloaded{beamer}%
-{%
-    \PackageWarning{cspresentation}%
-    {%
-        Load cspresentation before beamer.\MessageBreak
-        xcolor options (dvipsnames,%
-        table,%
-        x11names) may not have taken effect.%
-    }%
-}{}
-\PassOptionsToPackage
-{%
-    dvipsnames,%
-    table,%
-    x11names%
-}{xcolor}
-
+\usefonttheme{professionalfonts}
 \ifPDFTeX
-    \RequirePackage{lmodern}
+    \RequirePackage[onlymath]{sansmathfonts}
+    \RequirePackage[sfdefault,semibold,proportional,math]{inter}
 \else
     \RequirePackage{fontspec}
-    \@for \cspr@letter :=A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z\do
-    {%
-        \expandafter \let \csname circled\cspr@letter \endcsname \relax
+    \defaultfontfeatures[Inter]{
+        Extension=.otf,
+        UprightFont=*-Regular,
+        ItalicFont=*-Italic,
+        BoldFont=*-SemiBold,
+        BoldItalicFont=*-SemiBoldItalic,
+        Ligatures=TeX
     }
-    \RequirePackage[olddefault]{fontsetup}
+    \setmainfont{Inter}
+    \setsansfont{Inter}
+
+    \RequirePackage{unicode-math}
+    % Use a full OpenType math font for symbols and stretchy delimiters.
+    % Inter supplies the upright and italic letters and numerals.
+    \setmathfont{FiraMath-Regular.otf}[
+        Scale=MatchLowercase,
+        BoldFont=FiraMath-Regular.otf,
+        BoldFeatures={FakeBold=1.35}
+    ]
+    \setmathfont{Inter-Regular.otf}[
+        range=up/{Latin,latin,Greek,greek,num},
+        BoldFont=Inter-SemiBold.otf,
+        Script=Default
+    ]
+    \setmathfont{Inter-Italic.otf}[
+        range=it/{Latin,latin,Greek,greek},
+        BoldFont=Inter-SemiBoldItalic.otf,
+        Script=Default
+    ]
+    \setmathfont{Inter-SemiBold.otf}[
+        range=bfup/{Latin,latin,Greek,greek,num},
+        BoldFont=Inter-SemiBold.otf,
+        Script=Default
+    ]
+    \setmathfont{Inter-SemiBoldItalic.otf}[
+        range=bfit/{Latin,latin,Greek,greek},
+        BoldFont=Inter-SemiBoldItalic.otf,
+        Script=Default
+    ]
 \fi
 
-\RequirePackage{adjustbox}
-\RequirePackage{appendixnumberbeamer}
-\RequirePackage{booktabs}
-\RequirePackage{microtype}
-\RequirePackage{xspace}
-
-\ifcsname mathbfcal\endcsname \let \mathbfcal \relax \fi
-\RequirePackage[cal=cm]{mathalpha}
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% TikZ
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\RequirePackage{tikz}
-\usetikzlibrary
-{ %
-    arrows.meta, %
-    backgrounds, %
-    calc, %
-    decorations.markings, %
-    decorations.pathreplacing, %
-    fit, %
-    graphs, %
-    matrix, %
-    positioning, %
-    shapes.geometric
-}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Beamer theme and metropolis settings
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\usetheme{metropolis}
-\metroset
-{ %
-    progressbar = frametitle, %
-    sectionpage = progressbar, %
-    numbering = counter, %
-    block = fill
-}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Color palette (Nord)
+% Nord Palette
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \definecolor{nordDark0}{HTML}{2E3440}
@@ -99,291 +79,208 @@
 \definecolor{nordFrost1}{HTML}{88C0D0}
 \definecolor{nordFrost2}{HTML}{81A1C1}
 \definecolor{nordFrost3}{HTML}{5E81AC}
-\definecolor{nordRed} {HTML}{BF616A}
+\definecolor{nordRed}{HTML}{BF616A}
 \definecolor{nordOrange}{HTML}{D08770}
 \definecolor{nordYellow}{HTML}{EBCB8B}
-\definecolor{nordGreen} {HTML}{A3BE8C}
+\definecolor{nordGreen}{HTML}{A3BE8C}
 \definecolor{nordPurple}{HTML}{B48EAD}
 
-\colorlet{cspr@bg} {nordSnow2}
-\colorlet{cspr@fg} {nordDark0}
-\colorlet{cspr@accent} {nordFrost3}
-\colorlet{cspr@accentMid} {nordFrost2}
-\colorlet{cspr@accentSoft}{nordFrost1}
-\colorlet{cspr@standout} {nordDark0}
+% Names used in earlier package documentation.
+\colorlet{NordDarkBlack}{nordDark0}
+\colorlet{NordBlack}{nordDark1}
+\colorlet{NordMediumBlack}{nordDark2}
+\colorlet{NordBrightBlack}{nordDark3}
+\colorlet{NordWhite}{nordSnow0}
+\colorlet{NordBrightWhite}{nordSnow2}
+\colorlet{NordIceLight}{nordFrost0}
+\colorlet{NordIceMedium}{nordFrost1}
+\colorlet{NordIceDark}{nordFrost2}
+\colorlet{NordFrost}{nordFrost3}
+\colorlet{NordRed}{nordRed}
+\colorlet{NordOrange}{nordOrange}
+\colorlet{NordYellow}{nordYellow}
+\colorlet{NordGreen}{nordGreen}
+\colorlet{NordPurple}{nordPurple}
+
+% Blend with Polar Night so small accent text remains legible on Snow Storm.
+\colorlet{cspr@accent}{nordFrost3!58!nordDark0}
+\colorlet{cspr@alert}{nordRed!60!nordDark0}
+\colorlet{cspr@positive}{nordGreen!40!nordDark0}
+\colorlet{cspr@caution}{nordOrange!45!nordDark0}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Beamer colors
+% Beamer Colors and Fonts
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\setbeamercolor{alerted text} {fg=nordRed}
-\setbeamercolor{author} {fg=cspr@accentMid}
-\setbeamercolor{background canvas} {bg=cspr@bg}
-\setbeamercolor{date} {fg=cspr@accent}
-\setbeamercolor{example text} {fg=nordGreen!70!nordDark0}
-\setbeamercolor{frametitle}
-{%
-    bg=cspr@accent, %
-    fg=nordSnow2%
-}
-\setbeamercolor{institute} {fg=cspr@accentMid}
-\setbeamercolor{normal text}
-{%
-    fg=cspr@fg, %
-    bg=cspr@bg%
-}
-\setbeamercolor{palette primary}
-{%
-    bg=cspr@standout, %
-    fg=nordSnow2%
-}
-\setbeamercolor{progress bar in head/foot} {fg=cspr@accentSoft}
-\setbeamercolor{progress bar in section page} {fg=cspr@accentSoft}
-\setbeamercolor{progress bar} {fg=cspr@accentSoft}
-\setbeamercolor{section in toc} {fg=cspr@accent}
-\setbeamercolor{standout}
-{%
-    bg=cspr@standout, %
-    fg=cspr@accentSoft%
-}
-\setbeamercolor{subtitle} {fg=cspr@accentMid}
-\setbeamercolor{title separator} {fg=cspr@accentSoft}
-\setbeamercolor{title} {fg=cspr@accent}
-\setbeamercolor{block title}
-{%
-    bg=cspr@accentMid, %
-    fg=nordSnow2%
-}
-\setbeamercolor{block body}
-{%
-    bg=nordSnow1, %
-    fg=cspr@fg%
-}
-\setbeamercolor{block title alerted}
-{%
-    bg=nordRed, %
-    fg=nordSnow2%
-}
-\setbeamercolor{block body alerted}
-{%
-    bg=nordRed!8, %
-    fg=cspr@fg%
-}
-\setbeamercolor{block title example}
-{%
-    bg=nordGreen!80!nordDark0, %
-    fg=nordSnow2%
-}
-\setbeamercolor{block body example}
-{%
-    bg=nordGreen!10, %
-    fg=cspr@fg%
-}
+\setbeamercolor*{normal text}{fg=nordDark0,bg=nordSnow2}
+\setbeamercolor*{background canvas}{parent=normal text}
+\setbeamercolor*{structure}{fg=cspr@accent}
+\setbeamercolor*{alerted text}{fg=cspr@alert}
+\setbeamercolor*{example text}{fg=cspr@positive}
+\setbeamercolor*{button}{parent=structure}
+\hypersetup{allcolors=cspr@accent}
+
+\setbeamercolor*{title}{fg=nordDark0}
+\setbeamercolor*{frametitle}{parent=title}
+\setbeamercolor*{author}{parent=title}
+\setbeamercolor*{subtitle}{fg=nordDark3}
+\setbeamercolor*{framesubtitle}{parent=subtitle}
+\setbeamercolor*{institute}{parent=subtitle}
+\setbeamercolor*{date}{parent=subtitle}
+\setbeamercolor*{caption}{parent=subtitle}
+\setbeamercolor*{footnote}{parent=subtitle}
+\setbeamercolor*{footnote mark}{parent=footnote}
+\setbeamercolor*{page number in head/foot}{parent=subtitle}
+
+\setbeamercolor*{block title}{parent=structure}
+\setbeamercolor*{block title alerted}{parent=alerted text}
+\setbeamercolor*{block title example}{parent=example text}
+\setbeamercolor*{block body}{fg=nordDark0}
+\setbeamercolor*{block body alerted}{parent=block body}
+\setbeamercolor*{block body example}{parent=block body}
+
+\setbeamerfont{title}{size=\Huge,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,series=\mdseries}
+\setbeamerfont{author}{size=\normalsize,series=\bfseries}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small,series=\mdseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block title alerted}{parent=block title}
+\setbeamerfont{block title example}{parent=block title}
+\setbeamerfont{caption}{size=\footnotesize}
+\setbeamerfont{footnote}{size=\footnotesize}
+\setbeamerfont{page number in head/foot}{size=\scriptsize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Beamer fonts
+% Frame Templates
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\setbeamerfont{author}
-{%
-    size=\normalsize
-}
-\setbeamerfont{block body alerted}
-{%
-    size=\small
-}
-\setbeamerfont{block body example}
-{%
-    size=\small
-}
-\setbeamerfont{block body}
-{%
-    size=\small
-}
-\setbeamerfont{block title alerted}%
-{%
-    size=\small , %
-    series=\bfseries
-}
-\setbeamerfont{block title example}%
-{%
-    size=\small , %
-    series=\bfseries
-}
-\setbeamerfont{block title}
-{%
-    size=\small , %
-    series=\bfseries
-}
-\setbeamerfont{caption}
-{%
-    size=\footnotesize
-}
-\setbeamerfont{date}
-{%
-    size=\normalsize
-}
-\setbeamerfont{footnote}
-{%
-    size=\scriptsize
-}
-\setbeamerfont{frametitle}
-{%
-    size=\large , %
-    series=\normalfont
-}
-\setbeamerfont{institute}
-{%
-    size=\small
-}
-\setbeamerfont{subtitle}
-{%
-    size=\large , %
-    series=\normalfont
-}
-\setbeamerfont{title}
-{%
-    size=\LARGE , %
-    series=\normalfont
+\setbeamersize{text margin left=.065\paperwidth,text margin right=.065\paperwidth}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{button}{\usebeamercolor[fg]{button}\insertbuttontext}
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{itemize item}{\scriptsize\textbullet}
+\setbeamertemplate{itemize subitem}{\tiny\textbullet}
+\setbeamertemplate{itemize subsubitem}{\tiny\textbullet}
+\renewcommand{\footnoterule}{}
+
+\setbeamertemplate{frametitle}{%
+    \vskip.85em
+    \begingroup
+    \raggedright
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}%
+        \strut\insertframetitle\strut\par}%
+    \ifx\insertframesubtitle\@empty\else
+        {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
+            \insertframesubtitle\par}%
+    \fi
+    \endgroup
+    \vskip.35em
 }
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Footline template
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\setbeamertemplate{footline}%
-{%
-    \begin{beamercolorbox}%
-        [%
-            wd=\textwidth , %
-            ht=2ex, %
-            dp=1ex, %
-            leftskip=1em, %
-            rightskip=1em%
-        ]{palette primary}%
-        \usebeamerfont{author in head/foot}%
-        \insertshortauthor \hfill
-        \insertshorttitle \hfill
-        \insertframenumber \,/\,\inserttotalframenumber
-    \end{beamercolorbox}%
-}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% TikZ node styles
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\tikzset
-{ %
-    darrow/.style =
-        { %
-            -Stealth, %
-            line width = 0.8pt, %
-            color = nordDark3!60
-        }, %
-    mainnode/.style =
-        { %
-            circle, %
-            draw = cspr@accent, %
-            fill = cspr@accent!12, %
-            font = \small , %
-            align = center, %
-            text width = 2.8cm, %
-            minimum size = 3.6cm, %
-            line width = 1.0pt
-        }, %
-    ideabox/.style =
-        { %
-            rounded corners = 4pt, %
-            fill = cspr@accentMid!15, %
-            draw = cspr@accentMid!60, %
-            font = \small , %
-            align = left, %
-            text width = 5.8cm, %
-            inner xsep = 6pt, %
-            inner ysep = 5pt, %
-            line width = 0.7pt
-        }, %
-    keybox/.style =
-        { %
-            rounded corners = 3pt, %
-            fill = nordYellow!25, %
-            draw = nordOrange!70, %
-            font = \small , %
-            align = left, %
-            inner xsep = 6pt, %
-            inner ysep = 5pt, %
-            line width = 0.8pt
-        }
-}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Public utilities
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\NewDocumentCommand{\citeref}{m}{%
-    {%
-        \footnotesize \textcolor{nordDark3}{[#1]}%
+\setbeamertemplate{footline}{%
+    \leavevmode
+    \hbox to\paperwidth{%
+        \hfill
+        \usebeamerfont{page number in head/foot}%
+        \usebeamercolor[fg]{page number in head/foot}%
+        \strut
+        \ifbeamer@noframenumbering\else\insertframenumber\fi
+        \hskip\beamer@rightmargin
     }%
+    \vskip.5em
 }
 
-\NewDocumentCommand{\kw}{m}%
-{%
-    \textcolor{cspr@accent}%
-    {%
-        \textbf{#1}%
-    }%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Title and Divider Pages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\setbeamertemplate{title page}{%
+    \begingroup
+    \raggedright
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
+    \ifx\insertsubtitle\@empty\else
+        \vskip.55em
+            {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+    \fi
+    \vskip.85em
+        {\color{nordFrost3}\rule{2.4em}{1pt}\par}%
+    \ifx\beamer@andstripped\@empty\else
+        \vskip.9em
+            {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}%
+    \fi
+    \ifx\insertinstitute\@empty\else
+        \vskip.25em
+            {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}%
+    \fi
+    \ifx\insertdate\@empty\else
+        \vskip.25em
+            {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}%
+    \fi
+    \ifx\inserttitlegraphic\@empty\else
+        \vskip.6em
+        \inserttitlegraphic\par
+    \fi
+    \endgroup
 }
 
-\NewDocumentCommand{\bad} {m}%
-{%
-    \textcolor{nordRed}{#1}%
-}
-\NewDocumentCommand{\good}{m}%
-{%
-    \textcolor{nordGreen!70!nordDark0}{#1}%
-}
-\NewDocumentCommand{\warn}{m}%
-{%
-    \textcolor{nordOrange}{#1}%
+\RenewDocumentCommand{\maketitle}{}{%
+    \ifbeamer@inframe
+        \titlepage
+    \else
+        \frame[plain,c,noframenumbering]{\titlepage}%
+    \fi
 }
 
-\NewDocumentCommand{\code}{m}%
-{%
-    \textcolor{cspr@accent}%
-    {%
-        \texttt{#1}%
-    }%
+\newcommand{\cspr@divider}[1]{%
+    {\raggedright\usebeamerfont{title}\usebeamercolor[fg]{title}#1\par}%
+}
+\setbeamertemplate{part page}{\cspr@divider{\insertpart}}
+\setbeamertemplate{section page}{\cspr@divider{\insertsectionhead}}
+\setbeamertemplate{subsection page}{\cspr@divider{\insertsubsectionhead}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Diagrams
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\tikzset{
+    darrow/.style={-Stealth,draw=cspr@accent,line width=.7pt},
+    ideabox/.style={text=nordDark3,font=\small,align=left},
+    keybox/.style={text=cspr@caution,font=\small\bfseries,align=left},
+    mainnode/.style={text=cspr@accent,font=\small\bfseries,align=center}
 }
 
-\NewDocumentCommand{\source}{m}%
-{%
-    \begin{tikzpicture}%
-        [%
-            remember picture, %
-            overlay%
-        ]
-        \node [anchor=south west, %
-            inner sep=4pt, %
-            font=\tiny , %
-            text=nordDark3]
-        at (current page.south west) {Source:~#1};
-    \end{tikzpicture}%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Slide Commands
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\NewDocumentCommand{\bad}{m}{\textcolor{cspr@alert}{#1}}
+\NewDocumentCommand{\citeref}{m}{{\footnotesize\textcolor{nordDark3}{[#1]}}}
+\NewDocumentCommand{\code}{m}{\textcolor{cspr@accent}{\texttt{#1}}}
+\NewDocumentCommand{\csrule}{}{{\color{nordFrost3}\rule{\linewidth}{.4pt}}}
+\NewDocumentCommand{\kw}{m}{\textcolor{cspr@accent}{\textbf{#1}}}
+\NewDocumentCommand{\reveal}{mm}{\onslide<#1>{\textcolor{cspr@accent}{#2}}}
+\NewDocumentCommand{\slidegood}{m}{\textcolor{cspr@positive}{#1}}
+\NewDocumentCommand{\warn}{m}{\textcolor{cspr@caution}{#1}}
+
+\NewDocumentCommand{\slidesource}{m}{%
+    \begingroup
+    \let\@thefnmark\@empty
+    \setbeamertemplate{footnote}{\noindent\insertfootnotetext\par}%
+    \beamer@framefootnotetext{Source:~#1}%
+    \endgroup
 }
 
-\NewDocumentCommand{\reveal}{mm}%
-{%
-    \onslide <#1>%
-        {%
-            \textcolor{cspr@accent}{#2}%
-        }%
+% tcscrypto also uses these names. Give notation packages first claim on them.
+\AtBeginDocument{%
+    \ProvideDocumentCommand{\good}{m}{\slidegood{#1}}%
+    \ProvideDocumentCommand{\source}{m}{\slidesource{#1}}%
 }
 
-\NewDocumentCommand{\csrule}{}{%
-    {%
-        \color{cspr@accent}%
-        \rule{\linewidth}{0.4pt}%
-    }%
-}
-
-\makeatother
 \endinput

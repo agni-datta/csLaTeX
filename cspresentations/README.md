@@ -3,104 +3,81 @@ title: README
 aliases: README
 linter-yaml-title-alias: README
 date created: Monday, October 12th 2026, 12:22:57 am
-date modified: Wednesday, October 14th 2026, 3:27:55 am
+date modified: 2026-11-25
 ---
 
 <!-- @format -->
 
-## cspresentation 3.2
+## cspresentation 4.0.0
 
-A Metropolis-based Beamer overlay using the Nord palette. It configures semantic highlights, layout helpers, TikZ styles, citations, and source attribution.
+A flat Nord light theme for Beamer. Slides use a Snow Storm background, Polar Night text, and restrained Frost accents. Titles, theorem statements, and blocks use typography and spacing for hierarchy. The footer shows the frame number.
 
-### Requirements
+### Quick start
 
-- Requires the `beamer` document class.
-- Requires the Metropolis theme (`beamerthememetropolis`) to be installed. Install via your TeX distribution or from CTAN.
-- Optimized for LuaLaTeX with `fontspec`. Works on pdfLaTeX with fallback fonts.
-
-### Usage
+Copy `cspresentation.sty` beside the deck or install it in a personal TEXMF tree. Load it after the Beamer class.
 
 ```latex
-\documentclass{beamer}
-\usepackage{cspresentation}
-```
-
-No options. All customization is done through the commands and color names provided.
-
-### Minimal Example
-
-```latex
-\documentclass{beamer}
+\documentclass[aspectratio=169,t]{beamer}
 \usepackage{cspresentation}
 
-\title{Fiat--Shamir in the Presence of Holographic Verifiers}
+\title{Random Walks on Finite Graphs}
+\subtitle{Stationarity and mixing}
 \author{Agni Datta}
-\date{Asiacrypt 2026}
+\date{}
 
 \begin{document}
 \maketitle
 
-\begin{frame}{Main Result}
-    \kw{Theorem.} Every TTF adversary breaks Fiat--Shamir.
-    \begin{itemize}
-        \item \good{Positive:} RBR-sound protocols are secure.
-        \item \bad{Negative:} Impressionable functions yield attacks.
-    \end{itemize}
-    \source{Joint work with Campanelli}
+\begin{frame}{A walk as a matrix}
+    The transition matrix \(P\) describes one step of the walk.
+    \[
+        P(u,v)=\frac{1}{\deg(u)}
+        \qquad \text{when } u\sim v.
+    \]
+    \begin{block}{Stationarity}
+        A distribution \(\pi\) is stationary if \(\pi P=\pi\).
+    \end{block}
 \end{frame}
 
 \end{document}
 ```
 
-### Nord color palette
+Use `latexmk -lualatex slides.tex` for the OpenType build. XeLaTeX and pdfLaTeX are also supported.
 
-The full 16 Nord colors are available by name for use in `\textcolor`, TikZ, and anywhere `xcolor` is accepted:
+- LuaLaTeX and XeLaTeX use the Inter OpenType faces, with regular and semibold text weights. Inter also supplies ordinary mathematical letters and numerals. Fira Math supplies operators, extensible delimiters, and the other mathematical glyphs. Install Beamer, PGF/TikZ, Inter, Fira Math, `fontspec`, and `unicode-math` through your TeX distribution. [Fira Math](https://firamath.github.io/)
+- pdfLaTeX uses the Type 1 Inter faces and the math fonts provided by `sansmathfonts`. Install Beamer, PGF/TikZ, `inter`, and `sansmathfonts` through your TeX distribution.
 
-| Name                                                               | Description          |
-| ------------------------------------------------------------------ | -------------------- |
-| `NordDarkBlack`, `NordBlack`, `NordMediumBlack`, `NordBrightBlack` | Polar Night grays    |
-| `NordWhite`, `NordBrightWhite`                                     | Snow Storm whites    |
-| `NordIceLight`, `NordIceMedium`, `NordIceDark`, `NordFrost`        | Frost blues          |
-| `NordRed`, `NordOrange`, `NordYellow`, `NordGreen`, `NordPurple`   | Aurora accent colors |
+### Palette
 
-### API
+The theme defines all 16 Nord colors for use with `xcolor` and TikZ. Text accents blend the corresponding Frost or Aurora color with Polar Night for legibility on Snow Storm. [Nord palette](https://www.nordtheme.com/docs/colors-and-palettes/)
 
-#### Semantic text highlights
+| Family      | Color names                                                      |
+| ----------- | ---------------------------------------------------------------- |
+| Polar Night | `nordDark0`, `nordDark1`, `nordDark2`, `nordDark3`               |
+| Snow Storm  | `nordSnow0`, `nordSnow1`, `nordSnow2`                            |
+| Frost       | `nordFrost0`, `nordFrost1`, `nordFrost2`, `nordFrost3`           |
+| Aurora      | `nordRed`, `nordOrange`, `nordYellow`, `nordGreen`, `nordPurple` |
 
-- `\kw{text}`: keyword highlight in Nord Frost blue. Use for theorem names, key concepts, or terms being defined.
-- `\bad{text}`: semantic negative highlight in Nord Red. Use for impossibility results, attack descriptions, or things that fail.
-- `\good{text}`: semantic positive highlight in Nord Green. Use for positive results, constructions that work, or desirable properties.
-- `\warn{text}`: semantic caution highlight in Nord Orange. Use for caveats, open problems, or conditions that require care.
-- `\code{text}`: inline code in typewriter font with a light background. Use for algorithm names, variable names, or pseudocode fragments.
-- `\citeref{text}`: small-caps citation reference. Use for author names or paper titles when citing inline on a slide.
+### Slide commands
 
-#### Layout helpers
+| Command                                         | Appearance                                                                         |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `\kw{text}`                                     | Semibold Frost accent                                                              |
+| `\slidegood{text}`, `\bad{text}`, `\warn{text}` | Green, red, and orange accents                                                     |
+| `\code{text}`                                   | Inline monospace text                                                              |
+| `\citeref{text}`                                | Small, muted reference in brackets                                                 |
+| `\slidesource{text}`                            | Unnumbered attribution below the body of the current frame                         |
+| `\reveal{2-}{text}`                             | Accent text visible from overlay 2 onward, with space reserved on earlier overlays |
+| `\csrule`                                       | Thin Frost rule across the current line width                                      |
 
-- `\source{text}`: attribution line pinned to the bottom of the current slide. Renders in small gray text. Use for joint work credits, image sources, or conference names.
-- `\reveal{n}{text}`: renders `text` in accent color on overlay `n`, invisible on earlier overlays. Use for progressive emphasis without the visual noise of Beamer’s full uncover/only mechanism.
-- `\csrule`: draws a thin horizontal rule in the current accent color. Use as a visual separator between sections of a slide.
+`\good{text}` and `\source{text}` remain slide commands when their names are available. Use `\slidegood{text}` and `\slidesource{text}` alongside `tcscrypto`, which defines `\good` and `\source` as notation.
 
-#### TikZ node styles
+Use `\sectionpage`, `\subsectionpage`, or `\partpage` inside a plain frame to add a divider. `[plain,c,noframenumbering]` gives a centered statement slide or divider outside the frame count. When migrating a Metropolis deck, remove its `\metroset` settings and use these native Beamer frame options for former `[standout]` frames.
 
-Three predefined styles for architectural and conceptual diagrams:
+### TikZ
 
-- `mainnode`: rounded rectangle with a Nord Frost fill. Use for primary protocol components or main entities.
-- `ideabox`: lightly tinted rectangle for secondary concepts or supporting ideas.
-- `keybox`: bordered box with accent color for highlighted elements such as the adversary, the reduction, or a key component.
-
-Use these as `[mainnode]`, `[ideabox]`, `[keybox]` in `\node` declarations inside a `tikzpicture`.
-
-### Caveats
-
-- This package sets the full Metropolis theme configuration including fonts, outer/inner themes, and color palette. Do not call `\usetheme{metropolis}` separately: it is already loaded internally.
-- `\reveal` uses Beamer overlays. If you use it inside a `block` or `theorem` environment that itself has overlay logic, verify that the overlay numbering is consistent.
-- The Nord palette is registered as named colors in `xcolor`. If you load `xcolor` with the `dvipsnames` or `svgnames` option set in a conflicting way, color names may not resolve. Load `xcolor` before this package if you need additional option sets.
-- Metropolis requires a sans-serif math font for consistent aesthetics. On pdfLaTeX without the right fonts installed, math may render in a mismatched serif face. LuaLaTeX with `fontspec` gives the intended result.
+The styles `mainnode`, `ideabox`, and `keybox` distinguish labels through weight and color. Use `darrow` for a Frost arrow. The package loads `arrows.meta` and `positioning`. Load any extra TikZ libraries or table packages used by the deck in its preamble.
 
 ### License
 
-LaTeX Project Public License v1.3c.
-
-### Author
-
-Agni Datta: [agni-datta/csLaTeX](https://github.com/agni-datta/csLaTeX)
+Agni Datta. LaTeX Project Public License v1.3c. [csLaTeX repository](https://github.com/agni-datta/csLaTeX)
