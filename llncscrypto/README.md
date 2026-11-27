@@ -40,7 +40,7 @@ Bare boolean options mean `true`. Repeated identical selections are allowed; con
 | `references`       | `none`; `hyperref`, `cleveref`, `zref`, `both` | Loads hyperref and the selected enhanced providers only when absent. Bare means `cleveref`.                                                                  |
 | `reference-names`  | `inherit`; `legacy`                            | Inherit provider conventions and explicit caller names; legacy explicitly requests historical capitalized family names and section symbols.                  |
 | `proof-headings`   | `native`; `complete`                           | Native optional proof title is parenthesized. Complete treats it as the entire heading; useful for `csdeferproofs`.                                          |
-| `proof-qed`        | `false`; boolean                               | Opt-in automatic end marks for proof helpers and native proofs; explicit `\qed` suppress a second mark.                                           |
+| `proof-qed`        | `false`; boolean                               | Opt-in automatic end marks for proof helpers and native proofs; explicit `\qed` suppress a second mark.                                                      |
 | `lists`            | `false`; boolean                               | `enumitem`; local `points`, `checkbox`, `deflist`, `codelist`.                                                                                               |
 | `boxes`            | `false`; boolean                               | `framed`; breakable `simplebox`, `nestedbar`. Existing compatible environments win.                                                                          |
 | `subfigures`       | `false`; boolean                               | `subfig[caption=false,font=small]` and its caption3 support; preserves the main LNCS caption renderer. Uses `\subfloat`, independently of caption restyling. |
@@ -148,13 +148,13 @@ Hyperref options, PDF metadata, URL style and bookmarks are caller-owned. The ex
 Annotation commands behave as follows:
 
 | Interface                                           | Draft with notes enabled       | Final or `annotations=false` |
-| --------------------------------------------------- | ------------------------------ | --------------- |
-| `\added{body}`                                      | Green accepted body            | Body retained   |
-| `\changed{body}`                                    | Blue accepted body             | Body retained   |
-| `\removed{body}`                                    | Marked `[Removed: …]`        | Omitted         |
-| `\todo`, `\fixme`, `\query`, `\notes`, `\citelater` | Labeled editorial text         | Omitted         |
-| `\XXX[label]`                                       | Visible flag                   | Hard error      |
-| `\missing{body}`                                    | Collected missing-content note | Omitted         |
+| --------------------------------------------------- | ------------------------------ | ---------------------------- |
+| `\added{body}`                                      | Green accepted body            | Body retained                |
+| `\changed{body}`                                    | Blue accepted body             | Body retained                |
+| `\removed{body}`                                    | Marked `[Removed: …]`          | Omitted                      |
+| `\todo`, `\fixme`, `\query`, `\notes`, `\citelater` | Labeled editorial text         | Omitted                      |
+| `\XXX[label]`                                       | Visible flag                   | Hard error                   |
+| `\missing{body}`                                    | Collected missing-content note | Omitted                      |
 
 Bodies accept paragraphs, mathematics and footnotes. Removed material is marked with a labeled bracket rather than fragile strikeout across displays. Accepted content is never silently discarded by this package.
 

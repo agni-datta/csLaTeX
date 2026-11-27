@@ -51,21 +51,21 @@ The defaults are `mode=article`, `font=inherit`, `font-policy=compatible`, `theo
 
 The package validates each key and rejects contradictory values, unknown keys, and invalid choices. You can repeat the same option value, and the package uses the same configuration. If your document uses a bare font name such as `concrete`, select it with `font=concrete`.
 
-| Option                | Accepted values                                                                                      | Default / effect                                                                    |
-| --------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `mode`                | `article`, `manuscript`, `book`, `venue`                                                             | `article`; see above                                                                |
-| `font`                | `inherit`, the eight names below                                                                     | `inherit`; initialized once                                                         |
-| `font-policy`         | `compatible`, `strict`                                                                               | `compatible` warns on the four documented pdfLaTeX fallbacks; strict errors instead |
-| `theorems`            | `normal`, `fancy`, `oldschool`, `none`, `inherit`                                                    | `oldschool`, except venue or a preloaded csthm default to inherit                   |
-| `numberwithin`        | `section`, `chapter`, `none`                                                                         | `section`; book defaults to `chapter`; explicit requests must match preloaded csthm |
-| `equations`           | `inherit`, `section`, `chapter`, `none`                                                              | `inherit`; independent of theorem numbering; chapter requires chapter counter       |
-| `paragraphs`          | `runin`, `inherit`                                                                                   | `runin`, except venue inherits                                                      |
-| `cleveref`            | `auto`, `true`, `false`; bare means true                                                             | `auto`; references makes auto immediate; preloaded csthm policy is respected        |
-| Feature options below | Bare, `=true`, `=false`                                                                              | All false                                                                           |
-| `draft`               | Bare, `=true`, `=false`                                                                              | false; true also enables annotations                                                |
-| `final`               | Bare only                                                                                            | Selects draft=false; does not disable an explicitly enabled annotations feature     |
-| `sanshdr`             | Bare, `=true`, `=false`                                                                              | false; true implies layout and makes title/section/paragraph fonts bold sans        |
-| `lastpage`            | Bare, `=true`, `=false`                                                                              | false; true implies layout; book header displays page/last-page                     |
+| Option                | Accepted values                                   | Default / effect                                                                    |
+| --------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `mode`                | `article`, `manuscript`, `book`, `venue`          | `article`; see above                                                                |
+| `font`                | `inherit`, the eight names below                  | `inherit`; initialized once                                                         |
+| `font-policy`         | `compatible`, `strict`                            | `compatible` warns on the four documented pdfLaTeX fallbacks; strict errors instead |
+| `theorems`            | `normal`, `fancy`, `oldschool`, `none`, `inherit` | `oldschool`, except venue or a preloaded csthm default to inherit                   |
+| `numberwithin`        | `section`, `chapter`, `none`                      | `section`; book defaults to `chapter`; explicit requests must match preloaded csthm |
+| `equations`           | `inherit`, `section`, `chapter`, `none`           | `inherit`; independent of theorem numbering; chapter requires chapter counter       |
+| `paragraphs`          | `runin`, `inherit`                                | `runin`, except venue inherits                                                      |
+| `cleveref`            | `auto`, `true`, `false`; bare means true          | `auto`; references makes auto immediate; preloaded csthm policy is respected        |
+| Feature options below | Bare, `=true`, `=false`                           | All false                                                                           |
+| `draft`               | Bare, `=true`, `=false`                           | false; true also enables annotations                                                |
+| `final`               | Bare only                                         | Selects draft=false; does not disable an explicitly enabled annotations feature     |
+| `sanshdr`             | Bare, `=true`, `=false`                           | false; true implies layout and makes title/section/paragraph fonts bold sans        |
+| `lastpage`            | Bare, `=true`, `=false`                           | false; true implies layout; book header displays page/last-page                     |
 
 `numberwithin` configures csthm-owned theorems; it does not alter a class-owned theorem system under `theorems=inherit`. `lastpage` changes only the optional book header. `draft,annotations=false` and `lastpage,layout=false` are contradictory requests.
 
@@ -158,7 +158,7 @@ These options control theorem numbering and appearance.
 | Option          | Values/default                                      | Effect                                                                            |
 | --------------- | --------------------------------------------------- | --------------------------------------------------------------------------------- |
 | `compatibility` | `none` (default), `legacy-article`, `legacy-book`   | The theorem bundle below; contradictory explicit choices fail.                    |
-| `counters`      | `independent` (default), `shared`                   | Forward to csthm; shared uses native ntheorem counters without aliascnt.                                    |
+| `counters`      | `independent` (default), `shared`                   | Forward to csthm; shared uses native ntheorem counters without aliascnt.          |
 | `families`      | `standard` (default), `extended`                    | 45 or 52 family pairs.                                                            |
 | `starred`       | `unnumbered` (default), `legacy`                    | Non-stepping stars, or the historical 42 numbered/stepping stars.                 |
 | `appearance`    | `modern` (default), `legacy-article`, `legacy-book` | Group fonts/symbols/membership; article requires oldschool, book requires normal. |

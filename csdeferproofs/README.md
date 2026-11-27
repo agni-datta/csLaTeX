@@ -45,28 +45,28 @@ For an intentionally shortened submission that omits collected proofs, explicitl
 
 Native kernel keys validate choices and reject unknown options. Repeated identical selections are harmless; contradictory repeated selections are errors. Blank text options retain their historical fallback defaults.
 
-| Option       | Values                                                                   | Default           |
-| ------------ | ------------------------------------------------------------------------ | ----------------- |
-| `appendix`   | `true`, `false`; bare means true                                         | `true`            |
-| `commandref` | Name of an available one-argument reference command, without a backslash | `cref`            |
-| `proofname`  | Heading text                                                             | `Proof`           |
-| `sketchname` | Heading text                                                             | `Proof Sketch`    |
-| `unprinted`  | `error`, `warning`, `ignore`                                             | `error`           |
+| Option       | Values                                                                   | Default        |
+| ------------ | ------------------------------------------------------------------------ | -------------- |
+| `appendix`   | `true`, `false`; bare means true                                         | `true`         |
+| `commandref` | Name of an available one-argument reference command, without a backslash | `cref`         |
+| `proofname`  | Heading text                                                             | `Proof`        |
+| `sketchname` | Heading text                                                             | `Proof Sketch` |
+| `unprinted`  | `error`, `warning`, `ignore`                                             | `error`        |
 
 If your document passes the old `category` option, delete it from the package options.
 
 ### Complete command and environment API
 
-| Interface                                                             | Signature and behavior                                                                                                                                                    |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `\NewDeferredThm[compatibility-options]{envE}{base-env}`              | Declare a statement wrapper in **both** modes. It accepts one optional theorem title and uses the base environment unchanged.                                             |
-| `\NewDeferredThmAlias{envE}{base-env}`                                | Compatible spelling for the same declaration. An identical prior mapping is accepted; a different mapping or occupied environment name is an error.                       |
+| Interface                                                           | Signature and behavior                                                                                                                                                    |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `\NewDeferredThm[compatibility-options]{envE}{base-env}`            | Declare a statement wrapper in **both** modes. It accepts one optional theorem title and uses the base environment unchanged.                                             |
+| `\NewDeferredThmAlias{envE}{base-env}`                              | Compatible spelling for the same declaration. An identical prior mapping is accepted; a different mapping or occupied environment name is an error.                       |
 | `\begin{deferproof}{label}[heading] … \end{deferproof}`             | Explicitly associated full proof. Default deferred heading: “Proof of <reference>”; default inline heading: proofname.                                                    |
 | `\begin{deferproofsketch}{label}[heading] … \end{deferproofsketch}` | Explicit sketch, with sketchname in its default heading.                                                                                                                  |
 | `\begin{proofE}[heading] … \end{proofE}`                            | Implicit full proof of the single pending wrapped statement. With no pending statement, requires a custom heading.                                                        |
 | `\begin{proofEsketch}[heading] … \end{proofEsketch}`                | Corresponding implicit sketch.                                                                                                                                            |
-| `\printDeferredProofs[heading-prefix]`                                | Print and consume the collected queue in capture order. Default full-proof prefix is “Proof of”. Custom entry headings and default sketch headings retain their own text. |
-| `\IfDeferredProofsActive{true-code}{false-code}`                      | Branch on appendix mode.                                                                                                                                                  |
+| `\printDeferredProofs[heading-prefix]`                              | Print and consume the collected queue in capture order. Default full-proof prefix is “Proof of”. Custom entry headings and default sketch headings retain their own text. |
+| `\IfDeferredProofsActive{true-code}{false-code}`                    | Branch on appendix mode.                                                                                                                                                  |
 
 The base theorem environment must exist when used. Wrappers do not declare, share, reset, or replace its theorem counters. Use numbered statement environments. Existing declarations through the older mode-specific API can remain; separate inline declarations are no longer necessary.
 

@@ -153,7 +153,7 @@ With `auto`, `hyperref` may also be loaded after `csthm`. Deferred loading uses 
 | `families=standard\|extended`                    | `standard`    | 45 or 52 environment pairs; extended requires a style.                                                                                          |
 | `starred=unnumbered\|legacy`                     | `unnumbered`  | Ordinary non-stepping stars, or the explicitly requested historical numbered/stepping aliases.                                                  |
 | `appearance=modern\|legacy-article\|legacy-book` | `modern`      | Modern presentation, historical article group styling with `oldschool`, or book group styling with `normal`. A contradictory style is an error. |
-| `family-style={group={settings},…}`            | Empty         | Initial typography for `theorem`, `definition`, `remark`, or `highlight`.                                                                       |
+| `family-style={group={settings},…}`              | Empty         | Initial typography for `theorem`, `definition`, `remark`, or `highlight`.                                                                       |
 
 Counter/reset/family/star/appearance configuration is fixed at initial package loading. Repeated identical selections are allowed; contradictory or late changes fail. `numberwithin` remains independent of counter sharing. For example:
 

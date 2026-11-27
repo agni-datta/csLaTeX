@@ -83,9 +83,9 @@ Values apply to the document’s selected paper size. Geometry dimensions are ma
 
 | Preset   | Horizontal margins | Vertical margins | Line stretch | Section before / after  |
 | -------- | ------------------ | ---------------- | ------------ | ----------------------- |
-| balanced | 1.25 in            | 1.10 in          | 1.04         | 1.30 /.55 baselines    |
-| compact  | 1.00 in            | 1.00 in          | 1.00         | 1.00 /.40 baselines    |
-| spacious | 1.50 in            | 1.20 in          | 1.08         | 1.50 /.70 baselines    |
+| balanced | 1.25 in            | 1.10 in          | 1.04         | 1.30 /.55 baselines     |
+| compact  | 1.00 in            | 1.00 in          | 1.00         | 1.00 /.40 baselines     |
+| spacious | 1.50 in            | 1.20 in          | 1.08         | 1.50 /.70 baselines     |
 | legacy   | 1.00 in            | 1.00 in          | 1.00         | native class sectioning |
 | inherit  | native             | native           | native       | native                  |
 
@@ -188,19 +188,19 @@ Todonotes loads TikZ, so annotations are intentionally optional. No bespoke acce
 
 Use the current keys in the table when moving a document from an older release.
 
-| Historical spelling          | Translation / correction                                                            |
-| ---------------------------- | ----------------------------------------------------------------------------------- |
-| `nomath` | `math=false` |
-| `notheorems` | `theorems=none` |
-| `fonts`, `nofonts` | `font=latinmodern`, `font=inherit` |
-| `pazobiolinum`, `nopazobiolinum` | `font=pazobiolinum`, `font=latinmodern` |
-| `notcs` | `tcs=false` |
-| `nolayout` | `layout=inherit` |
-| `noepigraph` | `epigraph=false` |
-| `nohacks` | `hacks=false` |
-| `amshacks`, `noamshacks` | `ams-addresses=true,tags=right`, `ams-addresses=false,tags=inherit` |
-| `siam`, `nosiam` | Omit the option. The package detects the class. |
-| `notitlepatch` | `titlepatch=false` |
+| Historical spelling              | Translation / correction                                            |
+| -------------------------------- | ------------------------------------------------------------------- |
+| `nomath`                         | `math=false`                                                        |
+| `notheorems`                     | `theorems=none`                                                     |
+| `fonts`, `nofonts`               | `font=latinmodern`, `font=inherit`                                  |
+| `pazobiolinum`, `nopazobiolinum` | `font=pazobiolinum`, `font=latinmodern`                             |
+| `notcs`                          | `tcs=false`                                                         |
+| `nolayout`                       | `layout=inherit`                                                    |
+| `noepigraph`                     | `epigraph=false`                                                    |
+| `nohacks`                        | `hacks=false`                                                       |
+| `amshacks`, `noamshacks`         | `ams-addresses=true,tags=right`, `ams-addresses=false,tags=inherit` |
+| `siam`, `nosiam`                 | Omit the option. The package detects the class.                     |
+| `notitlepatch`                   | `titlepatch=false`                                                  |
 
 Load tcscrypto through the `tcs` option or after eudoxus initializes its mathematical alphabets. With the SIAM class, use `\ComplexityAM` for the complexity class and `AM` for the native front-matter environment.
 

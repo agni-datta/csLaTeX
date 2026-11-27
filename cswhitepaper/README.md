@@ -51,9 +51,9 @@ A style for collaborative white papers and technical reports. It combines ruled 
 
 ### Options
 
-| Option | Effect |
-| ------ | ------ |
-| `draft` or `draft=true` | Enables notes, revision highlights, and margin markers, including markers for unresolved references. |
+| Option                   | Effect                                                                                                                                   |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `draft` or `draft=true`  | Enables notes, revision highlights, and margin markers, including markers for unresolved references.                                     |
 | `final` or `draft=false` | Uses the default final form. The package prints `\added` and `\changed` as ordinary text and hides deletions, notes, and margin markers. |
 
 ### API

@@ -95,7 +95,7 @@ applies to every row. No broad xcolor palette options are forced.
 | `extralists`                                      | `enumitem`; legacy mathematics uses `amssymb` if needed. Unicode mathematics uses its square and a local `pifont` checkmark (Garamond-Math lacks that glyph). Four local list types; document math fonts are unchanged. |
 | `extramath`                                       | `nicefrac`, `mleftright`, `upgreek` (Symbol on pdfLaTeX), `bbm`, `bm`, `braket`, `esvect`; mathpzc/mathsc/mathbi helpers without replacing existing definitions.                                                        |
 | `extratables`                                     | With csmath: validate table=true. Standalone: `array,booktabs,longtable,makecell,multirow,tabularx`. Both add `rotating[figuresright],ltxtable`.                                                                        |
-| `figureposition`                                  | Float fractions.92/.82/.06/.78 and top/bottom/total counts 3/2/4. No package.                                                                                                                                          |
+| `figureposition`                                  | Float fractions.92/.82/.06/.78 and top/bottom/total counts 3/2/4. No package.                                                                                                                                           |
 | `footnotes`                                       | `bigfoot`, `footnote`, `footmisc[bottom,multiple,hang]`; explicit global footnote presentation.                                                                                                                         |
 | `forest`                                          | `forest[linguistics]`; diagrams only when selected.                                                                                                                                                                     |
 | `glossary`                                        | `glossaries[acronym,toc]`; author runs makeglossaries explicitly.                                                                                                                                                       |
@@ -137,14 +137,14 @@ changes hbadness/vbadness/hfuzz/vfuzz, equation numbering or section depths.
 
 ### Updating older documents
 
-| Removed option | Replacement |
-| -------------- | ----------- |
-| `nowarning` | Omit the option. |
-| `zcref` | `references=zref`, or `references=both` for cleveref and zref together. |
-| `loadmacros` | Use `\input` in the preamble for each local file. |
-| `crazybib` | Load `natbib[round,sort,numbers,sectionbib]` and `chapterbib[sectionbib]` directly. |
-| `crazynumbering` | Set the `secnumdepth` and `tocdepth` counters to 5 and 6. |
-| `nagmode` | Load `nag[l2tabu,orthodox]` and `onlyamsmath[all,error]` directly. |
+| Removed option   | Replacement                                                                         |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| `nowarning`      | Omit the option.                                                                    |
+| `zcref`          | `references=zref`, or `references=both` for cleveref and zref together.             |
+| `loadmacros`     | Use `\input` in the preamble for each local file.                                   |
+| `crazybib`       | Load `natbib[round,sort,numbers,sectionbib]` and `chapterbib[sectionbib]` directly. |
+| `crazynumbering` | Set the `secnumdepth` and `tocdepth` counters to 5 and 6.                           |
+| `nagmode`        | Load `nag[l2tabu,orthodox]` and `onlyamsmath[all,error]` directly.                  |
 
 ### Commands
 

@@ -72,7 +72,7 @@ The theme defines all 16 Nord colors for use with `xcolor` and TikZ. Use `nordFo
 | `\slidegood{text}`, `\bad{text}`, `\warn{text}` | Green, red, and orange accents                                                     |
 | `\code{text}`                                   | Inline monospace text                                                              |
 | `\citeref{text}`                                | Small, muted reference in brackets                                                 |
-| `\slidesource{text}`, `\slidesource*{text}`      | Unnumbered attribution, with the star omitting the “Source:” label                 |
+| `\slidesource{text}`, `\slidesource*{text}`     | Unnumbered attribution, with the star omitting the “Source:” label                 |
 | `\reveal{2-}{text}`                             | Accent text visible from overlay 2 onward, with space reserved on earlier overlays |
 | `\csrule`                                       | Thin Frost rule across the current line width                                      |
 
