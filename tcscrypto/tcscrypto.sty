@@ -5,10 +5,9 @@
 % Author  : Agni Datta
 % GitHub  : https://github.com/agni-datta/csLaTeX
 % License : LPPL v1.3c
-\NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{tcscrypto}[2026/10/11 v3.9.0 Notations and environments for TCS and Cryptography]
+\NeedsTeXFormat{LaTeX2e}[2022/06/01]
+\ProvidesPackage{tcscrypto}[2026/11/27 v3.10.0 Notations and environments for TCS and Cryptography]
 
-\RequirePackage{l3keys2e}
 \makeatletter
 \ExplSyntaxOn
 
@@ -16,21 +15,16 @@
 % Options
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\bool_new:N \g_tcsc_noemph_bool
-\bool_new:N \g_tcsc_small_bool
 \bool_new:N \g_tcsc_toc_bool
 \bool_new:N \g_tcsc_venue_bool
 \tl_new:N \g_tcsc_classfont_tl
+\msg_new:nnn {tcscrypto} {unknown-option} {Unknown~option~'#1'.}
 
 \keys_define:nn {tcscrypto}
 {
-    noemph .bool_gset:N = \g_tcsc_noemph_bool ,
-    noemph .initial:n = false,
     toc .bool_gset:N = \g_tcsc_toc_bool ,
     toc .initial:n = true,
     notoc .code:n = {\bool_gset_false:N \g_tcsc_toc_bool},
-    small .bool_gset:N = \g_tcsc_small_bool ,
-    small .initial:n = false,
     venuestyle .bool_gset:N = \g_tcsc_venue_bool ,
     venuestyle .initial:n = false,
     classfont .choice:,
@@ -39,27 +33,15 @@
     classfont / bold .code:n = {\tl_gset:Nn \g_tcsc_classfont_tl {bold}},
     classfont .initial:n = sansbold,
     classfont .value_required:n = true,
-    unknown .code:n = {\PackageWarning {tcscrypto} {Unknown~option~`#1'~ignored}},
+    unknown .code:n =
+        {\msg_error:nnx {tcscrypto} {unknown-option} {\l_keys_key_str}},
 }
-\ProcessKeysOptions {tcscrypto}
-
-\newif\if@tcscrypto@emphasis
-\bool_if:NTF \g_tcsc_noemph_bool {\@tcscrypto@emphasistrue} {\@tcscrypto@emphasisfalse}
-\newif\if@tcscrypto@small
-\bool_if:NTF \g_tcsc_small_bool {\@tcscrypto@smalltrue} {\@tcscrypto@smallfalse}
-\newif\if@tcscrypto@toc
-\bool_if:NTF \g_tcsc_toc_bool {\@tcscrypto@toctrue} {\@tcscrypto@tocfalse}
-\newif\if@tcscrypto@venue
-\bool_if:NTF \g_tcsc_venue_bool {\@tcscrypto@venuetrue} {\@tcscrypto@venuefalse}
-
-
-\ExplSyntaxOff
+\ProcessKeyOptions [tcscrypto]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Provider Compatibility
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\ExplSyntaxOn
 \cs_new_protected:Npn \csCryptoRejectComplexity
 {
     \PackageError {tcscrypto} {Do~not~load~complexity~with~tcscrypto}
@@ -84,9 +66,9 @@
 % Dependencies
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\if@tcscrypto@venue \else
-    \RequirePackage{appendix}
-\fi
+\ExplSyntaxOn
+\bool_if:NF \g_tcsc_venue_bool { \RequirePackage {appendix} }
+\ExplSyntaxOff
 \RequirePackage{array}
 \RequirePackage{amsmath}
 \RequirePackage{derivative}
@@ -115,35 +97,11 @@
 \RequirePackage{physics2}
 \RequirePackage{xspace}
 
-\if@tcscrypto@small
-    \NewDocumentCommand{\tcs@reducesize}{}%
-    {%
-        \ifx \@currsize \normalsize \small
-        \else
-            \ifx \@currsize \small \footnotesize
-            \else
-                \ifx \@currsize \large \normalsize
-                \fi
-            \fi
-        \fi
-    }
-    \NewDocumentCommand{\tcs@possiblymakesmaller}{m}%
-    {%
-        \mathchoice
-        {\hbox{\tcs@reducesize$#1$}}%
-        {\hbox{\tcs@reducesize$#1$}}%
-        {#1}%
-        {#1}%
-    }%
-    \NewDocumentCommand{\algostyle}{m}{\ensuremath{\hbox{\tcs@reducesize$\mathsf{#1}$}}}%
-\else
-    \NewDocumentCommand{\algostyle}{m}{\ensuremath{\mathsf{#1}}}
-\fi
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Core Style Constructors
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\NewDocumentCommand{\algostyle}{m}{\ensuremath{\mathsf{#1}}}
 \NewDocumentCommand{\funcstyle}{m}{\algostyle{#1}\xspace}
 \NewDocumentCommand{\keystyle}{m}{\ensuremath{\mathsf{{#1}}}\xspace}
 \NewDocumentCommand{\oraclestyle}{m}{\ensuremath{\textnormal{\textsc{#1}}}\xspace}
@@ -174,8 +132,6 @@
 % Chris Bourke, LPPL 1.3c or later. The inventory and exceptional expressions
 % below are adapted from that package; the CSV implementation is maintained
 % independently by csLaTeX. This is not a release of the complexity package.
-% The existing tcs@possiblymakesmaller helper implements Till Tantau's upstream
-% mathchoice approach: reduce display/text styles, leave both script styles to TeX.
 
 \ExplSyntaxOn
 \cs_new_protected:Npn \csCryptoCommandCollision #1
@@ -235,27 +191,18 @@
 
 \cs_new:Npn \ComplexityFont #1
 {
-    {
-        \ensuremath
-        {
-            \if@tcscrypto@small
-                \tcs@possiblymakesmaller {\ComplexityClassStyle {#1}}
-            \else
-                \ComplexityClassStyle {#1}
-            \fi
-        }
-    }
+    {\ensuremath {\ComplexityClassStyle {#1}}}
 }
 \cs_new:Npn \lang #1 {{\ensuremath {\algostyle {#1}}}}
 \cs_new:Npn \func #1 {{\ensuremath {\algostyle {#1}}}}
 \cs_new:Npn \class #1 {\ComplexityFont {#1}}
 
-\cs_new:Npn \newclass #1#2 {\newcommand {#1} {\ComplexityFont {#2}}}
-\cs_new:Npn \renewclass #1#2 {\renewcommand {#1} {\ComplexityFont {#2}}}
-\cs_new:Npn \newlang #1#2 {\newcommand {#1} {\lang {#2}}}
-\cs_new:Npn \renewlang #1#2 {\renewcommand {#1} {\lang {#2}}}
-\cs_new:Npn \newfunc #1#2 {\newcommand {#1} {\func {#2}}}
-\cs_new:Npn \renewfunc #1#2 {\renewcommand {#1} {\func {#2}}}
+\cs_new:Npn \newclass #1#2 {\NewExpandableDocumentCommand #1 {} {\ComplexityFont {#2}}}
+\cs_new:Npn \renewclass #1#2 {\RenewExpandableDocumentCommand #1 {} {\ComplexityFont {#2}}}
+\cs_new:Npn \newlang #1#2 {\NewExpandableDocumentCommand #1 {} {\lang {#2}}}
+\cs_new:Npn \renewlang #1#2 {\RenewExpandableDocumentCommand #1 {} {\lang {#2}}}
+\cs_new:Npn \newfunc #1#2 {\NewExpandableDocumentCommand #1 {} {\func {#2}}}
+\cs_new:Npn \renewfunc #1#2 {\RenewExpandableDocumentCommand #1 {} {\func {#2}}}
 \cs_new:Npn \co #1 {\ComplexityFont {co}#1}
 
 \cs_new:Npn \parity {\oplus}
@@ -1543,16 +1490,15 @@
 % Package Options With Runtime Effects
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\if@tcscrypto@emphasis
-    \RenewDocumentCommand{\emph}{m}{\textsf{#1}}
-\fi
-
-\if@tcscrypto@venue
+\ExplSyntaxOn
+\bool_if:NT \g_tcsc_venue_bool
+{
     \setlength{\belowcaptionskip}{-15pt}
     \setlength{\textfloatsep}{10pt plus 1.0pt minus 2.0pt}
-\fi
+}
 
-\if@tcscrypto@toc
+\bool_if:NT \g_tcsc_toc_bool
+{
     \setcounter{tocdepth}{2}
     \@ifpackageloaded{tocbibind}{}{\RequirePackage[nottoc]{tocbibind}}
     \@ifclassloaded{llncs}%
@@ -1577,7 +1523,8 @@
             \end{spacing}
         }
     }%
-\fi
+}
+\ExplSyntaxOff
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Conflict Resets

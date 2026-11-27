@@ -8,7 +8,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 <!-- @format -->
 
-## cswhitepaper 5.2
+## cswhitepaper 5.3
 
 A style for collaborative white papers and technical reports. It combines ruled theorem formatting, author notes, revision markers, and draft or final modes.
 
@@ -51,8 +51,10 @@ A style for collaborative white papers and technical reports. It combines ruled 
 
 ### Options
 
-- `draft`: (default) enables all annotations, revision highlights, and margin markers. Use this during writing and review.
-- `final`: suppresses every annotation, highlight, and margin marker. The document body renders as if the annotation commands were never called. Use this for the final submitted or published version. Switching from `draft` to `final` is the only change needed to go from a working draft to a clean document.
+| Option | Effect |
+| ------ | ------ |
+| `draft` or `draft=true` | Enables notes, revision highlights, and margin markers, including markers for unresolved references. |
+| `final` or `draft=false` | Uses the default final form. The package prints `\added` and `\changed` as ordinary text and hides deletions, notes, and margin markers. |
 
 ### API
 
@@ -83,7 +85,7 @@ Revision tracking:
 
 Per-author markers:
 
-- `\newguymarker{cmd}{label}{color}`: defines a custom per-author annotation command `\cmd{text}` that renders `text` in the given color with a sidebar `[label]` marker. Use this once per collaborator in the preamble, then each author calls their own command throughout the document.
+- Define each collaborator’s command with `\newguymarker{\cmd}{label}{color}` in the preamble, then use `\cmd{text}` in the document. The macro accepts a control sequence such as `\agni` or a bare name such as `agni`. In draft mode, the package colors the annotation, adds the author label, and marks the margin.
 
 ```latex
 \newguymarker{\agni}{Agni}{RoyalBlue}

@@ -4,7 +4,7 @@
 % Author: Agni Datta | https://github.com/agni-datta/csLaTeX
 % License: LaTeX Project Public License v1.3c
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{csmath}[2026/11/01 v1.2.3 Mathematical foundation and document utilities]
+\ProvidesPackage{csmath}[2026/11/27 v1.3.0 Mathematical foundation and document utilities]
 \makeatletter
 \ExplSyntaxOn
 
@@ -147,27 +147,6 @@
             \csMathSelect {draft} {false}
         },
     final .value_forbidden:n = true,
-}
-\clist_map_inline:nn
-{
-    baskervaldx,
-    concrete,
-    garamond,
-    gfsdidot,
-    kpfonts,
-    latinmodern,
-    libertine,
-    palatino
-}
-{
-    \keys_define:nn {csmath}
-    {
-        #1 .code:n =
-            {
-                \csMathSelect {font} {#1}
-            },
-        #1 .value_forbidden:n = true
-    }
 }
 \clist_map_inline:nn
 {
@@ -561,11 +540,11 @@
     }
 }
 \ExplSyntaxOff
-\newcommand{\csMathLoadMathTools}%
+\NewDocumentCommand{\csMathLoadMathTools}{}%
 {%
     \RequirePackage{mathtools}%
 }
-\newcommand{\csMathLoadAMSMathTools}%
+\NewDocumentCommand{\csMathLoadAMSMathTools}{}%
 {%
     \@ifpackageloaded{newtxmath}{}{\RequirePackage{amssymb}}%
     \RequirePackage{mathtools}%
@@ -577,11 +556,11 @@
         \RequirePackage[T1]{fontenc}
         \RequirePackage{sansmath}
 
-        \newcommand{\csMathPDFMono}%
+        \NewDocumentCommand{\csMathPDFMono}{}%
         {%
             \RequirePackage[scaled=1.03]{inconsolata}%
         }
-        \newcommand{\csMathPDFSans}%
+        \NewDocumentCommand{\csMathPDFSans}{}%
         {%
             \RequirePackage
             [%
@@ -664,7 +643,7 @@
                     Monospaced%
                 }%
         }
-        \newcommand{\csMathLuaMono}%
+        \NewDocumentCommand{\csMathLuaMono}{}%
         {%
             \csMathCheckFontFile{Inconsolatazi4-Regular.otf}
             \csMathCheckFontFile{Inconsolatazi4-Bold.otf}
@@ -689,7 +668,7 @@
                     }
             ]%
         }
-        \newcommand{\csMathLuaSans}[1][MatchUppercase]%
+        \NewDocumentCommand{\csMathLuaSans}{O{MatchUppercase}}%
         {%
             \csMathCheckFontFile{LibertinusSans-Regular.otf}
             \csMathCheckFontFile{LibertinusSans-Bold.otf}
@@ -715,7 +694,7 @@
                     }
             ]%
         }
-        \newcommand{\csMathLuaMathSans}%
+        \NewDocumentCommand{\csMathLuaMathSans}{}%
         {%
             \setmathfont{LibertinusSans-Regular.otf}[
                 BoldFont = LibertinusSans-Bold.otf, %
@@ -748,7 +727,7 @@
                     }
             ]%
         }
-        \newcommand{\csMathLuaMathMono}%
+        \NewDocumentCommand{\csMathLuaMathMono}{}%
         {%
             \setmathfont{Inconsolatazi4-Regular.otf}[
                 BoldFont = Inconsolatazi4-Bold.otf, %
@@ -1618,8 +1597,8 @@
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         % Alphabet Allocation
         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-        \providecommand \bmmax{0}%
-        \providecommand \hmmax{0}
+        \ProvideExpandableDocumentCommand{\bmmax}{}{0}%
+        \ProvideExpandableDocumentCommand{\hmmax}{}{0}
         \RequirePackage{bm}
         \setcounter{localmathalphabets}{0}
         \csMathDefineBoldAlphabets
@@ -1701,7 +1680,7 @@
         {
             \counterwithout * {equation} {chapter}
         }
-        \renewcommand \theequation
+        \cs_set:Npn \theequation
         {
             \arabic {equation}
         }
@@ -1813,8 +1792,8 @@
 {
     \csMathIfFeature {references}
     {
-        \renewcommand \backref [1] {}
-        \renewcommand \backrefalt [4]
+        \cs_set:Npn \backref ##1 {}
+        \cs_set:Npn \backrefalt ##1##2##3##4
         {
             \ifcase ##1\or (Cited~on~page\nobreakspace ##2).\else (Cited~on~pages\nobreakspace ##2).\fi
         }
@@ -2608,6 +2587,61 @@
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Preprint Notices
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Title descriptions adapt the interface of hep-title 1.5, Jan Hajer, LPPL 1.3c.
+\ExplSyntaxOn
+\cs_new_protected:Npn \csMathSetupPreprint
+{
+    \RequirePackage {varwidth}
+    \box_new:N \l__csmath_preprint_box
+    \tl_new:N \g__csmath_preprint_text_tl
+    \tl_new:N \g__csmath_preprint_font_tl
+    \tl_gset:Nn \g__csmath_preprint_font_tl {\scshape\small\raggedleft}
+    \bool_new:N \g__csmath_preprint_placed_bool
+    \NewDocumentCommand \preprintfont {m}
+        { \tl_gset:Nn \g__csmath_preprint_font_tl {##1} }
+    \NewDocumentCommand \preprint {m}
+    {
+        \tl_if_empty:NTF \g__csmath_preprint_text_tl
+            { \tl_gset:Nn \g__csmath_preprint_text_tl {##1} }
+            { \tl_gput_right:Nn \g__csmath_preprint_text_tl {\\##1} }
+    }
+    \AddToHook {cmd/maketitle/before} [csmath/preprint]
+    {
+        \bool_if:NF \g__csmath_preprint_placed_bool
+        {
+            \tl_if_empty:NF \g__csmath_preprint_text_tl
+            {
+                \bool_gset_true:N \g__csmath_preprint_placed_bool
+                \AddToHookNext {shipout/foreground}
+                {
+                    \sbox \l__csmath_preprint_box
+                    {
+                        \begin {varwidth} {\textwidth}
+                            \normalfont \g__csmath_preprint_font_tl
+                            \g__csmath_preprint_text_tl
+                        \end {varwidth}
+                    }
+                    \put (
+                        \dimexpr 1in+\oddsidemargin+\textwidth-\wd\l__csmath_preprint_box\relax,
+                        \dimexpr -1in-\topmargin-2pt-\ht\l__csmath_preprint_box\relax
+                    )
+                    { \usebox \l__csmath_preprint_box }
+                }
+            }
+        }
+    }
+    \NewDocumentCommand \csMathTitleDescription {m}
+    {
+        \AddToHook {cmd/maketitle/after} [csmath/title-description]
+            { \begin {center} \small \normalfont ##1 \end {center} }
+    }
+}
+\ExplSyntaxOff
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Document Layout
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
@@ -2736,47 +2770,7 @@
     }
 
 
-    % Project-owned title descriptions, deeply inspired by hep-title 1.5.
-    % Native titling/authblk layout remains the owner of author and affiliation rendering.
-    % Preprint interface adapted from hep-title 1.5, Jan Hajer, LPPL 1.3c.
-    % Use the kernel shipout hook so existing titling hooks remain untouched.
-    \RequirePackage{varwidth}
-    \newsavebox{\csMathPreprintBox}
-    \def\csMathPreprintText{}
-    \def\csMathPreprintFont{\scshape\small\raggedleft}
-    \newif\ifcsMathPreprintPlaced
-    \NewDocumentCommand{\preprintfont}{m}{%
-        \gdef\csMathPreprintFont{#1}%
-    }
-    \NewDocumentCommand{\preprint}{m}{%
-        \ifx\csMathPreprintText\@empty
-            \gdef\csMathPreprintText{#1}%
-        \else
-            \g@addto@macro\csMathPreprintText{\\#1}%
-        \fi
-    }
-    \AddToHook{cmd/maketitle/before}[csmath/preprint]{%
-        \ifcsMathPreprintPlaced\else
-            \ifx\csMathPreprintText\@empty\else
-                \global\csMathPreprintPlacedtrue
-                \AddToHookNext{shipout/foreground}{%
-                    \sbox\csMathPreprintBox{%
-                        \begin{varwidth}{\textwidth}%
-                            \normalfont\csMathPreprintFont\csMathPreprintText
-                        \end{varwidth}%
-                    }%
-                    \put(\dimexpr 1in+\oddsidemargin+\textwidth-\wd\csMathPreprintBox\relax,%
-                    \dimexpr -1in-\topmargin-2pt-\ht\csMathPreprintBox\relax){%
-                        \usebox\csMathPreprintBox}%
-                }%
-            \fi
-        \fi
-    }
-    \NewDocumentCommand{\csMathTitleDescription}{m}{%
-        \AddToHook{cmd/maketitle/after}[csmath/title-description]{%
-            \begin{center}\small\normalfont #1\end{center}%
-        }%
-    }
+    \csMathSetupPreprint
 
     \newlength{\goldenunit}
     \setlength{\goldenunit}{1cm}
@@ -2803,17 +2797,17 @@
             }%
         }
 
-        \newcommand{\csMathPageNumber}{\thepage}
+        \NewExpandableDocumentCommand{\csMathPageNumber}{}{\thepage}
         \csMathIfFeature{lastpage}%
         {%
             \RequirePackage{lastpage}
-            \renewcommand{\csMathPageNumber}%
+            \RenewExpandableDocumentCommand{\csMathPageNumber}{}%
             {%
                 \thepage \,/\,\pageref{LastPage}%
             }%
         }
 
-        \AtBeginDocument
+        \AddToHook{begindocument}
         {%
             \fancyhead[CE]%
             {%
@@ -3135,8 +3129,8 @@
             \par
             \end{center}%
         }
-        \renewcommand{\Authfont}{\csMathAuthorFont}
-        \renewcommand{\Affilfont}{\csMathInstituteFont}
+        \RenewExpandableDocumentCommand{\Authfont}{}{\csMathAuthorFont}
+        \RenewExpandableDocumentCommand{\Affilfont}{}{\csMathInstituteFont}
 
     }
     \csMathIfFeature{sanshdr}

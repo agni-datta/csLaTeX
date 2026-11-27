@@ -5,7 +5,7 @@
 % GitHub  : https://github.com/agni-datta/csLaTeX
 % License : LPPL v1.3c
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{llncscrypto}[2026/11/01 v4.0.3 Publisher-preserving LNCS extensions]
+\ProvidesPackage{llncscrypto}[2026/11/27 v4.1.0 Publisher-preserving LNCS extensions]
 \ExplSyntaxOn
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -47,11 +47,6 @@
         {
             \csLlncsSelect {format} {#1}
         },
-    preprint .code:n =
-        {
-            \csLlncsSelect {format} {preprint}
-        },
-    preprint .value_forbidden:n = true,
     draft .code:n =
         {
             \csLlncsSelect {status} {draft}
@@ -62,11 +57,6 @@
             \csLlncsSelect {status} {final}
         },
     final .value_forbidden:n = true,
-    nonotes .code:n =
-        {
-            \csLlncsSelect {annotations} {false}
-        },
-    nonotes .value_forbidden:n = true,
     theorems .choices:nn =
         {
             inherit,
@@ -200,7 +190,7 @@
     \csLlncsIf:nnT {format} {camera-ready}
     {
         \PackageError {llncscrypto} {#1~requires~format=preprint}
-        {This~feature~changes~publisher-owned~formatting.~Remove~it~or~select~preprint.}
+        {This~feature~changes~publisher-owned~formatting.~Select~format=preprint.}
     }
 }
 
@@ -506,7 +496,7 @@
     \pagestyle {fancy}
     \fancyhf {}
     \fancyfoot [C] {\thepage}
-    \renewcommand \headrulewidth {0pt}
+    \cs_set:Npn \headrulewidth {0pt}
 }
 \ProvideDocumentCommand \preprint
 {
@@ -540,7 +530,7 @@
             scrtime,
             prelim2e
         }
-        \renewcommand \PrelimText
+        \cs_set:Npn \PrelimText
         {
             \normalfont \footnotesize
             Draft~\number \year -\number \month -\number \day {}~\thistime ;~not~for~distribution
@@ -700,7 +690,7 @@
         O {Proof~of~Claim}
     }
     {
-        \renewcommand \proofname {#1}
+        \cs_set:Npn \proofname {#1}
         \begin {proof}
     }
     {
@@ -726,7 +716,7 @@
     {
         \IfNoValueF {#1}
         {
-            \renewcommand \proofname {#1}
+            \cs_set:Npn \proofname {#1}
         }
         \csLlncsNativeProof \relax
     }
@@ -1251,7 +1241,7 @@
     {
         \csLlncsIf:nnTF {boxes} {true}
         {
-            \def \FrameCommand {\fbox}
+            \cs_set:Npn \FrameCommand {\fbox}
             \MakeFramed
             {
                 \advance \hsize -\width \FrameRestore
@@ -1275,7 +1265,7 @@
     {
         \csLlncsIf:nnTF {boxes} {true}
         {
-            \def \FrameCommand ##1
+            \cs_set:Npn \FrameCommand ##1
             {
                 \vrule width.5pt\hspace {.6em}##1
             }
@@ -1566,7 +1556,7 @@
     }
     \cs_if_exist:NTF \color
     {
-        \renewcommand \highlightcolor {#1}
+        \cs_set:Npn \highlightcolor {#1}
     }
     {
         \PackageError {llncscrypto} {Color~support~is~not~loaded} {Load~xcolor~explicitly~in~the~preprint~preamble.}
@@ -1626,7 +1616,8 @@
 }
 \ProvideDocumentCommand \footnotesymb {m+m}
 {
-    \group_begin: \renewcommand \thefootnote {#1}
+    \group_begin:
+    \cs_set:Npn \thefootnote {#1}
     \footnote [0] {#2}
     \group_end:
 }

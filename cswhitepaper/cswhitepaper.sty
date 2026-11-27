@@ -6,9 +6,8 @@
 % License : LPPL v1.3c
 
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{cswhitepaper}[2026/08/25 v5.2 Style for professional whitepapers and reports]
+\ProvidesPackage{cswhitepaper}[2026/11/27 v5.3 Technical reports and drafting annotations]
 
-\RequirePackage{l3keys2e}
 \makeatletter
 \ExplSyntaxOn
 
@@ -22,24 +21,21 @@
 {
     draft .bool_gset:N = \g_csw_draft_bool ,
     draft .initial:n = false,
+    final .code:n = { \bool_gset_false:N \g_csw_draft_bool },
+    final .value_forbidden:n = true,
     unknown .code:n =
         {
-            \PackageWarning {cswhitepaper} {Unknown~option~`#1'~ignored}
+            \PackageWarning {cswhitepaper} {Unknown~option~'\l_keys_key_str'~ignored}
         },
 }
-\ProcessKeysOptions {cswhitepaper}
-
-\newif \ifcsw@draft
-\bool_if:NTF \g_csw_draft_bool {\csw@drafttrue} {\csw@draftfalse}
-
+\ProcessKeyOptions [cswhitepaper]
+\cs_new:Npn \csw@draftTF { \bool_if:NTF \g_csw_draft_bool }
+\cs_new:Npn \csw@draftT { \bool_if:NT \g_csw_draft_bool }
 \ExplSyntaxOff
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Core packages
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\tracinglostchars =0
-\def \@font@warning #1{}
 
 \RequirePackage{calc}
 \RequirePackage{etoolbox}
@@ -158,7 +154,7 @@
 \RequirePackage{marginnote}
 \RequirePackage{subcaption}
 
-\AtBeginDocument
+\AddToHook{begindocument}
 { %
     \captionsetup
     { %
@@ -776,7 +772,7 @@
     openproblem*/Open Problem
 }
 \global \qedsymbol{\commonsymb}
-\renewcommand{\proofSymbol}%
+\RenewExpandableDocumentCommand{\proofSymbol}{}%
 {%
     \the \qedsymbol
 }
@@ -927,7 +923,7 @@
 % Draft annotations
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\ifcsw@draft
+\csw@draftTF{%
     \ProvideDocumentCommand{\added}{m}%
     {%
         \textcolor{OliveDrab4}{#1}%
@@ -1031,7 +1027,7 @@
             }%
         }%
     }
-\else
+}{%
     \ProvideDocumentCommand{\added}{m}{#1}
     \ProvideDocumentCommand{\changed}{m}{#1}
     \ProvideDocumentCommand{\fixme}{m}{}
@@ -1040,125 +1036,121 @@
     \ProvideDocumentCommand{\query}{m}{}
     \ProvideDocumentCommand{\removed}{m}{}
     \ProvideDocumentCommand{\todo}{m}{}
-\fi
-
-\NewDocumentCommand{\newguymarker}{mmm}%
-{%
-    \ifcsw@draft
-        \expandafter \NewDocumentCommand \csname #1\endcsname{m}%
-        {%
-            \textcolor{#3}%
-            {%
-                ##1\ \textsc{#2}%
-            }%
-            \marginnote
-            {%
-                \textcolor{#3}%
-                {%
-                    \LARGE $\star $%
-                }%
-            }%
-        }%
-    \else
-        \expandafter \NewDocumentCommand \csname #1\endcsname{m}{}%
-    \fi
 }
 
-\ProvideDocumentCommand{\csw@colorize}{}%
-{%
-    \color{Firebrick2}%
-}
-
-\NewDocumentCommand{\csw@brokenrefmark}{m}%
-{ %
-    \marginnote [
-        {%
-            \csw@colorize \normalfont \smash
-            {%
-                \LARGE $\star $%
-            }\,\tiny \sffamily #1%
-        }
-    ]%
-    { %
-        {%
-            \csw@colorize \normalfont \smash
-            {%
-                \LARGE $\star $%
-            }\,\tiny \sffamily #1%
+\ExplSyntaxOn
+\cs_new_protected:Npn \__cswhitepaper_author_marker:Nnn #1#2#3
+{
+    \bool_if:NTF \g_csw_draft_bool
+    {
+        \NewDocumentCommand #1 {m}
+        {
+            \textcolor {#3} {##1~\textsc {#2}}
+            \marginnote { \textcolor {#3} {\LARGE $\star$} }
         }
     }
+    { \NewDocumentCommand #1 {m} {} }
 }
 
-\newbool{csw@markundef}
-\booltrue{csw@markundef}
+\NewDocumentCommand \newguymarker {mmm}
+{
+    \tl_if_single_token:nTF {#1}
+    {
+        \token_if_cs:NTF #1
+            { \__cswhitepaper_author_marker:Nnn #1 {#2} {#3} }
+            { \exp_args:Nc \__cswhitepaper_author_marker:Nnn {#1} {#2} {#3} }
+    }
+    { \exp_args:Nc \__cswhitepaper_author_marker:Nnn {#1} {#2} {#3} }
+}
+\ExplSyntaxOff
 
-\xpretocmd{\G@refundefinedtrue}%
-{ %
-    \ifbool{csw@markundef}%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Draft Reference Markers
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ExplSyntaxOn
+\bool_new:N \l__cswhitepaper_mark_undefined_bool
+\bool_set_true:N \l__cswhitepaper_mark_undefined_bool
+\cs_new:Npn \csw@markundefinedT
+    { \bool_if:NT \l__cswhitepaper_mark_undefined_bool }
+\cs_new_protected:Npn \csw@markundefinedon
+    { \bool_set_true:N \l__cswhitepaper_mark_undefined_bool }
+\cs_new_protected:Npn \csw@markundefinedoff
+    { \bool_set_false:N \l__cswhitepaper_mark_undefined_bool }
+\ExplSyntaxOff
+
+\csw@draftT{%
+    \ProvideDocumentCommand{\csw@colorize}{}%
+    {%
+        \color{Firebrick2}%
+    }
+
+    \NewDocumentCommand{\csw@brokenrefmark}{m}%
     { %
-        \csw@brokenrefmark
-        {%
-            \@ifundefined{@citeb}{}{\@citeb}%
+        \marginnote [
+            {%
+                \csw@colorize \normalfont \smash
+                {%
+                    \LARGE $\star $%
+                }\,\tiny \sffamily #1%
+            }
+        ]%
+        { %
+            {%
+                \csw@colorize \normalfont \smash
+                {%
+                    \LARGE $\star $%
+                }\,\tiny \sffamily #1%
+            }
         }
-    }{}
-}{}{}
+    }
 
-\let \csw@old@setref \@setref
-\RenewDocumentCommand{\@setref}{m m m}%
-{ %
-    \ifx #1\relax \csw@brokenrefmark{#3}%
-    \fi
-    \boolfalse{csw@markundef}%
-    \csw@old@setref{#1}{#2}{#3}%
-    \booltrue{csw@markundef}%
+
+    \xpretocmd{\G@refundefinedtrue}%
+    { %
+        \csw@markundefinedT
+        { %
+            \csw@brokenrefmark
+            {%
+                \@ifundefined{@citeb}{}{\@citeb}%
+            }
+        }%
+    }{}{}
+
+    \let \csw@old@setref \@setref
+    \RenewDocumentCommand{\@setref}{m m m}%
+    { %
+        \ifx #1\relax \csw@brokenrefmark{#3}%
+        \fi
+        \csw@markundefinedoff
+        \csw@old@setref{#1}{#2}{#3}%
+        \csw@markundefinedon
+    }
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Paragraph headings
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newif \ifcsw@haspunctuation
+\ExplSyntaxOn
+\bool_new:N \l__cswhitepaper_heading_punctuation_bool
 
-\def \csw@checkpunctuation #1%
-{%
-    \ifx \csw@checkpunctuation #1\csw@checkpunctuation \else
-        \csw@haspunctuationtrue
-    \fi
+\cs_new_protected:Npn \__cswhitepaper_heading_with_period:nn #1#2
+{
+    \bool_set_false:N \l__cswhitepaper_heading_punctuation_bool
+    \clist_map_inline:nn {.,?,!,#2}
+    {
+        \tl_if_in:nnT {#1 \q_stop} {##1 \q_stop}
+            { \bool_set_true:N \l__cswhitepaper_heading_punctuation_bool }
+    }
+    #1
+    \bool_if:NF \l__cswhitepaper_heading_punctuation_bool {.}
 }
-
-\def \csw@checkdot #1.\csw@delim #2\csw@stop
-{%
-    \csw@checkpunctuation{#2}%
+\cs_new_protected:Npn \csw@appendpunctuationifneeded #1
+{
+    \exp_args:NnV \__cswhitepaper_heading_with_period:nn {#1} \c_colon_str
 }
-\def \csw@checkquestion #1?\csw@delim #2\csw@stop
-{%
-    \csw@checkpunctuation{#2}%
-}
-\def \csw@checkexclam #1!\csw@delim #2\csw@stop
-{%
-    \csw@checkpunctuation{#2}%
-}
-\def \csw@checkcolon #1:\csw@delim #2\csw@stop
-{%
-    \csw@checkpunctuation{#2}%
-}
-
-\def \csw@appendpunctuationifneeded #1%
-{%
-    \csw@haspunctuationfalse
-    \csw@checkdot #1\csw@delim .\csw@delim \csw@stop
-    \csw@checkquestion #1\csw@delim ?\csw@delim \csw@stop
-    \csw@checkexclam #1\csw@delim !\csw@delim \csw@stop
-    \csw@checkcolon #1\csw@delim :\csw@delim \csw@stop
-    #1\ifcsw@haspunctuation \else .\fi
-}
-
-\def \csw@ignorewhitespaceandimplicitpars
-{%
-    \begingroup
-    \catcode 13=10\relax
-    \@ifnextchar \relax{\endgroup}{\endgroup}%
-}
+\ExplSyntaxOff
 
 \NewDocumentCommand{\csw@paragraphhead}{m}%
 {%
@@ -1193,7 +1185,7 @@
     \csw@subparagraphhead{#1}%
 }
 
-\AtBeginDocument
+\AddToHook{begindocument}
 {%
     \RenewDocumentCommand{\paragraph}{m}%
     {%

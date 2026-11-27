@@ -4,7 +4,7 @@
 % Author: Agni Datta -- https://github.com/agni-datta/csLaTeX
 % License: LPPL v1.3c. Independently maintained; no publisher certification.
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{eudoxus}[2026/10/10 v2.0.1 Mathematical writing for pdfLaTeX]
+\ProvidesPackage{eudoxus}[2026/11/27 v2.1.0 Mathematical writing for pdfLaTeX]
 \ExplSyntaxOn
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -181,8 +181,7 @@
     vectors,
     upright-greek,
     ragged-bottom,
-    hacks,
-    siam
+    hacks
 }
 {
     \csEudoxChoice {#1}
@@ -210,31 +209,9 @@
 }
 \keys_define:nn {eudoxus}
 {
-    nomath .meta:n = {math = false},
-    notheorems .meta:n = {theorems = none},
-    fonts .meta:n = {font = latinmodern},
-    nofonts .meta:n = {font = inherit},
-    pazobiolinum .meta:n = {font = pazobiolinum},
-    nopazobiolinum .meta:n = {font = latinmodern},
-    nolayout .meta:n = {layout = inherit},
-    notcs .meta:n = {tcs = false},
-    noepigraph .meta:n = {epigraph = false},
-    notitlepatch .meta:n = {titlepatch = false},
-    nohacks .meta:n = {hacks = false},
-    nosiam .meta:n = {siam = false},
-    amshacks .meta:n =
-        {
-            ams-addresses = true,
-            tags = right
-        },
-    noamshacks .meta:n =
-        {
-            ams-addresses = false,
-            tags = inherit
-        },
     unknown .code:n =
         {
-            \csEudoxError
+            \msg_fatal:nnx {eudoxus} {error}
             {
                 Unknown~option~'\l_keys_key_str '.
             }
@@ -273,14 +250,6 @@
         }
     }
 }
-\csEudoxEnabled:nT {siam}
-{
-    \bool_if:NF \g_csEudoxSiam_bool
-    {
-        \csEudoxError {The~siam~alias~requires~the~native~SIAM~class.}
-    }
-}
-
 \cs_new_protected:Npn \csEudoxResolveAuto #1#2
 {
     \tl_if_eq:cnT {g_csEudox_#1_tl} {auto}
@@ -639,7 +608,7 @@
             }
         \AddToHook {begindocument}
         {
-            \renewcommand \baselinestretch {\g_csEudoxStretch_tl}
+            \cs_set:Npn \baselinestretch {\g_csEudoxStretch_tl}
             \normalsize
         }
     }
@@ -798,8 +767,8 @@
 \csEudoxEnabled:nT {math-tools}
 {
     \RequirePackage {mathtools}
-    \providecommand \bmmax {0}
-    \providecommand \hmmax {0}
+    \ProvideExpandableDocumentCommand \bmmax {} {0}
+    \ProvideExpandableDocumentCommand \hmmax {} {0}
     \RequirePackage {bm}
     \RequirePackage {braket}
 }
@@ -894,9 +863,9 @@
 \csEudoxEnabled:nT {epigraph}
 {
     \RequirePackage {epigraph}
-    \renewcommand \epigraphflush {flushright}
-    \renewcommand \textflush {flushright}
-    \renewcommand \sourceflush {flushright}
+    \cs_set:Npn \epigraphflush {flushright}
+    \cs_set:Npn \textflush {flushright}
+    \cs_set:Npn \sourceflush {flushright}
     \setlength \epigraphwidth
     {
         .6\textwidth
@@ -961,14 +930,14 @@
 {
     \cs_if_exist:NT \bibliofont
     {
-        \renewcommand \bibliofont {\small}
+        \cs_set:Npn \bibliofont {\small}
     }
     \AddToHook {env/thebibliography/begin}
     {
         \small
         \tl_if_eq:cnT {g_csEudox_bibliography_tl} {legacy}
         {
-            \renewcommand \baselinestretch {1.075}
+            \cs_set:Npn \baselinestretch {1.075}
             \selectfont
         }
     }
@@ -1471,10 +1440,10 @@
     {
         \bool_if:NTF \g_csEudoxSiam_bool
         {
-            \renewcommand \proofSymbol {#1}
+            \cs_set:Npn \proofSymbol {#1}
         }
         {
-            \renewcommand \qedsymbol {#1}
+            \cs_set:Npn \qedsymbol {#1}
         }
     }
     \ProvideDocumentCommand \SetQEDSymbol {m}

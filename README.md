@@ -12,22 +12,24 @@ date modified: Wednesday, October 14th 2026, 3:27:54 am
 
 LaTeX packages for mathematics, theoretical computer science, cryptography and teaching.
 
+All twelve packages use the LaTeX3 interfaces built into the June 2022 LaTeX kernel and later releases.
+
 ### Packages
 
 | Package                                     | Version | Purpose                                                              |
 | ------------------------------------------- | ------- | -------------------------------------------------------------------- |
 | [codelines](codelines/README.md)            | 2.0.1   | Pseudocode with nested line numbering and references.                |
-| [csmath](csmath/README.md)                  | 1.2.3   | Mathematics, fonts, theorems and optional document features.         |
-| [csdeferproofs](csdeferproofs/README.md)    | 3.0.2   | Inline proofs or proofs deferred to an appendix.                     |
-| [csextras](csextras/README.md)              | 2.0     | Optional tables, diagrams, lists, bibliography and other utilities.  |
-| [cslecture](cslecture/README.md)            | 4.0.1   | Individual lectures, course books and scribe notes.                  |
-| [cspresentation](cspresentations/README.md) | 4.1.0   | Flat Nord Beamer themes with sans-serif text and mathematics.           |
+| [csmath](csmath/README.md)                  | 1.3.0   | Mathematics, fonts, theorems and optional document features.         |
+| [csdeferproofs](csdeferproofs/README.md)    | 3.1.0   | Inline proofs or proofs deferred to an appendix.                     |
+| [csextras](csextras/README.md)              | 2.1.0   | Optional tables, diagrams, lists, bibliography and other utilities.  |
+| [cslecture](cslecture/README.md)            | 4.0.2   | Individual lectures, course books and scribe notes.                  |
+| [cspresentation](cspresentations/README.md) | 4.1.1   | Flat Nord Beamer themes with sans-serif text and mathematics.           |
 | [csresume](csresume/README.md)              | 5.14.1  | Academic CVs and résumés.                                            |
-| [csthm](csthm/README.md)                    | 4.2.1   | Theorem and proof environments.                                      |
-| [cswhitepaper](cswhitepaper/README.md)      | 5.2     | Technical reports and author annotations.                            |
-| [eudoxus](eudoxus/README.md)                | 2.0.1   | An independent pdfLaTeX mathematics framework.                       |
-| [llncscrypto](llncscrypto/README.md)        | 4.0.3   | Extensions for Springer LNCS papers.                                 |
-| [tcscrypto](tcscrypto/README.md)            | 3.9.0   | Complexity and cryptography notation, pseudocode and protocol boxes. |
+| [csthm](csthm/README.md)                    | 4.2.2   | Theorem and proof environments.                                      |
+| [cswhitepaper](cswhitepaper/README.md)      | 5.3     | Technical reports and author annotations.                            |
+| [eudoxus](eudoxus/README.md)                | 2.1.0   | An independent pdfLaTeX mathematics framework.                       |
+| [llncscrypto](llncscrypto/README.md)        | 4.1.0   | Extensions for Springer LNCS papers.                                 |
+| [tcscrypto](tcscrypto/README.md)            | 3.10.0  | Complexity and cryptography notation, pseudocode and protocol boxes. |
 
 ### Installation
 

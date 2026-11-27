@@ -8,7 +8,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 <!-- @format -->
 
-## tcscrypto 3.9.0
+## tcscrypto 3.10.0
 
 Notation for complexity theory, cryptography and mathematical writing. The package includes complexity classes, computational problems, primitives, algorithms, probability notation, pseudocode keywords and protocol boxes.
 
@@ -29,13 +29,13 @@ Use pdfLaTeX or LuaLaTeX. Load csmath before tcscrypto when using both. For LNCS
 | Option       | Default | Effect                                                                         |
 | ------------ | ------- | ------------------------------------------------------------------------------ |
 | `classfont`  | `sansbold` | `sansbold`, `sans` or `bold` for complexity classes.                        |
-| `small`      | false   | Smaller class, algorithm and problem-acronym lettering.                        |
-| `noemph`     | false   | Sans-serif emphasis.                                                           |
 | `toc`        | true    | Loads tocbibind and, outside LNCS, setspace; defines `\toc`.                   |
 | `notoc`      |—| Disables TOC setup.                                                            |
 | `venuestyle` | false   | Omits appendix loading and adjusts venue spacing. Do not use with llncscrypto. |
 
 Boolean options accept `=true` and `=false`. The package uses the document’s fonts. Particular commands may need AMS symbols, color, graphics or reference packages; load these separately if the document does not use csmath.
+
+If your document uses the former `small` or `noemph` options, use local font sizing or `\textsf` where needed.
 
 ### Classes and problems
 

@@ -10,7 +10,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 ## csmath
 
-A mathematical foundation with explicit font selection, theorem integration through `csthm`, and optional manuscript utilities. Author: Agni Datta. License: LPPL v1.3c. Version 1.2.3.
+A mathematical foundation with explicit font selection, theorem integration through `csthm`, and optional manuscript utilities. Author: Agni Datta. License: LPPL v1.3c. Version 1.3.0.
 
 Requires LaTeX 2022-06-01 or newer, pdfLaTeX or LuaLaTeX, and `csthm` 4.2.1 or newer. Distribute **both** `csmath.sty` and `csthm.sty`. XeLaTeX is not supported. Documents select their own languages.
 
@@ -49,13 +49,12 @@ The defaults are `mode=article`, `font=inherit`, `font-policy=compatible`, `theo
 
 ### Complete option reference
 
-Every selection is validated. Repeated identical values are harmless; contradictory values, unknown keys, invalid choices, and values on bare font aliases are errors. Options cannot reinitialize an already loaded package.
+The package validates each key and rejects contradictory values, unknown keys, and invalid choices. You can repeat the same option value, and the package uses the same configuration. If your document uses a bare font name such as `concrete`, select it with `font=concrete`.
 
 | Option                | Accepted values                                                                                      | Default / effect                                                                    |
 | --------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `mode`                | `article`, `manuscript`, `book`, `venue`                                                             | `article`; see above                                                                |
 | `font`                | `inherit`, the eight names below                                                                     | `inherit`; initialized once                                                         |
-| Bare font name        | `baskervaldx`, `concrete`, `garamond`, `gfsdidot`, `kpfonts`, `latinmodern`, `libertine`, `palatino` | Alias for `font=name`; no value allowed                                             |
 | `font-policy`         | `compatible`, `strict`                                                                               | `compatible` warns on the four documented pdfLaTeX fallbacks; strict errors instead |
 | `theorems`            | `normal`, `fancy`, `oldschool`, `none`, `inherit`                                                    | `oldschool`, except venue or a preloaded csthm default to inherit                   |
 | `numberwithin`        | `section`, `chapter`, `none`                                                                         | `section`; book defaults to `chapter`; explicit requests must match preloaded csthm |

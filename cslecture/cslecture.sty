@@ -4,7 +4,7 @@
 % Author: Agni Datta | https://github.com/agni-datta/csLaTeX
 % License: LaTeX Project Public License v1.3c
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{cslecture}[2026/10/10 v4.0.1 Shared lecture framework]
+\ProvidesPackage{cslecture}[2026/11/27 v4.0.2 Shared lecture framework]
 \makeatletter
 \ExplSyntaxOn
 
@@ -649,7 +649,7 @@
     {
         \scshape \csLectureCourse
     }
-    \renewcommand \headrulewidth {.5pt}
+    \cs_set:Npn \headrulewidth {.5pt}
 }
 
 \cs_new_protected:Npn \csLectureChapterBox #1#2

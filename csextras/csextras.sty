@@ -4,7 +4,7 @@
 % Author: Agni Datta. https://github.com/agni-datta/csLaTeX
 % Maintained work, LPPL 1.3c.
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{csextras}[2026/10/10 v2.0 Explicit optional facilities for csLaTeX]
+\ProvidesPackage{csextras}[2026/11/27 v2.1.0 Explicit optional facilities for csLaTeX]
 \ExplSyntaxOn
 \msg_new:nnn {csextras} {configuration} {#1}
 \cs_new_protected:Npn \csExtrasError #1
@@ -89,10 +89,8 @@
     hyperxmp,
     index,
     listings,
-    loadmacros,
     metadata,
     minted,
-    nowarning,
     numbering,
     orcid,
     pdftools,
@@ -102,7 +100,6 @@
     tocbibind,
     verbatim,
     watermark,
-    zcref,
     abstract,
     amsaddr,
     informalheaders,
@@ -111,10 +108,7 @@
     chapterabstract,
     lettrine,
     algorithmtwoe,
-    crazybib,
-    crazynumbering,
     indentfirst,
-    nagmode,
     parskip,
     tightcaptions,
     todonotes
@@ -215,10 +209,6 @@
         }
 }
 \ProcessKeyOptions [csextras]
-\bool_if:NT \g_csextras_nowarning_bool
-{
-    \PackageWarningNoLine {csextras} {nowarning~is~obsolete;~normal~diagnostics~remain~enabled}
-}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Foundation Configuration
@@ -299,7 +289,6 @@
             titlepage,
             tocspacing,
             numbering,
-            crazynumbering,
             tightcaptions,
             parskip,
             indentfirst,
@@ -340,21 +329,11 @@
 {
     \csExtrasError {algorithm~and~algorithmtwoe~select~conflicting~float~providers.}
 }
-\bool_if:nT
-{
-    \g_csextras_numbering_bool &&\g_csextras_crazynumbering_bool
-}
-{
-    \csExtrasError {numbering~and~crazynumbering~select~conflicting~depths.}
-}
-\bool_if:nT
-{
-    \g_csextras_bibliography_bool ||\g_csextras_crazybib_bool
-}
+\bool_if:NT \g_csextras_bibliography_bool
 {
     \cs_new_protected:Npn \csExtrasValidateBibliography
     {
-        \csExtrasError {Selected~bibliography/crazybib~features~require~BibTeX~and~conflict~with~biblatex.}
+        \csExtrasError {The~bibliography~feature~requires~BibTeX~and~conflicts~with~biblatex.}
     }
     \@ifpackageloaded {biblatex} {\csExtrasValidateBibliography} {}
     \AddToHook {package/biblatex/before} [csextras] {\csExtrasValidateBibliography}
@@ -380,32 +359,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % References
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\bool_if:NT \g_csextras_zcref_bool
-{
-    \prop_get:NnNT \g_csExtrasChoices_prop {references} \l_tmpa_tl
-    {
-        \tl_if_eq:NnT \l_tmpa_tl {none}
-        {
-            \csExtrasError {zcref~conflicts~with~references=none.}
-        }
-    }
-    \str_case:Vn \g_csextras_references_tl
-    {
-        {none}
-        {
-            \tl_gset:Nn \g_csextras_references_tl {zref}
-        }
-        {hyperref}
-        {
-            \tl_gset:Nn \g_csextras_references_tl {zref}
-        }
-        {cleveref}
-        {
-            \tl_gset:Nn \g_csextras_references_tl {both}
-        }
-    }
-}
 
 \cs_new_protected:Npn \csExtrasLoadHyperref
 {
@@ -640,10 +593,10 @@
 
 \bool_if:NT \g_csextras_figureposition_bool
 {
-    \renewcommand {\topfraction} {0.92}
-    \renewcommand {\bottomfraction} {0.82}
-    \renewcommand {\textfraction} {0.06}
-    \renewcommand {\floatpagefraction} {0.78}
+    \cs_set:Npn \topfraction {0.92}
+    \cs_set:Npn \bottomfraction {0.82}
+    \cs_set:Npn \textfraction {0.06}
+    \cs_set:Npn \floatpagefraction {0.78}
     \setcounter {topnumber} {3}
     \setcounter {bottomnumber} {2}
     \setcounter {totalnumber} {4}
@@ -786,9 +739,9 @@
 \bool_if:NT \g_csextras_epigraph_bool
 {
     \RequirePackage {epigraph}
-    \renewcommand {\epigraphflush} {flushright}
-    \renewcommand {\textflush} {flushright}
-    \renewcommand {\sourceflush} {flushright}
+    \cs_set:Npn \epigraphflush {flushright}
+    \cs_set:Npn \textflush {flushright}
+    \cs_set:Npn \sourceflush {flushright}
     \let \csExtrasSavedEpigraph \epigraph
     \RenewDocumentCommand \epigraph {mm}
     {
@@ -1438,31 +1391,6 @@
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Local Macros
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\bool_if:NT \g_csextras_loadmacros_bool
-{
-    \clist_map_inline:nn
-    {
-        settings.tex,
-        macros.tex,
-        commands.tex
-    }
-    {
-        \file_if_exist:nF {#1}
-        {
-            \csExtrasError {loadmacros~requires~local~file~'#1'.}
-        }
-    }
-    \ExplSyntaxOff
-    \input {settings.tex}
-    \input {macros.tex}
-    \input {commands.tex}
-    \ExplSyntaxOn
-}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Glossary
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1690,67 +1618,6 @@
         in~most~CS~venues.~Are~you~sure?
     }
     \RequirePackage {indentfirst}
-}
-
-\bool_if:NT \g_csextras_nagmode_bool
-{
-    \csExtrasNote {nagmode}
-    {
-        nag~will~produce~errors~for~many~otherwise-harmless~constructs.\MessageBreak
-        Read~the~nag~documentation~before~enabling~this~in~production.
-    }
-    \RequirePackage
-    [
-        l2tabu,
-        orthodox
-    ] {nag}
-    \RequirePackage
-    [
-        all,
-        error
-    ] {onlyamsmath}
-}
-
-\bool_if:NT \g_csextras_crazybib_bool
-{
-    \csExtrasNote {crazybib}
-    {
-        natbib+chapterbib+sectionbib~have~many~known~interactions.\MessageBreak
-        Test~thoroughly.~This~configuration~is~not~recommended~for~most~papers.
-    }
-    \@ifpackageloaded {cite}
-    {
-        \csExtrasError {crazybib~conflicts~with~the~cite~package.}
-    } {}
-    \AddToHook {package/cite/before} [csextras]
-    {
-        \csExtrasError {crazybib~conflicts~with~the~cite~package.}
-    }
-    \@ifpackageloaded {natbib} {}
-    {
-        \RequirePackage
-        [
-            round,
-            sort,
-            numbers,
-            sectionbib
-        ] {natbib}
-    }
-    \@ifpackageloaded {chapterbib} {}
-    {
-        \RequirePackage [sectionbib] {chapterbib}
-    }
-}
-
-\bool_if:NT \g_csextras_crazynumbering_bool
-{
-    \csExtrasNote {crazynumbering}
-    {
-        Numbering~to~depth~5~and~TOC~depth~6~is~rarely~appropriate\MessageBreak
-        for~CS~papers.~Reconsider~your~document~structure.
-    }
-    \setcounter {secnumdepth} {5}
-    \setcounter {tocdepth} {6}
 }
 
 \bool_if:NT \g_csextras_tightcaptions_bool

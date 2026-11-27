@@ -5,7 +5,7 @@
 % License: LPPL v1.3c
 
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{csdeferproofs}[2026/10/10 v3.0.2 Reliable deferred and inline proofs]
+\ProvidesPackage{csdeferproofs}[2026/11/27 v3.1.0 Reliable deferred and inline proofs]
 \ExplSyntaxOn
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -16,7 +16,6 @@
 \tl_new:N \g_csDeferReference_tl
 \tl_new:N \g_csDeferProofName_tl
 \tl_new:N \g_csDeferSketchName_tl
-\tl_new:N \g_csDeferCategory_tl
 \tl_new:N \g_csDeferUnprinted_tl
 \prop_new:N \g_csDeferOptions_prop
 
@@ -100,10 +99,6 @@
         {
             \csDeferTextOption {sketchname} \g_csDeferSketchName_tl {#1} {Proof~Sketch}
         },
-    category .code:n =
-        {
-            \csDeferTextOption {category} \g_csDeferCategory_tl {#1} {defaultcategory}
-        },
     unprinted .choices:nn =
         {
             error,
@@ -127,7 +122,6 @@
     commandref,
     proofname,
     sketchname,
-    category,
     unprinted
 }
 {
@@ -141,7 +135,6 @@
 \tl_gset:Nn \g_csDeferReference_tl {cref}
 \tl_gset:Nn \g_csDeferProofName_tl {Proof}
 \tl_gset:Nn \g_csDeferSketchName_tl {Proof~Sketch}
-\tl_gset:Nn \g_csDeferCategory_tl {defaultcategory}
 \tl_gset:Nn \g_csDeferUnprinted_tl {error}
 \ProcessKeyOptions[csdeferproofs]
 

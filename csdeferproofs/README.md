@@ -8,7 +8,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 <!-- @format -->
 
-## csdeferproofs 3.0.2
+## csdeferproofs 3.1.0
 
 In-memory deferred proofs for conference and full-version sources. Author: Agni Datta. License: LPPL v1.3c. Requires LaTeX 2022-06-01 or newer. It loads no theorem package, reference package, or external proof framework and writes no external proof-body file.
 
@@ -51,10 +51,9 @@ Native kernel keys validate choices and reject unknown options. Repeated identic
 | `commandref` | Name of an available one-argument reference command, without a backslash | `cref`            |
 | `proofname`  | Heading text                                                             | `Proof`           |
 | `sketchname` | Heading text                                                             | `Proof Sketch`    |
-| `category`   | Inert compatibility text                                                 | `defaultcategory` |
 | `unprinted`  | `error`, `warning`, `ignore`                                             | `error`           |
 
-`category` does not select queues or introduce a category-management system. The optional compatibility argument to the statement declaration is likewise retained and ignored.
+If your document passes the old `category` option, delete it from the package options.
 
 ### Complete command and environment API
 
@@ -166,4 +165,4 @@ A queue can contain many or long proofs, subject to the TeX engine’s ordinary 
 
 The old implementation overwrote the previous pending statement, retained printed bodies, omitted unprinted bodies silently, and required an undocumented parhead provider. These are corrected. Unknown options now error. Declarations work in both modes, and identical alias declarations are harmless.
 
-Deferred appendix typography now comes from the active proof environment instead of a manually assembled paragraph heading plus appended QED. This intentionally changes some spacing, heading fonts and display-end placement. Equivalent inline output is preserved. The old category option remains inert; no new category framework is introduced.
+Deferred appendix typography now comes from the active proof environment instead of a manually assembled paragraph heading plus appended QED. This intentionally changes some spacing, heading fonts and display-end placement. Equivalent inline output is preserved.

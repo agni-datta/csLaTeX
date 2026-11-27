@@ -8,7 +8,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 <!-- @format -->
 
-## llncscrypto 4.0.3
+## llncscrypto 4.1.0
 
 Research-paper conveniences for the Springer **LNCS** class. Camera-ready mode is the default: the package inherits the class and document’s fonts, layout, headings, theorem counters, captions, bibliography, title and running heads. It does **not** load a mathematical suite, font package, reference provider or formatting dependency by default.
 
@@ -34,10 +34,8 @@ Bare boolean options mean `true`. Repeated identical selections are allowed; con
 | Key                | Default / accepted values                      | Effect and direct dependencies                                                                                                                               |
 | ------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `format`           | `camera-ready`; `preprint`                     | Preprint loads `geometry`, `setspace`, `fancyhdr`; camera-ready loads none.                                                                                  |
-| `preprint`         | bare alias                                     | `format=preprint`.                                                                                                                                           |
-| `draft`, `final`   | `final`                                        | Editorial status, independent of layout. Draft enables local annotations unless `nonotes` is selected.                                                       |
+| `draft`, `final`   | `final`                                        | Editorial status, independent of layout. Draft enables local annotations unless `annotations=false` is selected.                                             |
 | `annotations`      | `false`; boolean                               | Together with `draft`, loads `xcolor`, `marginnote` and shows notes. Final mode hides editorial notes even if the facility was requested.                    |
-| `nonotes`          | bare alias                                     | `annotations=false`; does not change layout.                                                                                                                 |
 | `theorems`         | `inherit`; `extended`                          | Bare `theorems` means `extended`. Adds missing class-style families; no theorem package.                                                                     |
 | `references`       | `none`; `hyperref`, `cleveref`, `zref`, `both` | Loads hyperref and the selected enhanced providers only when absent. Bare means `cleveref`.                                                                  |
 | `reference-names`  | `inherit`; `legacy`                            | Inherit provider conventions and explicit caller names; legacy explicitly requests historical capitalized family names and section symbols.                  |
@@ -149,7 +147,7 @@ Hyperref options, PDF metadata, URL style and bookmarks are caller-owned. The ex
 
 Annotation commands behave as follows:
 
-| Interface                                           | Draft with notes enabled       | Final / nonotes |
+| Interface                                           | Draft with notes enabled       | Final or `annotations=false` |
 | --------------------------------------------------- | ------------------------------ | --------------- |
 | `\added{body}`                                      | Green accepted body            | Body retained   |
 | `\changed{body}`                                    | Blue accepted body             | Body retained   |
@@ -185,12 +183,14 @@ With `boxes`, `simplebox[Title]` is breakable and `nestedbar[width]` supplies a 
 
 ```latex
 \documentclass[runningheads]{llncs}
-\usepackage[preprint,libertine,draft,lists,boxes,
+\usepackage[format=preprint,libertine,draft,lists,boxes,
   references=cleveref,colorlinks,draft-footer]{llncscrypto}
 \preprint[Working paper][Author copy]
 ```
 
 Preprint uses a one-inch margin and single spacing unless explicitly changed. It does not force paper size, require an unsupported 11pt class option, or replace the title block. Headers are set by `\preprint[left][right]`; page numbers are centered in the footer. Headers use footnotesize text; include `\textsc{…}` in their contents if desired. Font selection delegates to csmath. If csmath is preloaded, select the matching font there; reinitialization is rejected.
+
+If your document uses the old `preprint` and `nonotes` options, use `format=preprint` and `annotations=false` respectively.
 
 For shared conference/full-version content:
 

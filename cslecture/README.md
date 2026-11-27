@@ -8,7 +8,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 <!-- @format -->
 
-## cslecture 4.0.1
+## cslecture 4.0.2
 
 One lecture framework for individual notes, course books and scribe notes. It uses [csmath](../csmath/README.md) for fonts and [csthm](../csthm/README.md) for theorems. By default, fonts come from the document class and theorems use the unframed `oldschool` style.
 

@@ -3,28 +3,40 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Author: Agni Datta | https://github.com/agni-datta/csLaTeX
 % License: LaTeX Project Public License v1.3c
-\NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{cspresentation}[2026/11/26 v4.1.0 Nord Beamer theme]
+\NeedsTeXFormat{LaTeX2e}[2022/06/01]
+\ProvidesPackage{cspresentation}[2026/11/27 v4.1.1 Nord Beamer theme]
 
-\@ifclassloaded{beamer}{}{%
+\IfClassLoadedTF{beamer}{}{%
     \PackageError{cspresentation}{The beamer document class is required}%
     {Use \string\documentclass{beamer} before loading cspresentation.}%
     \endinput
 }
 
-\newif\ifcspr@dark
-\newif\ifcspr@notes
-\DeclareOption{dark}{\cspr@darktrue}
-\DeclareOption{notes}{\cspr@notestrue}
-\ProcessOptions\relax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Options
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ExplSyntaxOn
+\bool_new:N \l__cspresentation_dark_bool
+\bool_new:N \l__cspresentation_notes_bool
+\keys_define:nn {cspresentation}
+{
+    dark  .bool_set:N = \l__cspresentation_dark_bool,
+    notes .bool_set:N = \l__cspresentation_notes_bool,
+}
+\ProcessKeyOptions [cspresentation]
+\cs_new:Npn \cspr@darkTF { \bool_if:NTF \l__cspresentation_dark_bool }
+\cs_new:Npn \cspr@darkT  { \bool_if:NT \l__cspresentation_dark_bool }
+\cs_new:Npn \cspr@notesT { \bool_if:NT \l__cspresentation_notes_bool }
+\ExplSyntaxOff
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Fonts
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\ifcspr@dark
+\cspr@darkTF{%
     \RequirePackage[onlymath]{sansmathfonts}
-\else
+}{%
     \RequirePackage{iftex}
     \usefonttheme{professionalfonts}
     \ifPDFTeX
@@ -71,7 +83,7 @@
             Script=Default
         ]
     \fi
-\fi
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Nord Palette
@@ -111,7 +123,7 @@
 \colorlet{NordGreen}{nordGreen}
 \colorlet{NordPurple}{nordPurple}
 
-\ifcspr@dark
+\cspr@darkTF{%
     \colorlet{nordBackground}{nordDark0}
     \colorlet{nordForeground}{nordSnow2}
     \colorlet{nordMuted}{nordSnow0}
@@ -121,7 +133,7 @@
     \colorlet{nordPositive}{nordGreen}
     \colorlet{nordCaution}{nordOrange!70!nordSnow2}
     \colorlet{cspr@notebackground}{nordDark1}
-\else
+}{%
     \colorlet{nordBackground}{nordSnow2}
     \colorlet{nordForeground}{nordDark0}
     \colorlet{nordMuted}{nordDark3}
@@ -131,7 +143,7 @@
     \colorlet{nordPositive}{nordGreen!40!nordDark0}
     \colorlet{nordCaution}{nordOrange!45!nordDark0}
     \colorlet{cspr@notebackground}{nordSnow1}
-\fi
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Beamer Colors and Fonts
@@ -178,13 +190,13 @@
 \setbeamerfont{footnote}{size=\footnotesize}
 \setbeamerfont{page number in head/foot}{size=\scriptsize}
 
-\ifcspr@dark
+\cspr@darkT{%
     \setbeamerfont{title}{size=\huge}
     \setbeamercolor*{footnote}{fg=nordRule}
     \setbeamercolor*{page number in head/foot}{fg=nordRule}
     \setbeamercolor*{bibliography entry location}{fg=nordMuted}
     \setbeamercolor*{bibliography entry note}{fg=nordMuted}
-\fi
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Frame Templates
@@ -199,9 +211,9 @@
 \setbeamertemplate{itemize item}{\scriptsize\textbullet}
 \setbeamertemplate{itemize subitem}{\tiny\textbullet}
 \setbeamertemplate{itemize subsubitem}{\tiny\textbullet}
-\renewcommand{\footnoterule}{}
+\RenewDocumentCommand{\footnoterule}{}{}
 
-\newcommand{\cspr@headingrule}{%
+\NewDocumentCommand{\cspr@headingrule}{}{%
     \nointerlineskip
     \hbox to\linewidth{%
         \hskip-\beamer@leftmargin
@@ -221,13 +233,13 @@
             \insertframesubtitle\par}%
     \fi
     \endgroup
-    \ifcspr@dark
+    \cspr@darkTF{%
         \smallskip
         \cspr@headingrule
         \vskip.45em
-    \else
+    }{%
         \vskip.35em
-    \fi
+    }%
 }
 
 \setbeamertemplate{footline}{%
@@ -240,7 +252,7 @@
         \ifbeamer@noframenumbering\else\insertframenumber\fi
         \hskip\beamer@rightmargin
     }%
-    \ifcspr@dark\vskip.55em\else\vskip.5em\fi
+    \cspr@darkTF{\vskip.55em}{\vskip.5em}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -256,11 +268,11 @@
             {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
     \fi
     \vskip.85em
-    \ifcspr@dark
+    \cspr@darkTF{%
         \cspr@headingrule
-    \else
+    }{%
         {\color{nordRule}\rule{2.4em}{1pt}\par}%
-    \fi
+    }%
     \ifx\beamer@andstripped\@empty\else
         \vskip.9em
             {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}%
@@ -288,7 +300,7 @@
     \fi
 }
 
-\newcommand{\cspr@divider}[1]{%
+\NewDocumentCommand{\cspr@divider}{m}{%
     {\raggedright\usebeamerfont{title}\usebeamercolor[fg]{title}#1\par}%
 }
 \setbeamertemplate{part page}{\cspr@divider{\insertpart}}
@@ -299,7 +311,7 @@
 % Presenter Notes
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\ifcspr@notes
+\cspr@notesT{%
     \setbeameroption{show notes on second screen=right}
     % Slides and notes share logical page numbers.
     \hypersetup{pageanchor=false}
@@ -310,7 +322,7 @@
         \vskip1em
         {\normalsize\color{nordForeground}\raggedright\insertnote\par}%
     }
-\fi
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Diagrams
@@ -347,7 +359,7 @@
 }
 
 % tcscrypto also uses these names. Give notation packages first claim on them.
-\AtBeginDocument{%
+\AddToHook{begindocument}{%
     \ProvideDocumentCommand{\good}{m}{\slidegood{#1}}%
     \ProvideDocumentCommand{\source}{m}{\slidesource{#1}}%
 }

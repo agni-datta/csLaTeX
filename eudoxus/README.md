@@ -8,7 +8,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 <!-- @format -->
 
-## eudoxus 2.0.1
+## eudoxus 2.1.0
 
 Eudoxus is an independent mathematical-writing package for **pdfLaTeX producing PDF**, with article, amsart, and the modern SIAM journal class. It does not load csmath or csthm. LuaLaTeX and XeLaTeX fail before options, fonts, mathematics, or layout initialize. Do not combine it with csmath or the lecture framework. Direct csthm co-loading is also rejected in both orders.
 
@@ -73,7 +73,6 @@ Native kernel keys require LaTeX 2022-06-01 or newer. Unknown keys, invalid choi
 | `tags`             | inherit or right; right is an explicit AMS compatibility setting                   | inherit         |
 | `titlepatch`       | Bold sans title/section/explicit run-in heading fonts; article only                | false           |
 | `hacks`            | Historical spacing bundle described below                                          | false           |
-| `siam`             | Validate a real SIAM class; not needed for automatic detection                     | false           |
 | Feature keys below | Explicit conditional package groups                                                | false           |
 
 `theorems=inherit` and `none` both avoid declarations; neither removes environments already owned by a class/document. On article, inherited numbering for a newly declared counter means continuous numbering; to retain an existing theorem system, select `theorems=inherit`. SIAM numbering must be selected through its class options.
@@ -187,23 +186,23 @@ Todonotes loads TikZ, so annotations are intentionally optional. No bespoke acce
 
 ### Updating older documents
 
-All 19 source-defined aliases remain recognized:
+Use the current keys in the table when moving a document from an older release.
 
 | Historical spelling          | Translation / correction                                                            |
 | ---------------------------- | ----------------------------------------------------------------------------------- |
-| nomath                       | math=false; implies inherited fonts/equations and no added theorems/TCS             |
-| notheorems                   | theorems=none                                                                       |
-| fonts, nofonts               | font=latinmodern, font=inherit                                                      |
-| pazobiolinum, nopazobiolinum | font=pazobiolinum, font=latinmodern                                                 |
-| tcs, notcs                   | tcs=true/false                                                                      |
-| nolayout                     | layout=inherit                                                                      |
-| epigraph, noepigraph         | epigraph=true/false                                                                 |
-| hacks, nohacks               | hacks=true/false                                                                    |
-| amshacks, noamshacks         | ams-addresses=true/false and tags=right/inherit                                     |
-| siam, nosiam                 | validate SIAM / no explicit validation; automatic class ownership is never disabled |
-| titlepatch, notitlepatch     | titlepatch=true/false                                                               |
+| `nomath` | `math=false` |
+| `notheorems` | `theorems=none` |
+| `fonts`, `nofonts` | `font=latinmodern`, `font=inherit` |
+| `pazobiolinum`, `nopazobiolinum` | `font=pazobiolinum`, `font=latinmodern` |
+| `notcs` | `tcs=false` |
+| `nolayout` | `layout=inherit` |
+| `noepigraph` | `epigraph=false` |
+| `nohacks` | `hacks=false` |
+| `amshacks`, `noamshacks` | `ams-addresses=true,tags=right`, `ams-addresses=false,tags=inherit` |
+| `siam`, `nosiam` | Omit the option. The package detects the class. |
+| `notitlepatch` | `titlepatch=false` |
 
-Conflicting font aliases give errors. `nomath,fonts` is contradictory. The `tcs` option requires tcscrypto. SIAM’s `AM` front-matter environment is preserved; TCS class notation is available as `\ComplexityAM`. Load tcscrypto through `tcs` or after eudoxus, not before its mathematical alphabet initialization.
+Load tcscrypto through the `tcs` option or after eudoxus initializes its mathematical alphabets. With the SIAM class, use `\ComplexityAM` for the complexity class and `AM` for the native front-matter environment.
 
 Historical `\ifeudox…` conditional queries remain resolved snapshots. Their true/false setters now reject late reconfiguration; use package options. `\EudoxusConfiguration{key}` expands to a resolved selector or Boolean value. For dimension/stretch overrides it reports the explicit input, which is empty when the class or layout preset supplies the effective value. Undocumented punctuation-parser helpers are replaced, while `\edxappendpunct`, `\edxeatnewline` and `\edxoriginalepigraph` retain their public call shapes.
 
@@ -227,7 +226,7 @@ SIAM, with its official class files supplied according to the publisher’s dist
 
 ```latex
 \documentclass[final,hidelinks]{siamart251216}
-\usepackage{eudoxus} % automatic class ownership; no siam alias required
+\usepackage{eudoxus}
 \title{A SIAM note}\author{A. Author}
 \begin{document}\maketitle
 \section{Result}\begin{theorem}\label{main}A statement.\end{theorem}

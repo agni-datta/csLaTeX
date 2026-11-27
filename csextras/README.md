@@ -8,7 +8,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 <!-- @format -->
 
-## csextras 2.0
+## csextras 2.1.0
 
 Explicit optional features for mathematical and TCS documents. Requires LaTeX 2022-06-01 or later. Supports pdfLaTeX and LuaLaTeX; XeLaTeX is rejected. Optional dependencies can require a newer kernel.
 
@@ -68,7 +68,7 @@ the initialized configuration. No separate font/theorem resolver exists here.
 
 Venue inheritance rejects layout, beautify, figureposition, footnotes,
 
-informalheaders, titlepage, tocspacing, numbering, crazynumbering, tightcaptions,
+informalheaders, titlepage, tocspacing, numbering, tightcaptions,
 
 parskip, indentfirst, tocbibind, abstract and epigraph. Independent utilities
 
@@ -104,10 +104,8 @@ applies to every row. No broad xcolor palette options are forced.
 | `index`                                           | Csmath index=true or standalone `imakeidx[makeindex,noautomatic]`; never starts an external process.                                                                                                                    |
 | `layout`                                          | Bare/true means balanced; false means none. See presets below.                                                                                                                                                          |
 | `listings`                                        | `listings`; historical small monospaced, colored, numbered framed presentation.                                                                                                                                         |
-| `loadmacros`                                      | Read settings.tex, macros.tex, commands.tex in the preamble with ordinary catcodes. All three must exist.                                                                                                               |
 | `metadata`                                        | `datetime2`, `hyperref` if absent; `marginnote` only for a new standalone marker provider. Existing newguymarker remains authoritative.                                                                                 |
 | `minted`                                          | Explicit `minted`, friendly style. Requires configured external latexminted support; never enables execution.                                                                                                           |
-| `nowarning`                                       | Deprecated acknowledgment only; warns that diagnostics remain enabled.                                                                                                                                                  |
 | `numbering`                                       | Section numbering depth 3 and TOC depth 2; no equation changes.                                                                                                                                                         |
 | `orcid`                                           | `orcidlink`.                                                                                                                                                                                                            |
 | `pdftools`                                        | `pdfpages`, `pdflscape`.                                                                                                                                                                                                |
@@ -117,7 +115,6 @@ applies to every row. No broad xcolor palette options are forced.
 | `tocbibind`                                       | `tocbibind[nottoc]`.                                                                                                                                                                                                    |
 | `verbatim`                                        | `verbatim,fancyvrb`; native line processing is preserved.                                                                                                                                                               |
 | `watermark`                                       | `draftwatermark,prelim2e`; draftwarning and preliminary footer.                                                                                                                                                         |
-| `zcref`                                           | Legacy alias selecting native zref; upgrades references=cleveref to both.                                                                                                                                               |
 | `abstract`                                        | Article/manuscript csmath; explicit run-in abstract and TOC entry.                                                                                                                                                      |
 | `amsaddr`                                         | Actual amsart/amsbook only; `amsaddr[foot]`.                                                                                                                                                                            |
 | `informalheaders`                                 | Article/manuscript csmath; `titlesec`, colored sans-serif headings.                                                                                                                                                     |
@@ -125,10 +122,7 @@ applies to every row. No broad xcolor palette options are forced.
 | `tocspacing`                                      | Article/manuscript csmath; `tocloft[titles]`, explicit fonts and spacing.                                                                                                                                               |
 | `chapterabstract`                                 | Chapter-capable csmath book mode; quotation/TOC helper.                                                                                                                                                                 |
 | `lettrine`                                        | Chapter-capable csmath book mode; `lettrine`, dropcap helper.                                                                                                                                                           |
-| `crazybib`                                        | `natbib[round,sort,numbers,sectionbib]`, `chapterbib[sectionbib]`; reuses preloaded providers. Rejects cite and biblatex.                                                                                               |
-| `crazynumbering`                                  | Section depth 5, TOC depth 6; conflicts with numbering.                                                                                                                                                                 |
 | `indentfirst`                                     | `indentfirst`; explicit first-paragraph indentation.                                                                                                                                                                    |
-| `nagmode`                                         | `nag[l2tabu,orthodox]`, `onlyamsmath[all,error]`; explicit strict diagnostics.                                                                                                                                          |
 | `parskip`                                         | `parskip`; explicit global paragraph spacing.                                                                                                                                                                           |
 | `tightcaptions`                                   | Historical belowcaptionskip=-8pt and float spacing 4pt with documented stretch/shrink in source; venue-rejected.                                                                                                        |
 | `todonotes`                                       | `todonotes`, marginparwidth=2cm; requires unoccupied todo. Do not combine with csmath-owned annotations.                                                                                                                |
@@ -141,7 +135,16 @@ Layout refuses to overwrite an already loaded geometry provider. Neither preset
 
 changes hbadness/vbadness/hfuzz/vfuzz, equation numbering or section depths.
 
-The legacy preset intentionally excludes historical warning suppression.
+### Updating older documents
+
+| Removed option | Replacement |
+| -------------- | ----------- |
+| `nowarning` | Omit the option. |
+| `zcref` | `references=zref`, or `references=both` for cleveref and zref together. |
+| `loadmacros` | Use `\input` in the preamble for each local file. |
+| `crazybib` | Load `natbib[round,sort,numbers,sectionbib]` and `chapterbib[sectionbib]` directly. |
+| `crazynumbering` | Set the `secnumdepth` and `tocdepth` counters to 5 and 6. |
+| `nagmode` | Load `nag[l2tabu,orthodox]` and `onlyamsmath[all,error]` directly. |
 
 ### Commands
 
@@ -195,7 +198,7 @@ combining them with enhanced references. Hyperref’s existing options and metad
 
 are reused.
 
-Biblatex works before or after csextras when bibliography/crazybib are disabled.
+You can load BibLaTeX before or after csextras when the `bibliography` option is disabled.
 
 Actual conflicting backend features reject biblatex in either order. Ordinary
 

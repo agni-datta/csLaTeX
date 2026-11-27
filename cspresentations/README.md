@@ -8,7 +8,7 @@ date modified: 2026-11-26
 
 <!-- @format -->
 
-## cspresentation 4.1.0
+## cspresentation 4.1.1
 
 A flat Nord theme for Beamer. Select `dark` for Polar Night slides with Beamer’s native sans-serif text, Computer Modern Sans mathematics, and full-width Frost rules below titles. The default uses Snow Storm slides with Inter. Blocks use typography and spacing for hierarchy, and the footer shows the frame number.
 
