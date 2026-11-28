@@ -1,0 +1,417 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Csthesis
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Author: Agni Datta. https://github.com/agni-datta/csLaTeX
+% Maintained work, LPPL 1.3c or later.
+\NeedsTeXFormat{LaTeX2e}[2022/06/01]
+\ProvidesPackage{csthesis}[2026/11/28 v1.1.0 Thesis layout and front matter]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Class and Providers
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ExplSyntaxOn
+\msg_new:nnn {csthesis} {class} {Load~csthesis~with~the~standard~book~class.}
+\IfClassLoadedF {book} { \msg_fatal:nn {csthesis} {class} }
+\bool_new:N \l__csthesis_nord_bool
+\keys_define:nn {csthesis/options}
+{
+  theme .choice:,
+  theme / classic .code:n = { \bool_set_false:N \l__csthesis_nord_bool },
+  theme / nord .code:n = { \bool_set_true:N \l__csthesis_nord_bool },
+  theme .initial:n = classic,
+}
+\ProcessKeyOptions[csthesis/options]
+\cs_new_protected:cpn {csthesis@ifnord}
+  { \bool_if:NT \l__csthesis_nord_bool }
+\ExplSyntaxOff
+
+\IfPackageLoadedTF{csmath}
+{\CsmathCheckConfiguration{mode=book,layout=false}}
+{\RequirePackage[mode=book,layout=false]{csmath}}
+\IfPackageLoadedF{tcscrypto}{\RequirePackage[notoc]{tcscrypto}}
+\IfPackageLoadedF{geometry}{\RequirePackage[margin=3cm,headheight=15pt]{geometry}}
+\RequirePackage{setspace}
+\RequirePackage{fancyhdr}
+\RequirePackage{emptypage}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+
+\definecolor{ThesisAccent}{HTML}{385B70}
+\csthesis@ifnord{%
+  \definecolor{ThesisNight}{HTML}{2E3440}%
+  \definecolor{ThesisSnow}{HTML}{ECEFF4}%
+  \definecolor{ThesisFrost}{HTML}{5E81AC}%
+  \colorlet{ThesisAccent}{ThesisFrost!68!ThesisNight}%
+  \colorlet{ThesisCoverAccent}{ThesisFrost!42!ThesisSnow}%
+}
+\IfPackageLoadedT{csthm}{\SetAccentColor{ThesisAccent}}
+\IfPackageLoadedTF{hyperref}
+{\hypersetup{colorlinks,allcolors=ThesisAccent}}
+{\AddToHook{package/hyperref/after}{\hypersetup{colorlinks,allcolors=ThesisAccent}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page Layout
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\setstretch{1.35}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\ExplSyntaxOn
+\dim_compare:nNnT { \headheight } < { 15pt }
+  { \setlength{\headheight}{15pt} }
+\ExplSyntaxOff
+
+\fancypagestyle{csthesis}{%
+  \fancyhf{}%
+  \if@twoside
+    \fancyhead[LE,RO]{\normalfont\small\thepage}%
+    \fancyhead[RE]{\normalfont\small\nouppercase{\leftmark}}%
+    \fancyhead[LO]{\normalfont\small\nouppercase{\rightmark}}%
+  \else
+    \fancyhead[R]{\normalfont\small\thepage}%
+    \fancyhead[L]{\normalfont\small\nouppercase{\rightmark}}%
+  \fi
+  \RenewExpandableDocumentCommand{\headrulewidth}{}{0.3pt}%
+}
+\pagestyle{csthesis}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Chapter Openers
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \__csthesis_chapter:nn #1#2
+{
+  \vspace*{2.25\baselineskip}
+  \group_begin:
+  \parindent=0pt
+  \raggedright
+  \normalfont
+  \tl_if_blank:nF {#1}
+  {
+    {\small\scshape\color{ThesisAccent}#1\par}
+    \nobreak\smallskip
+  }
+  {\huge\bfseries #2\par}
+  \nobreak\vskip 1.5\baselineskip
+  \group_end:
+}
+
+\RenewDocumentCommand \@makechapterhead {m}
+{
+  \bool_if:nTF
+  { \legacy_if_p:n {@mainmatter} && \int_compare_p:n { \value{secnumdepth} > -1 } }
+  { \__csthesis_chapter:nn {\@chapapp\c_space_tl\thechapter} {#1} }
+  { \__csthesis_chapter:nn {} {#1} }
+}
+\RenewDocumentCommand \@makeschapterhead {m}
+{ \__csthesis_chapter:nn {} {#1} }
+\ExplSyntaxOff
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Title Page
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ExplSyntaxOn
+\tl_new:N \l__csthesis_degree_tl
+\tl_new:N \l__csthesis_department_tl
+\tl_new:N \l__csthesis_institution_tl
+\tl_new:N \l__csthesis_logo_tl
+\tl_new:N \l__csthesis_note_tl
+\tl_new:N \l__csthesis_submission_tl
+\tl_new:N \l__csthesis_supervisors_tl
+
+\keys_define:nn {csthesis}
+{
+  degree .tl_set:N = \l__csthesis_degree_tl,
+  department .tl_set:N = \l__csthesis_department_tl,
+  institution .tl_set:N = \l__csthesis_institution_tl,
+  logo .tl_set:N = \l__csthesis_logo_tl,
+  note .tl_set:N = \l__csthesis_note_tl,
+  submission .tl_set:N = \l__csthesis_submission_tl,
+  supervisors .tl_set:N = \l__csthesis_supervisors_tl,
+}
+
+\NewDocumentCommand \CsthesisSetup {m}
+{ \keys_set:nn {csthesis} {#1} }
+
+\cs_new_protected:Npn \__csthesis_line:N #1
+{
+  \tl_if_blank:VF #1 { \tl_use:N #1 \par }
+}
+
+\RenewDocumentCommand \maketitle {}
+{
+  \cleardoublepage
+  \thispagestyle{empty}
+  \group_begin:
+  \singlespacing
+  \centering
+  \cs_set_eq:NN \footnote \thanks
+  \tl_if_blank:VF \l__csthesis_logo_tl
+  {
+    \includegraphics
+    [width=.24\textwidth,height=.12\textheight,keepaspectratio]
+    {\l__csthesis_logo_tl}
+    \par\bigskip
+  }
+  {\large\scshape\color{ThesisAccent}\__csthesis_line:N \l__csthesis_institution_tl}
+  \__csthesis_line:N \l__csthesis_department_tl
+  \par\vfill
+  {\huge\bfseries\@title\par}
+  \medskip
+  {\color{ThesisAccent}\rule{.26\textwidth}{0.5pt}\par}
+  \bigskip
+  {\large\begin{tabular}[t]{c}\@author\end{tabular}\par}
+  \par\vfill
+  \__csthesis_line:N \l__csthesis_submission_tl
+  {\large\__csthesis_line:N \l__csthesis_degree_tl}
+  \tl_if_blank:VF \l__csthesis_supervisors_tl
+  {
+    \medskip
+    {\small Supervised~by\par}
+    \__csthesis_line:N \l__csthesis_supervisors_tl
+  }
+  \medskip\@date\par
+  \tl_if_blank:VF \l__csthesis_note_tl
+    { \bigskip \__csthesis_line:N \l__csthesis_note_tl }
+  \@thanks
+  \clearpage
+  \group_end:
+  \setcounter{footnote}{0}
+  \cs_gset_eq:NN \@thanks \@empty
+}
+\ExplSyntaxOff
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Front Matter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\NewDocumentCommand{\ThesisFrontChapter}{m}{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}%
+}
+
+\NewDocumentEnvironment{thesisdedication}{}{%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \null\vfill
+  \begin{center}\itshape
+}{%
+  \end{center}%
+  \vfill\null
+  \clearpage
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Nord Typography
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\csthesis@ifnord{%
+  \RequirePackage{titlesec}
+  \RequirePackage{etoc}
+  \RequirePackage{changepage}
+
+  \setstretch{1.20}
+
+  \NewDocumentCommand{\ThesisTracking}{m}{%
+    \IfPackageLoadedT{fontspec}{\addfontfeatures{LetterSpace=#1}}%
+  }
+  \NewDocumentCommand{\ThesisLabel}{m}{%
+    {\normalfont\sffamily\small\color{ThesisAccent}%
+     \ThesisTracking{13}\MakeUppercase{#1}}%
+  }
+  \NewDocumentCommand{\ThesisDisplayTitle}{O{22pt} m}{%
+    {\normalfont\sffamily\fontsize{#1}{\dimexpr#1+7pt\relax}\selectfont\ThesisTracking{14}%
+     \raggedright\rightskip=1em plus 1fil
+     \hyphenpenalty=10000 \exhyphenpenalty=10000
+     \MakeUppercase{#2}\par}%
+  }
+  \NewDocumentCommand{\ThesisDisplaySubtitle}{m}{%
+    \par\addvspace{1.25\baselineskip}%
+    {\normalfont\sffamily\large\ThesisTracking{10}\MakeUppercase{#1}\par}%
+  }
+  \NewDocumentEnvironment{thesiscover}{}{%
+    \cleardoublepage
+    \thispagestyle{empty}%
+    \pagecolor{ThesisNight}%
+    \color{ThesisSnow}%
+  }{%
+    \clearpage
+    \nopagecolor
+    \cleardoublepage
+  }
+  \NewDocumentCommand{\ThesisFullRule}{}{%
+    \par\noindent{\color{ThesisAccent}\rule{\linewidth}{0.45pt}}\par
+  }
+
+  \fancypagestyle{plain}{%
+    \fancyhf{}%
+    \if@twoside
+      \fancyhead[LE,RO]{\csthesis@nordfolio}%
+    \else
+      \fancyhead[R]{\csthesis@nordfolio}%
+    \fi
+    \renewcommand{\headrulewidth}{0pt}%
+  }
+  \fancypagestyle{csthesis}{%
+    \fancyhf{}%
+    \if@twoside
+      \fancyhead[LE,RO]{\csthesis@nordfolio}%
+    \else
+      \fancyhead[R]{\csthesis@nordfolio}%
+    \fi
+    \if@twoside
+      \fancyhead[RE,LO]{\csthesis@nordrunninghead}%
+    \else
+      \fancyhead[L]{\csthesis@nordrunninghead}%
+    \fi
+    \renewcommand{\headrulewidth}{0.7pt}%
+    \renewcommand{\headrule}{%
+      {\color{ThesisAccent!75}%
+       \nointerlineskip
+       \hbox to\headwidth{%
+         \cleaders\hbox to3.2pt{\hss\rule{\headrulewidth}{\headrulewidth}\hss}\hfill
+       }%
+       \vskip-\headrulewidth}%
+    }%
+  }
+  \NewDocumentCommand{\csthesis@nordfolio}{}{%
+    \normalfont\sffamily\footnotesize\color{ThesisAccent}\thepage
+  }
+  \NewDocumentCommand{\csthesis@nordrunninghead}{}{%
+    \normalfont\sffamily\footnotesize\color{ThesisAccent}%
+    \ThesisTracking{7}\MakeUppercase{\leftmark}%
+  }
+  \RenewDocumentCommand{\chaptermark}{m}{\markboth{#1}{}}
+  \pagestyle{csthesis}
+
+  % Titlesec creates the part destination before its own page break.
+  \AddToHook{cmd/part/before}{\if@openright\cleardoublepage\else\clearpage\fi}
+  \titleformat{\part}[display]
+    {\normalfont\sffamily\raggedleft}
+    {\ThesisLabel{\partname\ \thepart}}
+    {10pt}{\LARGE\ThesisTracking{9}\MakeUppercase}
+    [\vspace{9pt}{\color{ThesisAccent}\titlerule[0.5pt]}]
+  \titlespacing*{\part}{0pt}{\fill}{\fill}
+  \assignpagestyle{\part}{plain}
+
+  \titleformat{\chapter}[display]
+    {\normalfont\sffamily\raggedleft}
+    {\ThesisLabel{\chaptertitlename\ \thechapter}}
+    {12pt}{\fontsize{18}{26}\selectfont\ThesisTracking{10}\MakeUppercase}
+    [\vspace{12pt}{\color{ThesisAccent}\titlerule[0.5pt]}]
+  \titlespacing*{\chapter}{0pt}{3em}{2em}
+
+  \titleformat{name=\chapter,numberless}[block]
+    {\normalfont\raggedleft}{}{0pt}{\ThesisLabel}
+    [\vspace{7pt}{\color{ThesisAccent}\titlerule[0.5pt]}]
+  \titlespacing*{name=\chapter,numberless}{0pt}{2em}{2.1em}
+
+  \titleformat{\section}
+    {\normalfont\sffamily\large\raggedright\color{ThesisAccent}}
+    {\thesection}{1em}{\ThesisTracking{7}\MakeUppercase}
+  \titleformat{\subsection}
+    {\normalfont\sffamily\small\raggedright}
+    {\color{ThesisAccent}\thesubsection}{0.9em}{\ThesisTracking{5}\MakeUppercase}
+  \titlespacing*{\section}{0pt}{1.85em plus 0.4em}{0.9em}
+  \titlespacing*{\subsection}{0pt}{1.35em plus 0.3em}{0.6em}
+
+  \NewDocumentCommand{\csthesis@nordtocline}{m m}{%
+    \noindent
+    \etocifnumbered{%
+      \hangindent=\dimexpr#1+#2+0.75em\relax
+      \hspace*{#1}\makebox[#2][r]{\color{ThesisAccent}\sffamily\etocnumber}%
+      \hspace{0.75em}%
+    }{}%
+    \etocname\nobreak\hspace{0.4em}%
+    \leaders\hbox to 0.52em{\hss\textcolor{ThesisAccent!75}{.}\hss}\hfill
+    \nobreak\hspace{0.4em}\makebox[1.85em][r]{\etocpage}\par
+  }
+  \etocsetstyle{part}
+    {\addvspace{1.4\baselineskip}\etocskipfirstprefix}
+    {\addvspace{0.7\baselineskip}}
+    {\noindent{\normalfont\sffamily\small\color{ThesisAccent}\ThesisTracking{10}%
+       \etocifnumbered{\MakeUppercase{\partname}\ \etocnumber\quad}{}%
+       \etocthelink{\MakeUppercase{\etocthename}}\par}
+     \addvspace{0.45\baselineskip}}{}
+  \etocsetstyle{chapter}
+    {\addvspace{0.4\baselineskip}\etocskipfirstprefix}
+    {\addvspace{0.3\baselineskip}}
+    {{\small\sffamily\ThesisTracking{4}\scshape
+      \csthesis@nordtocline{0em}{2.25em}\nobreak}}{}
+  \etocsetstyle{section}{}{}
+    {{\small\csthesis@nordtocline{2.4em}{2.9em}}}{}
+  \etocsetstyle{subsection}{}{}
+    {{\footnotesize\csthesis@nordtocline{4.7em}{3.4em}}}{}
+  \etocsetstyle{subsubsection}{}{}{}{}
+  \etocsettocstyle
+    {\chapter*{\contentsname}\begin{spacing}{1.12}}
+    {\end{spacing}}
+
+  \NewDocumentCommand{\ThesisChapterGuide}{m}{%
+    \par\begingroup
+    \small\setstretch{1.12}\setlength{\parindent}{0pt}%
+    \ThesisLabel{Chapter overview}\par\nobreak\smallskip
+    #1\par\medskip
+    \ThesisLabel{Chapter contents}\par\nobreak\smallskip
+    \etocsetnexttocdepth{section}%
+    \etocsettocstyle{}{}%
+    \etocsetstyle{section}{}{}{\csthesis@nordtocline{0em}{2.7em}}{}%
+    \localtableofcontents
+    \medskip\ThesisFullRule
+    \endgroup\medskip
+  }
+}
+
+
+\ExplSyntaxOn
+\bool_if:NT \l__csthesis_nord_bool
+{
+  \RenewDocumentCommand \maketitle {}
+  {
+    \cleardoublepage
+    \thispagestyle{empty}
+    \group_begin:
+      \singlespacing
+      \raggedright
+      \cs_set_eq:NN \footnote \thanks
+      \cs_set:Npn \and { \space \textperiodcentered \space }
+      \vspace*{0.06\textheight}
+      \begin{adjustwidth}{0.09\textwidth}{0pt}
+        \tl_if_blank:VF \l__csthesis_logo_tl
+        {
+          \includegraphics[width=.20\linewidth,height=.09\textheight,keepaspectratio]
+            {\l__csthesis_logo_tl}
+          \par\medskip
+        }
+        {\normalfont\sffamily\small\ThesisTracking{10}\MakeUppercase{\@author}\par}
+        {\small\__csthesis_line:N \l__csthesis_institution_tl
+          \__csthesis_line:N \l__csthesis_department_tl}
+        \vspace{0.145\textheight}
+        \ThesisDisplayTitle[20pt]{\@title}
+        \tl_if_blank:VF \l__csthesis_submission_tl
+          { {\color{ThesisAccent}\ThesisDisplaySubtitle{\l__csthesis_submission_tl}} }
+        \tl_if_blank:VF \l__csthesis_degree_tl
+          { \smallskip\__csthesis_line:N \l__csthesis_degree_tl }
+        \tl_if_blank:VF \l__csthesis_supervisors_tl
+          { \smallskip {\small Supervised~by\par\__csthesis_line:N \l__csthesis_supervisors_tl} }
+        \par\vfill
+        \tl_if_blank:VF \l__csthesis_note_tl
+          { {\small\__csthesis_line:N \l__csthesis_note_tl}\bigskip }
+        \ThesisLabel{\@date}\par\smallskip
+        \ThesisFullRule
+      \end{adjustwidth}
+      \vspace*{0.05\textheight}
+      \@thanks
+      \clearpage
+    \group_end:
+    \setcounter{footnote}{0}
+    \cs_gset_eq:NN \@thanks \@empty
+  }
+}
+\ExplSyntaxOff
+
+\endinput

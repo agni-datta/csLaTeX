@@ -1,0 +1,224 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Aldine
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Derived from the Creative Writing book style dated 2026/07/26.
+% Maintainer: Agni Datta. LPPL v1.3c or later.
+\NeedsTeXFormat{LaTeX2e}[2022/06/01]
+\ProvidesPackage{aldine}[2026/11/27 v1.1.0 Fiction book typography and layout]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Dependencies and Page Geometry
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\RequirePackage{fontspec}
+\setmainfont{QTWeise.otf}[
+  Ligatures=TeX,
+  ItalicFont=QTWeise-Italic.otf,
+  BoldFont=QTWeise-Bold.otf,
+  BoldItalicFont=QTWeise-Italic.otf,
+  BoldItalicFeatures={FakeBold=1.25}
+]
+\RequirePackage[x11names]{xcolor}
+\RequirePackage[
+  paperwidth=6in,
+  paperheight=9in,
+  inner=0.95in,
+  outer=0.80in,
+  top=0.88in,
+  bottom=0.96in,
+  headheight=15pt,
+  headsep=16pt,
+  footskip=26pt
+]{geometry}
+\RequirePackage[
+  hidelinks,
+  hypertexnames=false,
+  pdfpagelayout=TwoPageRight,
+  pdfdisplaydoctitle=true
+]{hyperref}
+\RequirePackage{setspace}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{emptypage}
+\RequirePackage{fancyhdr}
+\RequirePackage{lettrine}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Book Metadata
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ProvideExpandableDocumentCommand{\booktitle}{}{Untitled Book}
+\ProvideExpandableDocumentCommand{\bookrunningtitle}{}{\booktitle}
+\ProvideExpandableDocumentCommand{\booksubtitle}{}{A Book}
+\ProvideExpandableDocumentCommand{\bookauthor}{}{Anonymous}
+\ProvideExpandableDocumentCommand{\bookdate}{}{\the\year}
+\ProvideExpandableDocumentCommand{\booknotice}{}{}
+
+\hypersetup{
+  pdftitle={\booktitle},
+  pdfauthor={\bookauthor}
+}
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \aldine@noticeT
+  { \exp_args:Ne \tl_if_blank:nF { \booknotice } }
+\ExplSyntaxOff
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Typography
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\definecolor{bookink}{gray}{0.12}
+\definecolor{bookrule}{gray}{0.35}
+
+\NewDocumentCommand{\aldine@trackedcaps}{m}{%
+  {\addfontfeatures{LetterSpace=8}\MakeUppercase{#1}}%
+}
+
+\RenewDocumentCommand{\LettrineTextFont}{m}{%
+  {\small\aldine@trackedcaps{#1}}%
+}
+
+\NewDocumentCommand{\bookdivider}{}{%
+  \begingroup
+  \normalfont\footnotesize\color{bookrule}%
+  *\enspace*\enspace*%
+  \endgroup
+}
+
+\setstretch{1.15}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\hfuzz=0.5pt
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\frenchspacing
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Part, Chapter and Section Headings
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\titleformat{\part}[display]
+{\normalfont\filcenter\color{bookink}}
+  {\small\aldine@trackedcaps{Part \thepart}}
+  {0.9em}
+{\Huge\itshape}
+  [\vspace{1em}\bookdivider]
+\titlespacing*{\part}{0pt}{0.18\textheight}{0pt}
+
+\titleformat{\chapter}[display]
+{\normalfont\filcenter\color{bookink}}
+  {\footnotesize\aldine@trackedcaps{Chapter \thechapter}}
+  {0.8em}
+{\huge\itshape}
+\titlespacing*{\chapter}{0pt}{0.085\textheight}{1.8em}
+
+\titleformat{name=\chapter,numberless}[display]
+{\normalfont\filcenter\color{bookink}}
+{}
+{0pt}
+  {\huge\itshape}
+\titlespacing*{name=\chapter,numberless}{0pt}{0.085\textheight}{1.8em}
+
+\titleformat{\section}[block]
+  {\normalfont\large\centering\color{bookink}}
+{}
+{0pt}
+{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Table of Contents
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\contentsmargin{2.2em}
+
+\titlecontents{part}
+[0em]
+  {\addvspace{1.1em}\large\itshape\color{bookink}}
+{}
+{}
+{}
+
+\titlecontents{chapter}
+  [2.1em]
+  {\addvspace{0.18em}\small\normalfont}
+  {\contentslabel{2.1em}}
+{}
+  {\nobreak\hfill\enspace\contentspage}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Running Heads and Folios
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\pagestyle{fancy}
+\fancyhf{}
+\if@twoside
+  \fancyhead[LE]{\footnotesize\aldine@trackedcaps{\bookrunningtitle}}
+  \fancyhead[RO]{\footnotesize\itshape\nouppercase{\rightmark}}
+\else
+  \fancyhead[C]{\footnotesize\aldine@trackedcaps{\bookrunningtitle}}
+\fi
+\fancyfoot[C]{\small\thepage}
+\RenewExpandableDocumentCommand{\headrulewidth}{}{0pt}
+\RenewDocumentCommand{\chaptermark}{m}{\markright{#1}}
+\fancypagestyle{aldine-opening}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+}
+\assignpagestyle{\chapter}{aldine-opening}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Front Matter and Colophon
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\NewDocumentCommand{\makebookfrontmatter}{}{%
+  \frontmatter
+  \thispagestyle{empty}
+  \vspace*{0.25\textheight}
+  {\centering\Large\aldine@trackedcaps{\booktitle}\par}
+  \cleardoublepage
+  \thispagestyle{empty}
+  \vspace*{0.18\textheight}
+  {%
+    \centering
+    \parbox{.86\linewidth}{\centering\Huge\itshape\color{bookink}\booktitle\par}\par
+    \vspace{0.7em}
+    {\large\itshape\booksubtitle\par}
+    \vspace{1.4em}
+    \bookdivider\par
+    \vspace{1.4em}
+    {\normalsize\aldine@trackedcaps{\bookauthor}\par}
+    \vfill
+    {\small\bookdate\par}
+  }
+  \clearpage
+  \aldine@noticeT{%
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    {%
+      \small
+      \noindent Copyright \textcopyright\ \the\year\ \bookauthor. All rights reserved.\par
+      \vspace{0.75em}
+      \noindent\booknotice\par
+    }%
+    \clearpage
+  }%
+  \tableofcontents
+  \mainmatter
+}
+
+\NewDocumentCommand{\makebookcolophon}{}{%
+  \backmatter
+  \thispagestyle{empty}
+  \vspace*{\fill}
+  \begin{center}
+    \bookdivider\par
+    \vspace{0.75em}
+    {\small This book is set in Weise QT and composed at 6~by~9~inches.\par}
+  \end{center}
+}
+
+\endinput
