@@ -8,7 +8,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 <!-- @format -->
 
-## tcscrypto 3.10.0
+## tcscrypto 3.10.1
 
 Notation for complexity theory, cryptography and mathematical writing. The package includes complexity classes, computational problems, primitives, algorithms, probability notation, pseudocode keywords and protocol boxes.
 

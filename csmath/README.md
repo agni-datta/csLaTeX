@@ -10,7 +10,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 ## csmath
 
-A mathematical foundation with explicit font selection, theorem integration through `csthm`, and optional manuscript utilities. Author: Agni Datta. License: LPPL v1.3c. Version 1.3.0.
+A mathematical foundation with explicit font selection, theorem integration through `csthm`, and optional manuscript utilities. Author: Agni Datta. License: LPPL v1.3c. Version 1.3.1.
 
 Requires LaTeX 2022-06-01 or newer, pdfLaTeX or LuaLaTeX, and `csthm` 4.2.1 or newer. Distribute **both** `csmath.sty` and `csthm.sty`. XeLaTeX is not supported. Documents select their own languages.
 
@@ -127,6 +127,8 @@ A full-featured article example:
 The common named-font loader uses `fontenc[T1]`, `sansmath` and `bm` with pdfLaTeX; LuaLaTeX uses `fontspec`, `sansmath`, `mathtools` and `unicode-math`. The inherited configuration initializes none of these font packages.
 
 All named configurations retain lining/tabular numeral requests. OpenType faces are resolved through fontspec by distributed filenames, with an explicit missing-file error and no unrelated substitution. KP Fonts uses its native loader. Files must be installed in the TeX distribution; local OS font names are not assumed. `\CsmathSelectedFont` and `\CsmathEffectiveFont` expose the distinction between a request and its realized configuration.
+
+With `font=concrete`, we take the symbols that Euler Math lacks from MnSymbol and set the remaining ones in New Computer Modern Math, so that no symbol is missing from the PDF.
 
 Named fonts use CM calligraphic for Latin Modern/Concrete, STIX calligraphic for the other families, STIX blackboard alphabets (BBOLDX upright for Palatino), and Dutch script. Public alphabets are `\mathcal`, `\mathbfcal`, `\mathbb`, `\mathbfbb`, `\mathbbi`, `\mathbfbbi`, `\mathscr`, `\mathbfscr`, `\mathsf`, and `\mathtt`. Palatino has STIX italic blackboard forms as well as its established BBOLDX upright forms. Under inherit, existing alphabets are left intact; using an unavailable extended alphabet produces an explanatory error instead of silently selecting a different font.
 

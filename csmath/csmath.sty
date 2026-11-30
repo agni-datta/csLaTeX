@@ -4,7 +4,7 @@
 % Author: Agni Datta | https://github.com/agni-datta/csLaTeX
 % License: LaTeX Project Public License v1.3c
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{csmath}[2026/11/27 v1.3.0 Mathematical foundation and document utilities]
+\ProvidesPackage{csmath}[2026/11/29 v1.3.1 Mathematical foundation and document utilities]
 \makeatletter
 \ExplSyntaxOn
 
@@ -857,6 +857,8 @@
         \csMathIfFont{concrete}%
         { %
             \csMathCheckFontFile{Euler-Math.otf}
+            \csMathCheckFontFile{MnSymbol10.otf}
+            \csMathCheckFontFile{NewCMMath-Book.otf}
             \csMathCheckFontFile{NewCMMono10-Bold.otf}
             \csMathCheckFontFile{NewCMMono10-BoldOblique.otf}
             \csMathCheckFontFile{NewCMMono10-Book.otf}
@@ -942,6 +944,47 @@
                         +mkmk,%
                         +lnum,%
                         +tnum%
+                    }
+            ]
+            % We take the characters that Euler Math lacks from MnSymbol, and we set
+            % those that MnSymbol lacks as well in New Computer Modern.
+            \setmathfont{MnSymbol10.otf}[
+                range =
+                    {%
+                        "219C-"219D, "2606, "27D0, "27F2-"27F3, "2921-"2926,%
+                        "2938-"2939, "293E-"293F, "294A-"294B, "296E-"296F, "29B6,%
+                        "29B8, "29C4-"29C5, "29C8, "29D6, "2A0B, "2A0F,%
+                        "2A19-"2A1A, "2A3C-"2A3D, "2A40, "2A4E-"2A4F, "2A54-"2A55,%
+                        "2A66, "2A7F-"2A80, "2AA6-"2AA7, "2ADB-"2ADD, "2AEF-"2AF0%
+                    }
+            ]
+            \setmathfont{NewCMMath-Book.otf}[
+                range =
+                    {%
+                        "21A8, "21AF, "21B4-"21B5, "21B8-"21B9, "21DE-"21DF,%
+                        "21E4-"21E5, "21EA, "21F4, "21F7-"21FF, "22B0-"22B1,%
+                        "22F2-"22FF, "2302, "2311-"2313, "2317, "232C, "2332,%
+                        "2336, "233D, "233F-"2340, "2353, "2370, "237C, "2394,%
+                        "23B2-"23B3, "23B6, "23B8-"23B9, "23CE, "23E0-"23E7, "2506,%
+                        "2580, "2584, "2588, "258C, "2590-"2593, "25A2-"25A9,%
+                        "25AE-"25B1, "25BA-"25BB, "25C4-"25C5, "25C8-"25C9,%
+                        "25CC-"25CE, "25D0-"25E5, "25E7-"25EE, "25F0-"25FA, "25FF,%
+                        "2609, "2621, "263B-"263E, "2640, "2642, "2669-"266B,%
+                        "267E, "2680-"2689, "26A5, "26B2, "272A, "2736, "273D,%
+                        "2772-"2773, "279B, "27C0-"27C1, "27C3-"27C9, "27CC,%
+                        "27D1-"27D7, "27DF, "27E4-"27E5, "27EC-"27F1, "2900-"2905,%
+                        "2908-"2920, "2927-"2932, "2934-"2937, "293A-"293D,%
+                        "2940-"2949, "294C-"296D, "2970-"297F, "2982-"29B5, "29B7,%
+                        "29B9-"29C3, "29C6-"29C7, "29C9-"29D5, "29D7-"29EA,%
+                        "29EC-"29F4, "29F6-"29FF, "2A07-"2A08, "2A0A, "2A0D-"2A0E,%
+                        "2A10, "2A12-"2A18, "2A1B-"2A1C, "2A1E-"2A2E, "2A30-"2A3B,%
+                        "2A3E, "2A41-"2A4D, "2A50-"2A53, "2A56-"2A5D, "2A60-"2A65,%
+                        "2A67-"2A7C, "2A81-"2A84, "2A8D-"2A94, "2A97-"2A9A,%
+                        "2A9D-"2AA5, "2AA8-"2AAE, "2ABB-"2AC4, "2AC7-"2ACA,%
+                        "2ACD-"2ADA, "2ADE-"2AEE, "2AF1-"2AF8, "2AFB-"2AFF,%
+                        "2B12-"2B19, "2B1F-"2B23, "2B2C-"2B30, "2B32, "2B34-"2B3E,%
+                        "2B40-"2B4C, "2B50-"2B54, "1D6D3, "1D6E0, "1D70D, "1D71A,%
+                        "1D747, "1D754%
                     }
             ]
             \csMathSetStylishAlphabet{false}

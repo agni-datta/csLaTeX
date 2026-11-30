@@ -6,7 +6,7 @@
 % GitHub  : https://github.com/agni-datta/csLaTeX
 % License : LPPL v1.3c
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{tcscrypto}[2026/11/27 v3.10.0 Notations and environments for TCS and Cryptography]
+\ProvidesPackage{tcscrypto}[2026/11/29 v3.10.1 Notations and environments for TCS and Cryptography]
 
 \makeatletter
 \ExplSyntaxOn
@@ -739,7 +739,8 @@
 
         \DeclareMathOperator*{\E}{\mathbb{E}}
         \DeclareMathOperator*{\Pr}{\algostyle{Pr}}
-        \DeclareMathOperator*{\StatDist}{\Delta}
+        % With unicode-math, an operator would look for the letter in the text font.
+        \DeclareMathOperator*{\StatDist}{\ifdefined\symup\symup{\Delta}\else\Delta\fi}
 
         \NewDocumentCommand{\BadEvent}{}{\Event^{\complement}}
         \NewDocumentCommand{\Event}{}{\algostyle{E}}

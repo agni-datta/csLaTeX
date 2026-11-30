@@ -20,7 +20,7 @@ The packages use the LaTeX3 programming layer built into the June 2022 LaTeX ker
 | ------------------------------------------- | ------- | -------------------------------------------------------------------- |
 | [aldine](aldine/README.md)                  | 1.1.0   | Fiction books in Weise QT at 6 by 9 inches.                          |
 | [codelines](codelines/README.md)            | 2.0.1   | Pseudocode with nested line numbering and references.                |
-| [csmath](csmath/README.md)                  | 1.3.0   | Mathematics, fonts, theorems and optional document features.         |
+| [csmath](csmath/README.md)                  | 1.3.1   | Mathematics, fonts, theorems and optional document features.         |
 | [csdeferproofs](csdeferproofs/README.md)    | 3.1.0   | Inline proofs or proofs deferred to an appendix.                     |
 | [csextras](csextras/README.md)              | 2.1.0   | Optional tables, diagrams, lists, bibliography and other utilities.  |
 | [cslecture](cslecture/README.md)            | 4.0.2   | Individual lectures, course books and scribe notes.                  |
@@ -31,7 +31,7 @@ The packages use the LaTeX3 programming layer built into the June 2022 LaTeX ker
 | [cswhitepaper](cswhitepaper/README.md)      | 5.3     | Technical reports and author annotations.                            |
 | [eudoxus](eudoxus/README.md)                | 2.1.0   | An independent pdfLaTeX mathematics framework.                       |
 | [llncscrypto](llncscrypto/README.md)        | 4.1.0   | Extensions for Springer LNCS papers.                                 |
-| [tcscrypto](tcscrypto/README.md)            | 3.10.0  | Complexity and cryptography notation, pseudocode and protocol boxes. |
+| [tcscrypto](tcscrypto/README.md)            | 3.10.1  | Complexity and cryptography notation, pseudocode and protocol boxes. |
 
 ### Installation
 
