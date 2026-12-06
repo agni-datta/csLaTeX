@@ -45,6 +45,8 @@
 \ExplSyntaxOn
 \exp_args:NnV \colorlet {csresumeAccent} \g__csresume_accent_tl
 \ExplSyntaxOff
+\colorlet{csresumeRule}{csresumeAccent!35}
+\colorlet{csresumeSecondary}{black!70}
 \RequirePackage[colorlinks]{hyperref}
 \RequirePackage{lastpage}
 \RequirePackage[
@@ -71,14 +73,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \titleformat{\section}[block]{\large\sffamily\bfseries\filright}{}{0pt}
-{\titleline{\titlerule[0.3pt]}\smallskip\MakeUppercase}%
-[{\smallskip\titleline{\titlerule[0.3pt]}\smallskip}]
-\titleformat{\subsection}[block]{\small\sffamily\bfseries\filright}{}{0pt}
 {\MakeUppercase}%
-[{\smallskip\titleline{\titlerule[0.2pt]}\smallskip}]
+[{\vspace{0.25\baselineskip}\titleline{\color{csresumeRule}\titlerule[0.4pt]}}]
+\titleformat{\subsection}[block]{\small\sffamily\bfseries\filright}{}{0pt}
+{\color{csresumeSecondary}\MakeUppercase}%
+[{\vspace{0.15\baselineskip}\titleline{\color{csresumeRule}\titlerule[0.25pt]}}]
 \titleformat{\subsubsection}{\normalsize\sffamily\bfseries}{}{0pt}{\MakeUppercase}
-\titlespacing*{\section}{0pt}{0.45\baselineskip}{0.2\baselineskip}
-\titlespacing*{\subsection}{0pt}{0.45\baselineskip}{0.2\baselineskip}
+\titlespacing*{\section}{0pt}{0.75\baselineskip}{0.4\baselineskip}
+\titlespacing*{\subsection}{0pt}{0.55\baselineskip}{0.35\baselineskip}
 \titlespacing*{\subsubsection}{0pt}{0.45\baselineskip}{0.2\baselineskip}
 \setlist{topsep=0.15\baselineskip,itemsep=0pt,parsep=0pt,leftmargin=*}
 
@@ -92,10 +94,6 @@
 \DeclareFieldFormat{booktitle}{#1}
 \DeclareFieldFormat{journaltitle}{#1\isdot}
 \DeclareFieldFormat{issuetitle}{#1}
-\DeclareFieldFormat{doi}{%
-  \ifhyperref
-  {\href{https://doi.org/#1}{\texttt{doi:}\nolinkurl{#1}}}
-  {\texttt{doi:}\nolinkurl{#1}}}
 \DeclareFieldFormat{pages}{%
   \begingroup
   \let\bibstring\biblstring
@@ -130,14 +128,14 @@
   \usebibmacro{byeditor+others}%
   \newunit}
 \newbibmacro*{csresume:identifiers}{%
-  \iftoggle{bbx:doi}
-  {\usebibmacro{csresume:block}\printfield{doi}}
-  {}%
   \iftoggle{bbx:eprint}
   {\usebibmacro{csresume:block}\usebibmacro{eprint}}
   {}%
   \iftoggle{bbx:url}
   {\usebibmacro{csresume:block}\usebibmacro{url+urldate}}
+  {}%
+  \iftoggle{bbx:doi}
+  {\usebibmacro{csresume:block}\printfield{doi}}
   {}}
 \newbibmacro*{csresume:entry}[3]{%
   \usebibmacro{bibindex}%
@@ -243,6 +241,65 @@
   \usebibmacro{csresume:entry}{author/translator+others}{title}{csresume:unpublished}}
 
 \ExplSyntaxOn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Publication Links
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\seq_new:N \l__csresume_report_url_seq
+
+\cs_new_protected:Npn \__csresume_publication_identifier:nnn #1#2#3
+{
+  {
+    \small\sffamily\urlstyle{tt}
+    \textcolor{csresumeSecondary}{#1\addcolon}\space
+    \ifhyperref
+    {\exp_args:Ne \href {\exp_args:Ne \tl_to_str:n {#3}} {\nolinkurl{#2}}}
+    {\nolinkurl{#2}}
+  }
+  \nopunct
+}
+
+\cs_new_protected:Npn \__csresume_publication_url:n #1
+{
+  \regex_extract_once:nnNTF
+  { \A https?://(eprint[.]iacr[.]org|eccc[.]weizmann[.]ac[.]il/report)
+    /([0-9]{4})/([0-9]+)/? \Z }
+  {#1} \l__csresume_report_url_seq
+  {
+    \str_if_eq:eeTF { \seq_item:Nn \l__csresume_report_url_seq {2} } {eprint.iacr.org}
+    {
+      \exp_args:Nne \__csresume_publication_identifier:nnn {ePrint}
+      {
+        \seq_item:Nn \l__csresume_report_url_seq {3}
+        / \seq_item:Nn \l__csresume_report_url_seq {4}
+      }
+      {#1}
+    }
+    {
+      \exp_args:Nne \__csresume_publication_identifier:nnn {ECCC}
+      {
+        TR \exp_args:Ne \str_range:nnn
+        { \seq_item:Nn \l__csresume_report_url_seq {3} } {3} {4}
+        - \seq_item:Nn \l__csresume_report_url_seq {4}
+      }
+      {#1}
+    }
+  }
+  { \__csresume_publication_identifier:nnn {URL} {#1} {#1} }
+}
+
+\DeclareFieldFormat{url}{\__csresume_publication_url:n{#1}}
+\DeclareFieldFormat{doi}{\__csresume_publication_identifier:nnn{doi}{#1}{https://doi.org/#1}}
+\DeclareFieldFormat{eprint:arxiv}
+{
+  \__csresume_publication_identifier:nnn {arXiv} {#1} {https://arxiv.org/\abx@arxivpath/#1}
+  \iffieldundef{eprintclass}{}
+  {\addspace{\small\sffamily\color{csresumeSecondary}\mkbibbrackets{\thefield{eprintclass}}}}
+  \nopunct
+}
+\DeclareFieldAlias{eprint:arXiv}{eprint:arxiv}
+\DeclareFieldFormat{eprint:iacr}{\__csresume_publication_identifier:nnn{ePrint}{#1}{https://eprint.iacr.org/#1}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Publication Categories and Notes
@@ -493,7 +550,7 @@
   \noindent
   {\HUGE\sffamily\mdseries\__csresume_header_name:n {#4}\par}
   \addvspace{0.35\baselineskip}
-  \hrule height 0.4pt
+  {\color{csresumeRule}\hrule height 0.6pt}
   \addvspace{0.45\baselineskip}
   \noindent
   \begin{minipage}[t]{0.58\linewidth}
@@ -590,7 +647,7 @@
   \end{tabularx}
   \par\nopagebreak[4]
 }
-\NewDocumentCommand{\cvright}{m} {{\normalfont\small #1}}
+\NewDocumentCommand{\cvright}{m} {{\normalfont\small\color{csresumeSecondary}#1}}
 \NewDocumentCommand{\cvlabel}{m} {\textsc{#1}}
 \NewDocumentCommand{\years}{m} {\par\noindent\hfill\cvright{#1}\par}
 \NewDocumentCommand{\details}{m m m m}
