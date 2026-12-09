@@ -8,7 +8,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 <!-- @format -->
 
-## csthm 4.2.2
+## csthm 4.2.3
 
 Standalone theorem environments for theoretical computer science, built on `ntheorem`. Requires LaTeX **2022-06-01** or later. Supports pdfLaTeX, LuaLaTeX and XeLaTeX.
 
@@ -184,7 +184,7 @@ Preamble typography can also be changed without redeclaring environments:
 \CsthmSetupFamily{remark}{end-symbol={}}
 ```
 
-The four settings are `head-font`, `body-font`, `start-symbol`, and `end-symbol`. Font values accept raw switches or `normal`, `roman`, `bold`, `boldsans`, `italic`, `italics`, `sans`, `smallcaps`; they retain the historical switch semantics. An empty symbol disables it. These are group settings, not individual-environment overrides. `\CsthmSetupFamily` is preamble-only and requires a selected theorem style. Start marks precede the heading, in its font, with a nonbreaking space. Optional titles retain the existing normal-font rendering. Fancy colors remain fixed unless an explicit custom header font overrides its color.
+The four settings are `head-font`, `body-font`, `start-symbol`, and `end-symbol`. Font values accept raw switches or `normal`, `roman`, `bold`, `boldsans`, `italic`, `italics`, `sans`, `smallcaps`; each heading starts from `\normalfont`, so a heading font never inherits the body font of its environment. An empty symbol disables it. These are group settings, not individual-environment overrides. `\CsthmSetupFamily` is preamble-only and requires a selected theorem style. Start marks precede the heading, in its font, with a nonbreaking space. Optional titles retain the existing normal-font rendering. Fancy colors remain fixed unless an explicit custom header font overrides its color.
 
 `\CsthmStartMark` renders a diamond; `\SetTheoremStartSymbol{content}` replaces it. It is used by the legacy book definition group, or when explicitly selected. Existing end/QED setters and `\NoEndMark` remain available. `\CsthmConfiguration{key}` expands to the resolved `style`, `numberwithin`, `cleveref`, `counters`, `families`, `starred`, or `appearance` value for integration checks (unknown query keys return empty).
 

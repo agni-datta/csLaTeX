@@ -6,7 +6,7 @@
 % License : LPPL v1.3c
 
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{csthm}[2026/11/27 v4.2.2 Theorem environment suite for theoretical computer science]
+\ProvidesPackage{csthm}[2026/12/09 v4.2.3 Theorem environment suite for theoretical computer science]
 
 \makeatletter
 \ExplSyntaxOn
@@ -806,6 +806,7 @@
     \theoremstyle {csthmplain}
     \theoremheaderfont
     {
+        \normalfont
         \csThmFamilyValue {#1} {head-font}
         \csThmFamilyStart {#1}
     }
