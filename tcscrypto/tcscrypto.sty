@@ -3582,7 +3582,7 @@
 
 \NewDocumentCommand{\codecommentgames}{m m}{\codecomment{$\gameref{#1}$-$\gameref{#2}$}}
 \NewDocumentCommand{\codecommentgame}{m}{\codecomment{$\gameref{#1}$}}
-\ProvideDocumentCommand{\codecomment}{m}{\textcolor{gray}{\texttt{\small\textit{*#1*}}}}
+\ProvideDocumentCommand{\codecomment}{m}{\hfill\textcolor{gray}{\texttt{\small\textit{*#1*}}}}
 \NewDocumentCommand{\cqq}{}{\coloneqq}
 \NewDocumentCommand{\gamerefWi}{m m}{\Pr[\gamerefAi{#1}{#2} \Rightarrow1]}
 \NewDocumentCommand{\gamerefW}{m}{\Pr[\gamerefA{#1} \Rightarrow1]}
