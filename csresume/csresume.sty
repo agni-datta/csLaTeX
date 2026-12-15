@@ -4,7 +4,7 @@
 % Author: Agni Datta | https://github.com/agni-datta/csLaTeX
 % License: LaTeX Project Public License v1.3c
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesExplPackage{csresume}{2026/11/19}{5.14.1}{Compact academic CVs}
+\ProvidesExplPackage{csresume}{2026/12/15}{5.15.0}{Compact academic CVs}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Options
@@ -12,14 +12,19 @@
 
 \bool_new:N \g__csresume_allowbreaks_bool
 \tl_new:N \g__csresume_accent_tl
+\tl_new:N \g__csresume_theme_tl
 \keys_define:nn {csresume}
 {
   accent .tl_gset:N = \g__csresume_accent_tl,
   accent .value_required:n = true,
-  accent .initial:n = SteelBlue4,
+  accent .initial:n = {},
   allowbreaks .bool_gset:N = \g__csresume_allowbreaks_bool,
   allowbreaks .default:n = true,
-  allowbreaks .initial:n = false
+  allowbreaks .initial:n = false,
+  theme .choices:nn = {classic, nord, nord-snow, nord-muted, nord-dark}
+  {\tl_gset_eq:NN \g__csresume_theme_tl \l_keys_choice_tl},
+  theme .value_required:n = true,
+  theme .initial:n = classic
 }
 \ProcessKeyOptions [csresume]
 \ExplSyntaxOff
@@ -42,11 +47,95 @@
 \RequirePackage{tabularx}
 \RequirePackage{tikz}
 \RequirePackage{titlesec}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Colour Themes
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% The sixteen colours of the Nord palette (nordtheme.com), defined in every
+% theme so that documents can use them for publication categories.
+\definecolor{nord0}{HTML}{2E3440}
+\definecolor{nord1}{HTML}{3B4252}
+\definecolor{nord2}{HTML}{434C5E}
+\definecolor{nord3}{HTML}{4C566A}
+\definecolor{nord4}{HTML}{D8DEE9}
+\definecolor{nord5}{HTML}{E5E9F0}
+\definecolor{nord6}{HTML}{ECEFF4}
+\definecolor{nord7}{HTML}{8FBCBB}
+\definecolor{nord8}{HTML}{88C0D0}
+\definecolor{nord9}{HTML}{81A1C1}
+\definecolor{nord10}{HTML}{5E81AC}
+\definecolor{nord11}{HTML}{BF616A}
+\definecolor{nord12}{HTML}{D08770}
+\definecolor{nord13}{HTML}{EBCB8B}
+\definecolor{nord14}{HTML}{A3BE8C}
+\definecolor{nord15}{HTML}{B48EAD}
+
 \ExplSyntaxOn
-\exp_args:NnV \colorlet {csresumeAccent} \g__csresume_accent_tl
+% Each theme fills in the accent colour unless the document chose one, and
+% sets the text, heading, secondary, rule and badge colours. The classic theme
+% keeps the original black design and leaves the page and text colours alone.
+\cs_new_protected:Npn \__csresume_theme_accent:n #1
+{\tl_if_empty:NT \g__csresume_accent_tl {\tl_gset:Nn \g__csresume_accent_tl {#1}}}
+\cs_new_protected:Npn \__csresume_theme_colours:nnnnnn #1#2#3#4#5#6
+{
+  \colorlet{csresumeText}{#1}
+  \colorlet{csresumeHeading}{#2}
+  \colorlet{csresumeSecondary}{#3}
+  \colorlet{csresumeRule}{#4}
+  \colorlet{csresumeBadge}{#5}
+  \colorlet{csresumeBadgeText}{#6}
+}
+\exp_args:NV \str_case:nn \g__csresume_theme_tl
+{
+  {classic}
+  {
+    \__csresume_theme_accent:n {SteelBlue4}
+    \exp_args:NnV \colorlet {csresumeAccent} \g__csresume_accent_tl
+    \__csresume_theme_colours:nnnnnn
+    {black}{black}{black!70}{csresumeAccent!35}{black}{white}
+  }
+  {nord}
+  {
+    \__csresume_theme_accent:n {nord10}
+    \exp_args:NnV \colorlet {csresumeAccent} \g__csresume_accent_tl
+    \__csresume_theme_colours:nnnnnn
+    {nord0}{nord10}{nord3}{csresumeAccent!35}{nord9}{nord0}
+    \color{csresumeText}
+  }
+  {nord-snow}
+  {
+    \__csresume_theme_accent:n {nord10}
+    \exp_args:NnV \colorlet {csresumeAccent} \g__csresume_accent_tl
+    \__csresume_theme_colours:nnnnnn
+    {nord0}{nord10}{nord3}{nord4}{nord9}{nord0}
+    \pagecolor{nord6}
+    \color{csresumeText}
+  }
+  {nord-muted}
+  {
+    % On the darker nord4 page, nord10 is too light for small link text, so
+    % this theme uses a deeper Frost blue and a rule just darker than the page.
+    \definecolor{csresumeMutedFrost}{HTML}{506A8C}
+    \definecolor{csresumeMutedRule}{HTML}{C2CAD6}
+    \__csresume_theme_accent:n {csresumeMutedFrost}
+    \exp_args:NnV \colorlet {csresumeAccent} \g__csresume_accent_tl
+    \__csresume_theme_colours:nnnnnn
+    {nord0}{csresumeMutedFrost}{nord3}{csresumeMutedRule}{nord9}{nord0}
+    \pagecolor{nord4}
+    \color{csresumeText}
+  }
+  {nord-dark}
+  {
+    \__csresume_theme_accent:n {nord8}
+    \exp_args:NnV \colorlet {csresumeAccent} \g__csresume_accent_tl
+    \__csresume_theme_colours:nnnnnn
+    {nord4}{nord8}{nord4!70!nord0}{nord3}{nord9}{nord0}
+    \pagecolor{nord0}
+    \color{csresumeText}
+  }
+}
 \ExplSyntaxOff
-\colorlet{csresumeRule}{csresumeAccent!35}
-\colorlet{csresumeSecondary}{black!70}
 \RequirePackage[colorlinks]{hyperref}
 \RequirePackage{lastpage}
 \RequirePackage[
@@ -72,7 +161,7 @@
 % Section Headings and Lists
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\titleformat{\section}[block]{\large\sffamily\bfseries\filright}{}{0pt}
+\titleformat{\section}[block]{\large\sffamily\bfseries\filright\color{csresumeHeading}}{}{0pt}
 {\MakeUppercase}%
 [{\vspace{0.25\baselineskip}\titleline{\color{csresumeRule}\titlerule[0.4pt]}}]
 \titleformat{\subsection}[block]{\small\sffamily\bfseries\filright}{}{0pt}
@@ -83,6 +172,11 @@
 \titlespacing*{\subsection}{0pt}{0.55\baselineskip}{0.35\baselineskip}
 \titlespacing*{\subsubsection}{0pt}{0.45\baselineskip}{0.2\baselineskip}
 \setlist{topsep=0.15\baselineskip,itemsep=0pt,parsep=0pt,leftmargin=*}
+% The Nord themes colour the bullets of top-level lists like the headings.
+\ExplSyntaxOn
+\str_if_eq:VnF \g__csresume_theme_tl {classic}
+{\setlist[itemize,1]{label=\textcolor{csresumeHeading}{\textbullet}}}
+\ExplSyntaxOff
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Publication Lists
@@ -325,7 +419,7 @@
   \dim_set:Nn \l__csresume_bib_badge_cap_dim
   {\box_ht:N \l__csresume_bib_badge_cap_box}
   \hbox_set:Nn \l__csresume_bib_badge_digits_box
-  {\normalfont\footnotesize\ttfamily\color{white}#2}
+  {\normalfont\footnotesize\ttfamily\color{csresumeBadgeText}#2}
   \dim_set:Nn \l__csresume_bib_badge_side_dim
   {\dim_max:nn {16pt}{\box_wd:N \l__csresume_bib_badge_digits_box+4pt}}
   \smash{
@@ -345,7 +439,7 @@
 \cs_new_protected:Npn \__csresume_bib_label:n #1
 {
   \group_begin:
-  \tl_set:Nn \l__csresume_bib_label_colour_tl {black}
+  \tl_set:Nn \l__csresume_bib_label_colour_tl {csresumeBadge}
   \seq_map_inline:Nn \g__csresume_bib_categories_seq
   {
     \ifcategory{##1}
@@ -710,8 +804,17 @@
   \printbibliography[type=#2,heading=subbibliography,title={#3}]
   \group_end:
 }
+% The pale Nord colours are hard to read as text on a light page, so the Nord
+% themes mark a topic with a dot in its colour, as the publication circles do.
 \NewDocumentCommand{\cvtopic}{m m}
-{\textsc{\textcolor{#1}{#2}}}
+{
+  \str_if_eq:VnTF \g__csresume_theme_tl {classic}
+  {\textsc{\textcolor{#1}{#2}}}
+  {
+    \tikz[baseline=0pt]\fill[#1](0.3em,0.27em)circle[radius=0.3em];
+    \nobreak\hspace{0.25em}\textsc{#2}
+  }
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Referees and Footer

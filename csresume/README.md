@@ -1,8 +1,8 @@
 <!-- @format -->
 
-# csresume 5.14.1
+# csresume 5.15.0
 
-An academic CV package with a compact institutional letterhead, dated entries, referee rows and columns, and BibLaTeX publication lists. It inherits the document class’s Computer Modern roman, sans-serif, typewriter and mathematics fonts. The `moresize` package supplies `\HUGE`. There are no font-selection options. The `accent` option selects the colour for the header initials, links and authorship markers.
+An academic CV package with a compact institutional letterhead, dated entries, referee rows and columns, and BibLaTeX publication lists. It inherits the document class’s Computer Modern roman, sans-serif, typewriter and mathematics fonts. The `moresize` package supplies `\HUGE`. There are no font-selection options. The `accent` option selects the colour for the header initials, links and authorship markers. The `theme` option selects the classic design or one of four Nord themes.
 
 ## Requirements
 
@@ -56,7 +56,7 @@ Use `cvsection` for each top-level CV section and `cventry` for a dated entry wi
 | `cvitems`                                      | A compact itemized list using the package's native list settings.                                                                          |
 | `\cvdatedline{Dates}{Text}`                    | A dated line in normal roman weight, suitable for reviewing or service entries.                                                            |
 | `\cvpublicationgroup[reserve=0]{Type}{Title}`  | Prints a native BibLaTeX type-filtered group with a subsection heading; accepts the same line reservation as `cvsection`.                  |
-| `\cvtopic{Colour}{Label}`                      | A small-capital research-area label in an already defined colour.                                                                          |
+| `\cvtopic{Colour}{Label}`                      | A small-capital research-area label in an already defined colour. In Nord themes, a dot in that colour precedes the text-coloured label.   |
 | `\cvlink{URL}{Label}`                          | A named hyperlink using the native typewriter contact-link style.                                                                          |
 | `cvreferee{Name}{Position}{Email}{Website}`    | A full-width referee block with a bold name, small-capital position, and body fields below.                                                |
 | `\cvaffiliation{Text}` and `\cvlocation{Text}` | Normal roman paragraph fields within a referee body. Repeat affiliations for multiple institutions.                                        |
@@ -77,7 +77,7 @@ Each `cvsection` and `cventry` ends its final paragraph cleanly. A referee stays
 
 Profile calls update only the specified keys. Use `key={}` to clear a previously declared optional field. Keep names as plain text; `position` and `address` accept native line breaks. Personal profile data and publication-selection policy belong in the document, not the package.
 
-`\cvpublicationcategory{Category}{Colour}{Keys}` declares a native BibLaTeX category, adds its comma-separated entry keys, and sets the fill colour of its printed circular publication labels. Repeating a category adds the new keys and updates its colour. If an entry belongs to multiple categories, the last registration determines its circle colour. Uncategorised entries use a black circle. Digits remain white in every circle. A document may still redeclare the native `labelnumberwidth` field format for a different presentation.
+`\cvpublicationcategory{Category}{Colour}{Keys}` declares a native BibLaTeX category, adds its comma-separated entry keys, and sets the fill colour of its printed circular publication labels. Repeating a category adds the new keys and updates its colour. If an entry belongs to multiple categories, the last registration determines its circle colour. Uncategorised entries use black circles in the classic theme and `nord9` circles in the Nord themes. Digits in all circles are white in the classic theme and `nord0` in the Nord themes. A document may still redeclare the native `labelnumberwidth` field format for a different presentation.
 
 `\cvpublicationvenue{EntryKey}{Text}` replaces the displayed publication-details block for one entry. Include the year in this compact label, for example `\cvpublicationvenue{example}{ASIACRYPT 2026}`. Its full bibliography metadata, authors, notes and links remain intact. Re-registering an entry updates its display.
 
@@ -114,15 +114,34 @@ For horizontal referee entries, keep the layout in the package and the biographi
 
 The existing `\referals` and `refcolumns` commands retain their vertical block and two-column layouts.
 
+## Colour themes
+
+The default `theme=classic` keeps the original design, and the other four themes use the [Nord palette](https://www.nordtheme.com/).
+
+| Theme        | Page    | Headings and accent | Rules             |
+| ------------ | ------- | ------------------- | ----------------- |
+| `nord`       | White   | `nord10`            | 35% of the accent |
+| `nord-snow`  | `nord6` | `nord10`            | `nord4`           |
+| `nord-muted` | `nord4` | `#506A8C`           | `#C2CAD6`         |
+| `nord-dark`  | `nord0` | `nord8`             | `nord3`           |
+
+The three light Nord themes use `nord0` for body text and `nord3` for secondary text and subsection headings. In `nord-dark`, body text is `nord4`, and secondary text and subsection headings use 70% `nord4` over `nord0`. The deeper Frost blue in `nord-muted` improves legibility because `nord10` is too light for small links on `nord4`. An explicit `accent` changes the colour of header initials, links and authorship markers. Section headings and top-level `itemize` bullets keep the theme’s heading colour.
+
+In all four Nord themes, `\cvtopic{Colour}{Label}` prints a dot in the specified colour before the small-capital label. The label stays in the text colour because pale Nord colours are hard to read on light pages. Every theme defines `nord0` to `nord15` for use in publication categories, for example `\cvpublicationcategory{crypto}{nord8}{...}`. In Nord themes, uncategorised circles use `nord9`, and the dark `nord0` digits are easy to read on pale fills.
+
+```tex
+\usepackage[theme=nord]{csresume}
+```
+
 ## Typography and Migration
 
-Body text is black, and secondary details use muted grey. Header initials, hyperlinks and authorship markers use the accent colour. `accent=RoyalBlue4` selects an X11 color; omitting the option retains `SteelBlue4`. The option accepts colors or color expressions available through the loaded X11 xcolor configuration. URLs, email addresses, Scholar, DBLP, and ORCID use Computer Modern typewriter. Section headings use left-aligned uppercase bold sans-serif `\large` type above one full-width rule tinted with the accent colour. Subsections use smaller `\small` uppercase bold sans-serif type in muted grey above a finer rule. Compact spacing separates headings and entries. Referee columns use a smaller outer gap. Right-aligned dates, compact metadata, and the final update date use normal upright roman type. The institution, department, and postal address use normal roman text while retaining right alignment.
+In the classic theme, body text is black, and secondary details use muted grey (`black!70`). Header initials, hyperlinks and authorship markers use the accent colour. `accent=RoyalBlue4` selects an X11 color; omitting the option keeps the theme's default accent, which is `SteelBlue4` in the classic theme. The option accepts colors or color expressions available through the loaded X11 xcolor configuration. URLs, email addresses, Scholar, DBLP, and ORCID use Computer Modern typewriter. Section headings use left-aligned uppercase bold sans-serif `\large` type above one full-width rule tinted with the accent colour. Subsections use smaller `\small` uppercase bold sans-serif type in muted grey above a finer rule. Compact spacing separates headings and entries. Referee columns use a smaller outer gap. Right-aligned dates, compact metadata, and the final update date use normal upright roman type. The institution, department, and postal address use normal roman text while retaining right alignment.
 
 Publication entries have separate blocks for the unquoted small-capital title, authors, publication details, and identifiers. Publication titles use roman small capitals; conference and journal names, volume, pages, publisher, status and dates remain upright. Manuscripts use their available report or submission details in place of a venue; notes on published works occupy a separate block after those details. Each identifier starts on its own line, with the upright sans-serif `arXiv`, `ECCC`, `ePrint`, or `doi` label flush with the entry text. A space separates the label from the linked typewriter identifier. The labels and any arXiv subject classification are plain text. Other URLs display their full address. Blocks align flush left with a ragged right edge. Compact circular publication labels occupy an aligned column inside the text block, separated from entry text by a narrow gap. Publication text retains its normal size. Titles and other blocks wrap naturally only when they exceed that width; missing fields do not create empty lines. Publication dates remain in the entries, with the full recorded date, rather than a separate right-hand column. Existing name highlighting, category colours and note replacements apply to this layout.
 
-Visible bibliography labels count down across all printed categories as white typewriter digits in coloured TikZ circles, padded to at least two digits, such as `09` through `01`. The circles replace the former square brackets. The total is counted from loaded bibliography records; print every loaded record exactly once to obtain a complete descending sequence. This customization applies to the publication-list labels; inline citations retain the native numeric citation labels. The labels align with the heading’s left edge; each entry hangs from a consistent text inset inside the page’s text area. The bibliography adds no extra space above or below the list. Original keys, sorting, author order, and source records are preserved. Deferred native numbering supports split categories without package warnings. ISBNs, ISSNs, and book-series names are omitted from the CV display; bibliography records retain those fields.
+Visible bibliography labels count down across all printed categories as typewriter digits in coloured TikZ circles, padded to at least two digits, such as `09` through `01`. The digits are white in the classic theme and `nord0` in the Nord themes. The circles replace the former square brackets. The total is counted from loaded bibliography records; print every loaded record exactly once to obtain a complete descending sequence. This customization applies to the publication-list labels; inline citations retain the native numeric citation labels. The labels align with the heading’s left edge; each entry hangs from a consistent text inset inside the page’s text area. The bibliography adds no extra space above or below the list. Original keys, sorting, author order, and source records are preserved. Deferred native numbering supports split categories without package warnings. ISBNs, ISSNs, and book-series names are omitted from the CV display; bibliography records retain those fields.
 
-The native BibLaTeX `labelnumberwidth` field format controls the visible descending labels. The default renderer uses compact `\footnotesize` white typewriter numbers centred in category-coloured TikZ circles. Each circle has a fixed diameter for the current digit width; longer numbers enlarge the diameter uniformly. The top edge aligns with the first publication-title line. Rendering and label-width measurement use the same helper, including its padding and alignment. A document can redeclare the field format for a different label presentation, independently of entry text and hyperlinks.
+The native BibLaTeX `labelnumberwidth` field format controls the visible descending labels. The default renderer uses compact `\footnotesize` typewriter numbers centred in category-coloured TikZ circles. The digits are white in the classic theme and `nord0` in the Nord themes. Each circle has a fixed diameter for the current digit width; longer numbers enlarge the diameter uniformly. The top edge aligns with the first publication-title line. Rendering and label-width measurement use the same helper, including its padding and alignment. A document can redeclare the field format for a different label presentation, independently of entry text and hyperlinks.
 
 Version 5.0 removes `font=...`, `gfsdidot`, `libertinus`, `baskerville`, and `euler`. Remove obsolete font-selection and bare color options from existing documents; the supported color setting is now `accent=<color>`. The package inherits the class’s fonts and does not load fontspec, unicode-math, custom font providers, marginnote or PDF-version patches. Internal state and helpers use expl3; public commands and environments use the LaTeX document-command interface. Standard geometry, table, heading, and bibliography packages keep their native configuration APIs.
 
@@ -132,7 +151,7 @@ Mark records with `keywords = {randomized-authorship}` to append a parenthesized
 
 ## Checks
 
-The real CV checks pdfLaTeX/Biber integration and publication rendering. The fixture `tests/layout.tex` additionally covers both header signatures, omitted optional fields, long entry titles, compact rows, referee columns, the default roman/sans fonts, small-capital labels, the isolated text/math ampersand, right-aligned dates, and last-page footer placement in a two-page document. `tests/referee-rows.tex` covers horizontal rows, multiline details, empty fields, contact separators, website normalization, and page breaks between entries. `tests/structured-content.tex` covers the structured environments, named profile expansion and updates, category colours, note overrides and fallback, two bibliography groups with descending numbering, small-capital positions, empty referee fields, and existing command compatibility. `tests/bibliography-layout.tex` exercises the multiline publication layout across entry types, optional metadata and identifiers.
+The real CV checks pdfLaTeX/Biber integration and publication rendering. The fixture `tests/layout.tex` additionally covers both header signatures, omitted optional fields, long entry titles, compact rows, referee columns, the default roman/sans fonts, small-capital labels, the isolated text/math ampersand, right-aligned dates, and last-page footer placement in a two-page document. `tests/referee-rows.tex` covers horizontal rows, multiline details, empty fields, contact separators, website normalization, and page breaks between entries. `tests/structured-content.tex` covers the structured environments, named profile expansion and updates, category colours, note overrides and fallback, two bibliography groups with descending numbering, small-capital positions, empty referee fields, and existing command compatibility. `tests/bibliography-layout.tex` exercises the multiline publication layout across entry types, optional metadata and identifiers. `tests/nord-theme.tex` loads `theme=nord-muted` with `accent=RoyalBlue4`, checks the accent, body text, secondary text and circle colours, and renders topic dots, coloured bullets, a Nord category fill and the default circle fill.
 
 From the csLaTeX repository, use an external output directory:
 
@@ -150,6 +169,9 @@ TEXINPUTS="$PWD/csresume:" latexmk -norc -pdf \
 TEXINPUTS="$PWD/csresume:" latexmk -norc -pdf \
   -interaction=nonstopmode -halt-on-error \
   -outdir=/tmp/csresume-check csresume/tests/bibliography-layout.tex
+TEXINPUTS="$PWD/csresume:" latexmk -norc -pdf \
+  -interaction=nonstopmode -halt-on-error \
+  -outdir=/tmp/csresume-check csresume/tests/nord-theme.tex
 ```
 
 Inspect the log for unresolved references, missing glyphs, and overfull boxes, then render and inspect the PDF. Rebuild the dependent CV after any output-affecting change.

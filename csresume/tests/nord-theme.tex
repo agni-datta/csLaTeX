@@ -1,0 +1,56 @@
+\documentclass[british,a4paper,11pt]{article}
+% A Nord theme with an explicit accent, which must override the theme's own.
+\usepackage[theme=nord-muted,accent=RoyalBlue4]{csresume}
+\addbibresource{csresume/tests/structured-content.bib}
+% The Nord colours exist for categories; examplenote stays uncategorised so
+% that its circle uses the theme's default fill.
+\cvpublicationcategory{examplecrypto}{nord8}{exampleconference}
+\cvprofile{
+  name = {Ada Example},
+  position = {Researcher},
+  institution = {Example University},
+  address = {1 Example Street\\Example City},
+  email = {ada@example.edu},
+  website = {example.edu},
+  bib-given = {Ada},
+  bib-family = {Example},
+}
+\finishcv{15 December 2026}{example.edu}
+
+\ExplSyntaxOn
+\msg_new:nnn {csresume-test}{colour}{Expected~#1~to~equal~#2.}
+\cs_new_protected:Npn \__csresume_test_colour:nn #1#2
+{
+  \extractcolorspec{#1}\l_tmpa_tl
+  \extractcolorspec{#2}\l_tmpb_tl
+  \tl_if_eq:NNF \l_tmpa_tl \l_tmpb_tl
+  {\msg_error:nnnn {csresume-test}{colour}{#1}{#2}}
+}
+\__csresume_test_colour:nn {csresumeAccent}{RoyalBlue4}
+\__csresume_test_colour:nn {csresumeText}{nord0}
+\__csresume_test_colour:nn {csresumeSecondary}{nord3}
+\__csresume_test_colour:nn {csresumeBadge}{nord9}
+\__csresume_test_colour:nn {csresumeBadgeText}{nord0}
+\ExplSyntaxOff
+
+\begin{document}
+\makecvheader
+
+\begin{cvsection}{Appointments}
+  \subsection{Research Roles}
+  \begin{cventry}{2024--present}{Research Fellow}{Example University}
+    \begin{cvitems}
+      \item \cvlabel{Research:} Algorithms and complexity.
+      \item \cvlabel{Host:} Prof. Blair Example.
+    \end{cvitems}
+  \end{cventry}
+\end{cvsection}
+
+\begin{cvsection}{Publications}
+  Topics include \cvtopic{nord8}{Cryptography} and
+  \cvtopic{nord14}{Proof Complexity}.
+  \nocite{*}
+  \cvpublicationgroup{inproceedings}{Conference Papers}
+  \cvpublicationgroup{unpublished}{Research Notes}
+\end{cvsection}
+\end{document}
