@@ -5,7 +5,7 @@
 % GitHub  : https://github.com/agni-datta/csLaTeX
 % License : LPPL v1.3c
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{llncscrypto}[2026/11/27 v4.1.0 Publisher-preserving LNCS extensions]
+\ProvidesPackage{llncscrypto}[2026/12/16 v4.2.0 Publisher-preserving LNCS extensions]
 \ExplSyntaxOn
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -824,9 +824,9 @@
         countertype = {#1 = #1}
     }
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Reference Names
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % Reference Names
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
     \use:e
     {
@@ -1622,4 +1622,21 @@
     \group_end:
 }
 \ExplSyntaxOff
+% llncs joins alphabetic citation labels with a bare comma, so a long \cite
+% list cannot break across lines. Allow a break after each comma with the
+% kernel's penalty; the printed citations do not change. Babel keeps the
+% class definition in \org@@citex.
+\def\csLlncsCiteBreaks#1{%
+    \ifdefined#1%
+        \patchcmd#1{\def\@citea{,}}{\def\@citea{,\penalty\@m}}{}{}%
+        \patchcmd#1{\def\@citea{,}}{\def\@citea{,\penalty\@m}}{}{}%
+    \fi
+}
+\AddToHook{begindocument/before}[llncscrypto/cite-breaks]{%
+    \@ifclassloaded{llncs}{%
+        \RequirePackage{etoolbox}%
+        \csLlncsCiteBreaks\@citex
+        \csLlncsCiteBreaks\org@@citex
+    }{}%
+}
 \endinput

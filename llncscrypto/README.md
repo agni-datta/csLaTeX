@@ -8,7 +8,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 <!-- @format -->
 
-## llncscrypto 4.1.0
+## llncscrypto 4.2.0
 
 Research-paper conveniences for the Springer **LNCS** class. Camera-ready mode is the default: the package inherits the class and document’s fonts, layout, headings, theorem counters, captions, bibliography, title and running heads. It does **not** load a mathematical suite, font package, reference provider or formatting dependency by default.
 
@@ -137,9 +137,11 @@ No enhanced reference system is mandatory. `references=none` does not disable pr
 
 `\llncsrefname{type}{Singular}{Plural}` explicitly configures both installed providers. `\llncssetrefnames{type/Singular/Plural,…}` accepts grouped fields. Default cleveref registration preserves existing names and supplies capitalized names for unregistered types. Automatic cleveref loading selects `capitalize`. Zref receives capitalized English language defaults, below caller `\zcRefTypeSetup` settings in its precedence; no document language is imposed. Other languages can supply type names explicitly. `reference-names=legacy` intentionally overrides with historical names (including “Important point”) and section symbols. Later caller settings win.
 
-`\fullref{ordinary-label}` prints number and name using a single outer hyperlink when hyperref is available. It does not use a zref label or nest links. Unlike the former facade it does not synthesize a theorem-type prefix. Native LNCS theorem labels may store the enclosing section name in nameref rather than the optional theorem title. `\LlncsCheckReferences{label,…}` is an explicit **ordinary-label final-pass check**: enable it after rerunning LaTeX until labels resolve. Normal LaTeX diagnostics remain active. No margin stars or citation/reference internal patches are installed.
+`\fullref{ordinary-label}` prints number and name using a single outer hyperlink when hyperref is available. It does not use a zref label or nest links. Unlike the former facade it does not synthesize a theorem-type prefix. Native LNCS theorem labels may store the enclosing section name in nameref rather than the optional theorem title. `\LlncsCheckReferences{label,…}` is an explicit **ordinary-label final-pass check**: enable it after rerunning LaTeX until labels resolve. Normal LaTeX diagnostics remain active. No margin stars or reference internal patches are installed.
 
 Theorem destinations use distinct stable identities, independent of printed numbers. Theorem links point to the first paragraph of the statement. Appendix links use the corresponding appendix heading. Recompile both documents when using external references to old anchor names. Codelines owns its own unique line targets and provider registration.
+
+LNCS joins alphabetic citation labels with a bare comma, so a long `\cite` list cannot break across lines. Under the llncs class the package adds a break point after each comma, through the one citation patch it installs, and the printed citations do not change.
 
 Hyperref options, PDF metadata, URL style and bookmarks are caller-owned. The explicit preprint `colorlinks` request is the sole link-color override. Use `\texorpdfstring{mathematics}{plain bookmark text}` for complex mathematical headings; no package can infer a useful plain-language matrix bookmark automatically.
 

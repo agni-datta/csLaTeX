@@ -5,9 +5,10 @@
 % License: LPPL v1.3c
 
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{codelines}[2026/10/10 v2.0.1 Configurable pseudocode and line references]
+\ProvidesPackage{codelines}[2026/12/16 v2.1.0 Configurable pseudocode and line references]
 \RequirePackage{enumitem}
 \RequirePackage{xcolor}
+\newif\ifcodelines@figures
 \ExplSyntaxOn
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -32,6 +33,7 @@
     CommentSize,
     CommentColor,
     CommentPrefix,
+    HeaderColor,
     Digits
 }
 {
@@ -39,6 +41,7 @@
 }
 
 \bool_new:N \l_csCodePadding_bool
+\bool_new:N \g_csCodeFigures_bool
 \dim_new:N \l_csCodeIndent_dim
 \skip_new:N \l_csCodeCommentSpace_skip
 \int_new:N \l_csCodeStart_int
@@ -196,6 +199,10 @@
             }
             {#1}
         },
+    header-color .tl_set:N = \l_csCodeHeaderColor_tl,
+    figures .bool_gset:N = \g_csCodeFigures_bool,
+    figures .default:n = true,
+    figures .usage:n = load,
     unknown .code:n =
         {
             \msg_error:nnx {codelines} {unknown} {\l_keys_key_str}
@@ -220,6 +227,7 @@
     comment-color,
     comment-prefix,
     comment-space,
+    header-color,
     start
 }
 {
@@ -248,10 +256,15 @@
     comment-color = black!50,
     comment-prefix = **,
     comment-space = .33333em,
+    header-color = inherit,
     start = 1
 }
 
 \ProcessKeyOptions[codelines]
+\bool_if:NT \g_csCodeFigures_bool
+{
+    \codelines@figurestrue
+}
 
 \NewDocumentCommand \CodelinesSetup {m}
 {
@@ -341,6 +354,11 @@
     \csCodeFamily \l_csCodeNumberFamily_tl
     \csCodeFace \l_csCodeNumberFace_tl
     \csCodeColor \l_csCodeNumberColor_tl
+}
+
+\cs_new_protected:Npn \codelines@headercolor
+{
+    \csCodeColor \l_csCodeHeaderColor_tl
 }
 
 \NewExpandableDocumentCommand \codelineslinenrdigits {}
@@ -768,4 +786,143 @@
 }
 
 \ExplSyntaxOff
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Code Figures (option figures)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Without the figures option the package stops here, so it loads no box package.
+\ifcodelines@figures\else\expandafter\endinput\fi
+
+% Each command below is provided at the end of the preamble, and only when the
+% document has not defined it. A preamble definition therefore takes precedence.
+\RequirePackage{varwidth}
+
+\newcommand{\codelines@figurelength}[2]{%
+    \@ifundefined{#1}{\expandafter\newlength\csname #1\endcsname
+        \expandafter\setlength\csname #1\endcsname{#2}}{}%
+}
+
+% The panels of a code figure are top-aligned cells of a tabular, each starting
+% with \vspace{0pt}, so the first row has the height of the array strut and
+% the panels hang below it. That strut would add empty space above the panels
+% and make the top padding of codebox larger than the bottom one. So codebox
+% sets its content in a box and removes the strut height of a tabular that
+% stands directly in the box, as the first one there; other content is kept.
+\newsavebox{\codelines@boxcontent}
+\newdimen\codelines@boxstrut
+\newcount\codelines@boxlevel
+\newif\ifcodelines@boxwatch
+\newcommand{\codelines@boxbegin}{%
+    \begin{lrbox}{\codelines@boxcontent}%
+    \global\codelines@boxstrut=\z@
+    \global\codelines@boxwatchtrue
+    \global\codelines@boxlevel=\currentgrouplevel
+}
+\newcommand{\codelines@boxtabular}{%
+    \ifcodelines@boxwatch
+        \ifnum\currentgrouplevel=\numexpr\codelines@boxlevel+1\relax
+            \global\codelines@boxwatchfalse
+            \global\codelines@boxstrut=\dimexpr\arraystretch\ht\strutbox
+            \ifdefined\extrarowheight+\extrarowheight\fi\relax
+        \fi
+    \fi
+}
+\AddToHook{env/tabular/begin}[codelines/figures]{\codelines@boxtabular}
+\newcommand{\codelines@boxend}{%
+    \end{lrbox}%
+    \global\codelines@boxwatchfalse
+    \ifdim\codelines@boxstrut>\z@
+        \ht\codelines@boxcontent=\dimexpr\ht\codelines@boxcontent-\codelines@boxstrut\relax
+    \fi
+    \usebox{\codelines@boxcontent}%
+}
+
+% Inside a box, algorithm names drop one size while variables keep the text
+% size. This applies only when the document defines \algostyle, as tcscrypto
+% does; otherwise the names keep their font.
+\newcommand{\codelines@provide}{%
+    \@ifpackageloaded{tcolorbox}{}{\RequirePackage{tcolorbox}}%
+    \tcbuselibrary{skins}%
+    \@ifundefined{CodeFigureFont}{%
+        \NewDocumentCommand{\CodeFigureFont}{}{\normalsize}%
+    }{}%
+    \@ifundefined{CodeNameSize}{%
+        \NewDocumentCommand{\CodeNameSize}{}{%
+            \ifx\@currsize\normalsize\small
+            \else\ifx\@currsize\small\footnotesize
+                \else\ifx\@currsize\footnotesize\scriptsize
+                    \fi\fi\fi
+        }%
+    }{}%
+    \@ifundefined{CodeAlgostyle}{%
+        \NewDocumentCommand{\CodeAlgostyle}{m}{%
+            \ensuremath{\mathchoice
+                {\hbox{\CodeNameSize$\mathsf{##1}$}}%
+                {\hbox{\CodeNameSize$\mathsf{##1}$}}%
+                {\mathsf{##1}}%
+                {\mathsf{##1}}}%
+        }%
+    }{}%
+    \ifdefined\algostyle
+        \NewCommandCopy{\codelines@textalgostyle}{\algostyle}%
+    \fi
+    \@ifundefined{CodeNameStyle}{%
+        \NewDocumentCommand{\CodeNameStyle}{}{%
+            \ifdefined\codelines@textalgostyle
+                \RenewCommandCopy{\algostyle}{\CodeAlgostyle}%
+                \ifdefined\varstyle
+                    \RenewDocumentCommand{\varstyle}{m}{\codelines@textalgostyle{####1}\xspace}%
+                \fi
+            \fi
+        }%
+    }{}%
+    \@ifundefined{codebox}{%
+        \NewTColorBox{codebox}{O{}}{
+            enhanced, center, colback=white, colframe=black, boxrule=0.4pt,
+            arc=2pt, left=8pt, right=8pt, top=8pt, bottom=8pt, hbox,
+            before upper={\codelines@boxbegin\CodeNameStyle\codelinesresetlinenr},
+            after upper={\codelines@boxend},
+            ##1}%
+    }{}%
+    \codelines@figurelength{ProofBoxSidePadding}{0.75em}%
+    \codelines@figurelength{ProofBoxRuleWidth}{0.5pt}%
+    \codelines@figurelength{CodeFigureWidth}{0pt}%
+    \codelines@figurelength{CodeLineIndentWidth}{2em}%
+    \@ifundefined{CodeBlockRule}{%
+        \NewDocumentCommand{\CodeBlockRule}{}{%
+            \par\addvspace{\medskipamount}%
+            \noindent\rule{\linewidth}{0.4pt}%
+            \par\addvspace{\smallskipamount}%
+        }%
+    }{}%
+    \@ifundefined{ProtocolCodeHeader}{%
+        \NewDocumentCommand{\ProtocolCodeHeader}{m}{%
+            \begingroup
+            \RenewDocumentCommand{\codelineslinenrformat}{}{%
+                \normalfont\footnotesize\ttfamily\codelines@headercolor}%
+            \item \codelines@headercolor##1\par
+            \endgroup
+        }%
+    }{}%
+    \@ifundefined{SetCodeFigureWidth}{%
+        \NewDocumentCommand{\SetCodeFigureWidth}{m}{%
+            \settowidth{\CodeFigureWidth}{##1}%
+            \addtolength{\CodeFigureWidth}{\codelineslinenrwidth}%
+            \addtolength{\CodeFigureWidth}{\codelineslinenrsep}%
+            \addtolength{\CodeFigureWidth}{2\ProofBoxSidePadding}%
+            \addtolength{\CodeFigureWidth}{2\ProofBoxRuleWidth}%
+            \ifdim\CodeFigureWidth>\linewidth
+                \setlength{\CodeFigureWidth}{\linewidth}%
+            \fi
+        }%
+    }{}%
+    \@ifundefined{SetIndentedCodeFigureWidth}{%
+        \NewDocumentCommand{\SetIndentedCodeFigureWidth}{O{1}m}{%
+            \SetCodeFigureWidth{\hspace*{\dimexpr##1\CodeLineIndentWidth\relax}##2}%
+        }%
+    }{}%
+}
+\AddToHook{begindocument/before}[codelines/figures]{\codelines@provide}
+
 \endinput

@@ -8,7 +8,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 <!-- @format -->
 
-## codelines 2.0.1
+## codelines 2.1.0
 
 Ordinary LaTeX pseudocode, with numbered `\item` lines, ten nesting levels, and optional references. Author: Agni Datta. License: LPPL v1.3c. Requires LaTeX 2022-06-01 or later.
 
@@ -53,6 +53,8 @@ Set body and geometry keys before opening a block. Comment settings are read by 
 | `comment-prefix` | Arbitrary text tokens                                       | literal `**`                |
 | `comment-space`  | TeX skip following the prefix                               | `.33333em`                  |
 | `start`          | Nonnegative integer expression; initial/reset number        | `1`                         |
+| `header-color`   | xcolor expression or `inherit`, for `\ProtocolCodeHeader`   | `inherit`                   |
+| `figures`        | Boolean, load time only; bare means true                    | `false`                     |
 
 Size names are `normal`, `tiny`, `scriptsize`, `footnotesize`, `small`, `normalsize`, `large`, `Large`. Here `normal` preserves the surrounding size; `normalsize` explicitly selects the document’s normal size. `number-face=tt` is a convenient family switch; use `number-family=tt,number-face=bold` to select both independently. Named colors beyond xcolor’s base set require their provider to be loaded by the document.
 
@@ -148,8 +150,19 @@ Reference packages may precede or follow codelines in the preamble. Obey their o
 
 Unbreakable formulas can still exceed a narrow line; supply mathematical break points or a wider layout. No overflow warning is suppressed. Place labels on the intended numbered item, before stepping a different equation/theorem counter.
 
+### Code figures
+
+The `figures` option, as in `\usepackage[figures]{codelines}`, adds a framed `codebox` for pseudocode figures together with a few helpers. Without the option the package loads no box package and defines none of these commands.
+
+- `codebox[tcolorbox keys]` draws a thin frame around its content, restarts the line numbers and balances the top and bottom padding when the content is a top-aligned tabular of panels.
+- `\CodeNameStyle`, which `codebox` applies, sets algorithm names one size smaller through `\CodeNameSize` and `\CodeAlgostyle`, while variables keep the text size. It acts only when the document defines `\algostyle` (as tcscrypto does).
+- `\CodeFigureFont` gives the font of a figure, `\CodeBlockRule` draws a rule between blocks of code, and `\ProtocolCodeHeader{text}` sets a header line in the colour of the `header-color` key (default `inherit`).
+- `\SetCodeFigureWidth{longest line}` and `\SetIndentedCodeFigureWidth[levels]{longest line}` set the length `\CodeFigureWidth` to fit the content, the line numbers and the frame.
+
+The commands are provided at the end of the preamble and only when the document has not defined them, so a preamble definition takes precedence. The option is valid only at load time.
+
 ### Dependencies
 
-Codelines requires enumitem and xcolor. Load hyperref, cleveref or zref-clever separately when using their reference commands.
+Codelines requires enumitem and xcolor. The `figures` option also loads varwidth and tcolorbox with its skins library. Load hyperref, cleveref or zref-clever separately when using their reference commands.
 
 The package owns the shared `\codecomment` callback and accepts an earlier definition from tcscrypto. Loading tcscrypto before or after codelines does not create a duplicate declaration.
