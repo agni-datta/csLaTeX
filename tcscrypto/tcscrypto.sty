@@ -6,7 +6,7 @@
 % GitHub  : https://github.com/agni-datta/csLaTeX
 % License : LPPL v1.3c
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{tcscrypto}[2026/11/29 v3.10.1 Notations and environments for TCS and Cryptography]
+\ProvidesPackage{tcscrypto}[2026/12/16 v3.10.2 Notations and environments for TCS and Cryptography]
 
 \makeatletter
 \ExplSyntaxOn
@@ -3640,7 +3640,8 @@
 \NewDocumentCommand{\decr}{}{\texttt{--}}
 \NewDocumentCommand{\incr}{}{\texttt{++}}
 
-\NewDocumentCommand{\pctitle}{m}{\uline{#1}}
+% Math \underline measures the title, so the rule clears subscripts and descenders.
+\NewDocumentCommand{\pctitle}{m}{\ensuremath{\underline{\text{#1}}}}
 \NewDocumentCommand{\pctitlerule}{}%
 {%
     \par

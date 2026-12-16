@@ -31,7 +31,7 @@ The packages use the LaTeX3 programming layer built into the June 2022 LaTeX ker
 | [cswhitepaper](cswhitepaper/README.md)      | 5.3     | Technical reports and author annotations.                            |
 | [eudoxus](eudoxus/README.md)                | 2.1.0   | An independent pdfLaTeX mathematics framework.                       |
 | [llncscrypto](llncscrypto/README.md)        | 4.1.0   | Extensions for Springer LNCS papers.                                 |
-| [tcscrypto](tcscrypto/README.md)            | 3.10.1  | Complexity and cryptography notation, pseudocode and protocol boxes. |
+| [tcscrypto](tcscrypto/README.md)            | 3.10.2  | Complexity and cryptography notation, pseudocode and protocol boxes. |
 
 ### Installation
 
