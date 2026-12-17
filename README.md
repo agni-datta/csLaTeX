@@ -10,9 +10,9 @@ date modified: Wednesday, October 14th 2026, 3:27:54 am
 
 ## csLaTeX
 
-CsLaTeX provides packages for mathematics, theoretical computer science, cryptography, teaching and creative writing.
+These are the LaTeX packages that every paper, note and document in the workspace loads, for mathematics, complexity and cryptography, lectures, CVs and even fiction. Each one sits in its own folder with a short guide, and they all need a LaTeX kernel from June 2022 or later, because they are written in its LaTeX3 layer.
 
-The packages use the LaTeX3 programming layer built into the June 2022 LaTeX kernel and later releases.
+The papers carry copies of these files. So change a package here, bump its version, and let csLaTeXMCP deploy it, rather than editing a copy inside a paper.
 
 ### Packages
 
@@ -25,9 +25,9 @@ The packages use the LaTeX3 programming layer built into the June 2022 LaTeX ker
 | [csextras](csextras/README.md)              | 2.1.0   | Optional tables, diagrams, lists, bibliography and other utilities.  |
 | [cslecture](cslecture/README.md)            | 4.0.2   | Individual lectures, course books and scribe notes.                  |
 | [cspresentation](cspresentations/README.md) | 4.1.1   | Flat Nord Beamer themes with sans-serif text and mathematics.        |
-| [csresume](csresume/README.md)              | 5.14.1  | Academic CVs and résumés.                                            |
+| [csresume](csresume/README.md)              | 5.15.0  | Academic CVs and résumés.                                            |
 | [csthesis](csthesis/README.md)              | 1.1.0   | Classic and Nord thesis layouts with title pages and contents.       |
-| [csthm](csthm/README.md)                    | 4.2.2   | Theorem and proof environments.                                      |
+| [csthm](csthm/README.md)                    | 4.2.3   | Theorem and proof environments.                                      |
 | [cswhitepaper](cswhitepaper/README.md)      | 5.3     | Technical reports and author annotations.                            |
 | [eudoxus](eudoxus/README.md)                | 2.1.0   | An independent pdfLaTeX mathematics framework.                       |
 | [llncscrypto](llncscrypto/README.md)        | 4.2.0   | Extensions for Springer LNCS papers.                                 |
