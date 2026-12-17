@@ -8,7 +8,7 @@ date modified: Wednesday, October 14th 2026, 3:27:55 am
 
 <!-- @format -->
 
-## codelines 2.1.0
+## codelines 2.2.0
 
 Ordinary LaTeX pseudocode, with numbered `\item` lines, ten nesting levels, and optional references. Author: Agni Datta. License: LPPL v1.3c. Requires LaTeX 2022-06-01 or later.
 
@@ -53,6 +53,8 @@ Set body and geometry keys before opening a block. Comment settings are read by 
 | `comment-prefix` | Arbitrary text tokens                                       | literal `**`                |
 | `comment-space`  | TeX skip following the prefix                               | `.33333em`                  |
 | `start`          | Nonnegative integer expression; initial/reset number        | `1`                         |
+| `block-skip`     | TeX skip before and after each block, or `none`             | `none`                      |
+| `align-style`    | `plain`, `annotation`, for `\codelinesrightalign`           | `plain`                     |
 | `header-color`   | xcolor expression or `inherit`, for `\ProtocolCodeHeader`   | `inherit`                   |
 | `figures`        | Boolean, load time only; bare means true                    | `false`                     |
 
@@ -104,7 +106,7 @@ Ordinary `\label`/`\ref` needs no reference package. Load hyperref for links. Nu
 % \cref{line:init}; \Cref{line:init}; \cref{line:init,line:end}
 ```
 
-All ten depths use cleveref’s common `codeline` type: line/lines and Line/Lines. Pre-existing names for that type are preserved, and later customization wins:
+All ten depths use cleveref’s common `codeline` type: line/lines and Line/Lines, with Line/Lines also for `\cref` when cleveref has the `capitalise` option. Pre-existing names for that type are preserved, and later customization wins:
 
 ```latex
 \crefname{codeline}{step}{steps}
@@ -145,7 +147,7 @@ Reference packages may precede or follow codelines in the preamble. Obey their o
 ### Layout helpers
 
 - `\codelinesbox{width}{content}` is a top-aligned parbox using its **local width**, including inside nested lists, minipages and two-column pages. Use `\linewidth` for the currently available line.
-- `\codelinesrightalign{content}` and `\codelinescenteralign{content}` add horizontal fill within that line; their content is grouped.
+- `\codelinesrightalign{content}` and `\codelinescenteralign{content}` add horizontal fill within that line; their content is grouped. With `align-style=annotation`, right-aligned content is set as a small grey italic note between asterisks.
 - `\codelinesplus` / `\codelinesminus` adjust subsequent item indentation and label separation by the configured indent. Assignments follow ordinary TeX grouping and end with the environment.
 
 Unbreakable formulas can still exceed a narrow line; supply mathematical break points or a wider layout. No overflow warning is suppressed. Place labels on the intended numbered item, before stepping a different equation/theorem counter.

@@ -5,7 +5,7 @@
 % License: LPPL v1.3c
 
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{codelines}[2026/12/16 v2.1.0 Configurable pseudocode and line references]
+\ProvidesPackage{codelines}[2026/12/17 v2.2.0 Configurable pseudocode and line references]
 \RequirePackage{enumitem}
 \RequirePackage{xcolor}
 \newif\ifcodelines@figures
@@ -34,7 +34,8 @@
     CommentColor,
     CommentPrefix,
     HeaderColor,
-    Digits
+    Digits,
+    AlignStyle
 }
 {
     \tl_new:c {l_csCode#1_tl}
@@ -42,6 +43,8 @@
 
 \bool_new:N \l_csCodePadding_bool
 \bool_new:N \g_csCodeFigures_bool
+\bool_new:N \l_csCodeBlockSkip_bool
+\skip_new:N \l_csCodeBlockSkip_skip
 \dim_new:N \l_csCodeIndent_dim
 \skip_new:N \l_csCodeCommentSpace_skip
 \int_new:N \l_csCodeStart_int
@@ -199,6 +202,25 @@
             }
             {#1}
         },
+    block-skip .code:n =
+        {
+            \str_if_eq:nnTF {#1} {none}
+            {
+                \bool_set_false:N \l_csCodeBlockSkip_bool
+            }
+            {
+                \bool_set_true:N \l_csCodeBlockSkip_bool
+                \skip_set:Nn \l_csCodeBlockSkip_skip {#1}
+            }
+        },
+    align-style .choices:nn =
+        {
+            plain,
+            annotation
+        }
+        {
+            \tl_set_eq:NN \l_csCodeAlignStyle_tl \l_keys_choice_tl
+        },
     header-color .tl_set:N = \l_csCodeHeaderColor_tl,
     figures .bool_gset:N = \g_csCodeFigures_bool,
     figures .default:n = true,
@@ -228,6 +250,8 @@
     comment-prefix,
     comment-space,
     header-color,
+    block-skip,
+    align-style,
     start
 }
 {
@@ -257,6 +281,8 @@
     comment-prefix = **,
     comment-space = .33333em,
     header-color = inherit,
+    block-skip = none,
+    align-style = plain,
     start = 1
 }
 
@@ -671,6 +697,25 @@
     \csCodeEnd
 }
 
+\cs_new_protected:Npn \csCodeBlockSkip
+{
+    \bool_if:NT \l_csCodeBlockSkip_bool
+    {
+        \par
+        \addvspace{\l_csCodeBlockSkip_skip}
+    }
+}
+
+\AddToHook{env/codelines/before}[codelines]
+{
+    \csCodeBlockSkip
+}
+
+\AddToHook{env/codelines/after}[codelines]
+{
+    \csCodeBlockSkip
+}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Layout Helpers
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -690,10 +735,23 @@
 
 \NewDocumentCommand \codelinesrightalign {m}
 {
-    \null
-    \hfill
-    {#1}
-    \null
+    \str_if_eq:VnTF \l_csCodeAlignStyle_tl {annotation}
+    {
+        \hfill
+        {
+            \scriptsize
+            \textcolor{gray}
+            {
+                \textit{$\ast$\,#1\,$\ast$}
+            }
+        }
+    }
+    {
+        \null
+        \hfill
+        {#1}
+        \null
+    }
 }
 
 \NewDocumentCommand \codelinescenteralign {m}
@@ -725,7 +783,13 @@
 {
     \cs_if_exist:cF {cref@codeline@name}
     {
-        \crefname{codeline}{line}{lines}
+        \legacy_if:nTF {@cref@capitalise}
+        {
+            \crefname{codeline}{Line}{Lines}
+        }
+        {
+            \crefname{codeline}{line}{lines}
+        }
     }
     \cs_if_exist:cF {Cref@codeline@name}
     {

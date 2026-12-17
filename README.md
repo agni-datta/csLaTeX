@@ -19,14 +19,14 @@ The packages use the LaTeX3 programming layer built into the June 2022 LaTeX ker
 | Package                                     | Version | Purpose                                                              |
 | ------------------------------------------- | ------- | -------------------------------------------------------------------- |
 | [aldine](aldine/README.md)                  | 1.1.0   | Fiction books in Weise QT at 6 by 9 inches.                          |
-| [codelines](codelines/README.md)            | 2.1.0   | Pseudocode with nested line numbering and references.                |
+| [codelines](codelines/README.md)            | 2.2.0   | Pseudocode with nested line numbering and references.                |
 | [csmath](csmath/README.md)                  | 1.3.3   | Mathematics, fonts, theorems and optional document features.         |
 | [csdeferproofs](csdeferproofs/README.md)    | 3.1.0   | Inline proofs or proofs deferred to an appendix.                     |
 | [csextras](csextras/README.md)              | 2.1.0   | Optional tables, diagrams, lists, bibliography and other utilities.  |
 | [cslecture](cslecture/README.md)            | 4.0.2   | Individual lectures, course books and scribe notes.                  |
 | [cspresentation](cspresentations/README.md) | 4.1.1   | Flat Nord Beamer themes with sans-serif text and mathematics.        |
 | [csresume](csresume/README.md)              | 5.14.1  | Academic CVs and résumés.                                            |
-| [csthesis](csthesis/README.md)              | 1.1.0   | Classic and Nord thesis layouts with title pages and contents.           |
+| [csthesis](csthesis/README.md)              | 1.1.0   | Classic and Nord thesis layouts with title pages and contents.       |
 | [csthm](csthm/README.md)                    | 4.2.2   | Theorem and proof environments.                                      |
 | [cswhitepaper](cswhitepaper/README.md)      | 5.3     | Technical reports and author annotations.                            |
 | [eudoxus](eudoxus/README.md)                | 2.1.0   | An independent pdfLaTeX mathematics framework.                       |
