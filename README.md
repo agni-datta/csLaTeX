@@ -83,6 +83,10 @@ Use the Springer template and load llncscrypto for the extra features you need. 
 
 Eudoxus supplies its own mathematical setup and should be used separately from csmath and csthm. Tcscrypto includes complexity notation; do not also load `complexity.sty`.
 
+## Tests
+
+Some packages keep small test documents in a `tests/` folder, and `sh scripts/run-tests.sh` compiles all of them with the repository's `latexmkrc`, so a change that breaks a package shows up at once. The same script runs on GitHub in a full TeX Live container on every push.
+
 ## License
 
 Agni Datta. LaTeX Project Public License v1.3c or later; see [LICENSE](LICENSE) and [lppl.txt](lppl.txt).

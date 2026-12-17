@@ -1,0 +1,25 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    # Every package test document must compile with a full TeX Live.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Compile the package tests
+        run: sh scripts/run-tests.sh "$RUNNER_TEMP/tests"
