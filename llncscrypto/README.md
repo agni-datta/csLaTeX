@@ -1,20 +1,10 @@
----
-title: README
-aliases: README
-linter-yaml-title-alias: README
-date created: Monday, October 12th 2026, 12:22:57 am
-date modified: Wednesday, October 14th 2026, 3:27:55 am
----
-
-<!-- @format -->
-
-## llncscrypto 4.2.0
+# llncscrypto 4.2.0
 
 Research-paper conveniences for the Springer **LNCS** class. Camera-ready mode is the default: the package inherits the class and document’s fonts, layout, headings, theorem counters, captions, bibliography, title and running heads. It does **not** load a mathematical suite, font package, reference provider or formatting dependency by default.
 
 Use this package with the Springer `llncs` class and the fonts specified by your template. Requires LaTeX 2022-06-01 or newer. Install the class separately.
 
-### Minimal publisher template
+## Minimal publisher template
 
 ```latex
 \documentclass[runningheads]{llncs}
@@ -27,7 +17,7 @@ Use this package with the Springer `llncs` class and the fonts specified by your
 
 The font lines belong to the document. `llncscrypto` neither selects nor resets them. The untouched three-page official sample and the same sample with this package have identical page rasters, text and font listings under pdfLaTeX and LuaLaTeX. The same comparison is made with optional hyperref loaded.
 
-### Options and dependencies
+## Options and dependencies
 
 Bare boolean options mean `true`. Repeated identical selections are allowed; contradictory selections, unknown keys and invalid values are errors. No option silently changes the class options.
 
@@ -58,7 +48,7 @@ Disabled list/box interfaces give a feature-specific error at use; they do not l
 
 The Springer class manual recommends avoiding some packages used by the optional csLaTeX stack, notably `enumitem` and `mathtools`. Their explicit use remains an author/venue decision. Preserving rendered LNCS formatting does not establish production acceptance of every dependency.
 
-### Mathematical integration and loading order
+## Mathematical integration and loading order
 
 ```latex
 \documentclass[runningheads,envcountsame]{llncs}
@@ -92,7 +82,7 @@ Loading csthm before this package already fails on LNCS’s `case` environment, 
 
 No `csthm`, `ntheorem`, `amsthm` or `thmtools` may compete for LNCS theorem ownership. Article full versions use csmath directly, without llncscrypto. `font=inherit` keeps the selected font provider’s alphabets; specialized csmath alphabets still require a provider that defines them. The package never undefines or recreates mathematical alphabets.
 
-### Theorems and proofs
+## Theorems and proofs
 
 `theorems=inherit` leaves native environments untouched. The class supplies numbered `theorem`, `case`, `conjecture`, `corollary`, `definition`, `example`, `exercise`, `lemma`, `note`, `problem`, `property`, `proposition`, `question`, `solution`, `remark`; **native `claim` and `proof` are unnumbered**.
 
@@ -108,7 +98,7 @@ The complete family/name mapping is declared in `llncscrypto.sty`. Added numbere
 
 `\setqedsymbol{…}` and `\SetQEDSymbol{…}` set the class’s public square renderer. `\qedsymbol` exposes it; `\qedhere` places the native mark. Native proofs have **no automatic QED** unless `proof-qed` is selected. An ending display may put the automatic mark on a following line; this is not amsthm’s equation-tag placement.
 
-### Paragraph conveniences
+## Paragraph conveniences
 
 The package **never redefines `\paragraph` or `\subparagraph`**. Use:
 
@@ -121,7 +111,7 @@ The package **never redefines `\paragraph` or `\subparagraph`**. Use:
 
 Ordinary forms add a period only when the purified heading lacks terminal `.`, `:`, `?` or `!`. Formatting and expandable text macros are supported; use a noperiod form for headings with punctuation hidden inside an unexpandable macro. The noperiod forms are the escape hatch. Bold and small-caps run-in conveniences do not change native sectioning. Csmath’s existing compatible `parhead` and `subparhead` definitions win.
 
-### References and hyperlinks
+## References and hyperlinks
 
 No enhanced reference system is mandatory. `references=none` does not disable providers independently loaded by the document. For ordinary references, use `\label` and `\ref`. For cleveref, select `references=cleveref` or load it explicitly after hyperref. For zref-clever, select `references=zref` and use **native labels**:
 
@@ -145,7 +135,7 @@ LNCS joins alphabetic citation labels with a bare comma, so a long `\cite` list 
 
 Hyperref options, PDF metadata, URL style and bookmarks are caller-owned. The explicit preprint `colorlinks` request is the sole link-color override. Use `\texorpdfstring{mathematics}{plain bookmark text}` for complex mathematical headings; no package can infer a useful plain-language matrix bookmark automatically.
 
-### Notes and accepted content
+## Notes and accepted content
 
 Annotation commands behave as follows:
 
@@ -171,7 +161,7 @@ Collected-note interfaces retain their signatures:
 
 When csmath already owns common annotation commands, its feature/status choices remain authoritative: request `annotations` there and choose matching `draft`/`final` settings. Llncscrypto-specific collected notes remain separate. It does not overwrite a user’s existing public command. Collected note bodies are typeset at their call and again in the collection; keep label-creating commands and other one-shot side effects out of them. Deferred note bodies share ordinary token-capture limitations: no verbatim/catcode-dependent content, and local definitions must remain available when the collection is printed.
 
-### Lists, boxes and utilities
+## Lists, boxes and utilities
 
 With `lists`, use `points`, `checkbox` (`\checked` starts a checked item), `deflist`, and `codelist`. Their optional arguments are enumitem settings. Four local nesting levels are supported. `codelist` is a simple numbered list, not an alias for the separately loaded codelines package.
 
@@ -181,7 +171,7 @@ With `boxes`, `simplebox[Title]` is breakable and `nestedbar[width]` supplies a 
 
 `\emailref{address}`, `\httpref{host/path}`, `\webpage{host/path}` use existing hyperref if present, otherwise plain typewriter text. No link helper loads a package during document execution.
 
-### Preprint and full versions
+## Preprint and full versions
 
 ```latex
 \documentclass[runningheads]{llncs}

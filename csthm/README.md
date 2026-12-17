@@ -1,18 +1,8 @@
----
-title: README
-aliases: README
-linter-yaml-title-alias: README
-date created: Monday, October 12th 2026, 12:22:57 am
-date modified: Wednesday, October 14th 2026, 3:27:55 am
----
-
-<!-- @format -->
-
-## csthm 4.2.3
+# csthm 4.2.3
 
 Standalone theorem environments for theoretical computer science, built on `ntheorem`. Requires LaTeX **2022-06-01** or later. Supports pdfLaTeX, LuaLaTeX and XeLaTeX.
 
-### Quick start
+## Quick start
 
 ```latex
 \documentclass{article}
@@ -31,7 +21,7 @@ By \cref{thm:cook}, SAT is NP-complete.
 \end{document}
 ```
 
-### Options and numbering
+## Options and numbering
 
 | Option                                           | Default   | Effect                                                                                          |
 | ------------------------------------------------ | --------- | ----------------------------------------------------------------------------------------------- |
@@ -50,7 +40,7 @@ Repeated identical style selections are harmless. Contradictory styles are error
 
 By default, all 45 environment types have **independent counters**: a theorem and a lemma can both be 1.1. Number prefixes follow the class; for example, `book` includes the chapter in `\thesection`, while `amsbook` does not. A starred environment has no printed number and does not advance its numbered counterpart. Labels belong in numbered environments; starred forms have no theorem number to reference.
 
-### Presentation
+## Presentation
 
 | Style       | Headers and bodies                                                                 | Frames and marks                                                                                   |
 | ----------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -60,7 +50,7 @@ By default, all 45 environment types have **independent counters**: a theorem an
 
 The fixed `fancy` header palette is `SeaGreen4` (theorems), `RoyalBlue2` (definitions), `Aquamarine4` (remarks), and `DeepPink4` (highlights). All fancy bars use `DeepPink4`; backgrounds use `DeepPink4!5`. Optional titles are printed in normal font. Proof QED marks are available in every configuration.
 
-### Complete environment API
+## Complete environment API
 
 Each of these accepts an optional title and has an unnumbered `*` variant, for example `\begin{lemma}[Title]` and `\begin{lemma*}[Title]`.
 
@@ -90,7 +80,7 @@ Each of these accepts an optional title and has an unnumbered `*` variant, for e
 \end{proof}
 ```
 
-### Accent and symbol controls
+## Accent and symbol controls
 
 | Command                                                          | Effect                                                                           |
 | ---------------------------------------------------------------- | -------------------------------------------------------------------------------- |
@@ -104,7 +94,7 @@ Each of these accepts an optional title and has an unnumbered `*` variant, for e
 
 Accent changes can occur in the preamble or between environments and affect subsequent default marks. They do **not** recolor ruled frames, headers, or the fixed `fancy` palette. A replacement symbol controls its own color unless it explicitly uses a colored command. `fancy` still omits theorem end marks after global symbol customization; an explicit family `end-symbol` enables them. The `ntheorem` proof controls, including `\qed`, remain available; compile three times when checking marks after displays or lists.
 
-### References and package order
+## References and package order
 
 Ordinary `\label`/`\ref` works without `hyperref` or `cleveref`. Both `\cref` and `\Cref` use capitalized singular/plural names for numbered environments: “Open Problem 1.1” and “Open Problems 1.1 and 1.2”. Irregular plurals include Hypotheses, Properties, Commentaries, and Important Points; Folklore is unchanged.
 
@@ -136,7 +126,7 @@ With `auto`, `hyperref` may also be loaded after `csthm`. Deferred loading uses 
 
 `cleveref` must follow `amsmath` and, when used, `hyperref`. `csthm` diagnoses reversed orders, including ones completed before it loads. With `cleveref=true`, load `hyperref` before `csthm` if hyperlinks are wanted. No `hyperref` is required for `cleveref=true`, and no warning is issued for documents without hyperlink integration. Broader `zref` integration is unchanged.
 
-### Dependencies and font interactions
+## Dependencies and font interactions
 
 - All configurations load `amsmath`, `ntheorem` with `amsmath,amsthm,hyperref,thmmarks`, `enumitem`, and **`xcolor` with `dvipsnames,table,x11names`**. Named colors and table coloring are intentionally global facilities, even with no style. `amssymb` supplies symbols unless `unicode-math` is already loaded.
 - Only `normal` and `fancy` load TikZ-backed `mdframed`. `oldschool` and auxiliary-only loading introduce neither `mdframed` nor TikZ. Other packages may load them independently.
@@ -145,7 +135,7 @@ With `auto`, `hyperref` may also be loaded after `csthm`. Deferred loading uses 
 - `csthm` chooses no text or math font. LuaLaTeX/XeLaTeX support `unicode-math` before or after `csthm`; loading it first avoids `amssymb`. The default QED square uses the selected Unicode math font when available. Fonts must provide the selected small-caps/sans-serif faces and mathematical symbols.
 - `article`, `book`, `amsart`, and `amsbook` are covered. AMS class theorem styles and proof commands are initialized for the `ntheorem` backend. Do not load a separate `amsthm` backend, redeclare the same environment names, or stack another complete theorem suite (such as a separately initialized theorem layer of `csmath`) on top of a selected `csthm` style.
 
-### Counters and family settings
+## Counters and family settings
 
 | Option                                           | Default       | Contract                                                                                                                                        |
 | ------------------------------------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -190,11 +180,11 @@ The four settings are `head-font`, `body-font`, `start-symbol`, and `end-symbol`
 
 Historical independent theorem suites must not be stacked with these declarations. Csmath integrates this theorem provider directly.
 
-### License and author
+## License and author
 
 LaTeX Project Public License v1.3c. Agni Datta: [agni-datta/csLaTeX](https://github.com/agni-datta/csLaTeX).
 
-### Solutions and configuration queries
+## Solutions and configuration queries
 
 Use `solution=proof` for an unnumbered solution with a proof ending.
 
@@ -225,10 +215,10 @@ provider to register names without copying declaration lists; it does not declar
 
 new environments or expose internal counters.
 
-### Hyperlink targets
+## Hyperlink targets
 
 Call `\CsthmUseHeadingTargets` in the preamble to place theorem links at their headings. Cslecture enables this automatically. The command requires hyperref’s `\MakeLinkTarget`, `\LinkTargetOff` and `\LinkTargetOn` commands.
 
-### Examples
+## Examples
 
 The [examples](examples) cover the three styles, shared chapter numbering, and proof/case helpers. Copy `csthm.sty` beside an example before compiling it.

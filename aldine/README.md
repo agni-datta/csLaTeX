@@ -1,5 +1,3 @@
-<!-- @format -->
-
 # Aldine
 
 Aldine sets fiction books in Weise QT on 6 × 9 inch pages. In two-sided books, it mirrors a 0.95-inch binding margin and a 0.80-inch outer margin, with the book title on the verso and the chapter title on the recto.

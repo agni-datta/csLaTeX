@@ -1,20 +1,10 @@
----
-title: README
-aliases: README
-linter-yaml-title-alias: README
-date created: Monday, October 12th 2026, 12:22:57 am
-date modified: Wednesday, October 14th 2026, 3:27:54 am
----
-
-<!-- @format -->
-
-## csLaTeX
+# csLaTeX
 
 These are the LaTeX packages that every paper, note and document in the workspace loads, for mathematics, complexity and cryptography, lectures, CVs and even fiction. Each one sits in its own folder with a short guide, and they all need a LaTeX kernel from June 2022 or later, because they are written in its LaTeX3 layer.
 
 The papers carry copies of these files. So change a package here, bump its version, and let csLaTeXMCP deploy it, rather than editing a copy inside a paper.
 
-### Packages
+## Packages
 
 | Package                                     | Version | Purpose                                                              |
 | ------------------------------------------- | ------- | -------------------------------------------------------------------- |
@@ -33,7 +23,7 @@ The papers carry copies of these files. So change a package here, bump its versi
 | [llncscrypto](llncscrypto/README.md)        | 4.2.0   | Extensions for Springer LNCS papers.                                 |
 | [tcscrypto](tcscrypto/README.md)            | 3.10.2  | Complexity and cryptography notation, pseudocode and protocol boxes. |
 
-### Installation
+## Installation
 
 Copy the package’s `.sty` file beside your document, or install it in a personal TEXMF tree. Install third-party dependencies through your TeX distribution.
 
@@ -49,7 +39,7 @@ Copy the package’s `.sty` file beside your document, or install it in a person
 
 The other package guides list their requirements.
 
-### Mathematical writing
+## Mathematical writing
 
 ```latex
 \documentclass{article}
@@ -69,7 +59,7 @@ Csmath inherits the document’s fonts unless a font is selected. It supports pd
 
 The old csamsmath and csbook packages have been replaced by direct csmath loading. The [csmath guide](csmath/README.md#retired-wrappers) explains the article and book settings.
 
-### Lecture notes
+## Lecture notes
 
 ```latex
 \documentclass{article}
@@ -87,12 +77,12 @@ Lecture text.
 
 Use `mode=single` for individual lectures and `mode=series` with the ordinary `book` class for a course book. Cslecture replaces the old cslectureseries class.
 
-### LNCS papers
+## LNCS papers
 
 Use the Springer template and load llncscrypto for the extra features you need. Use `notoc` on tcscrypto. The [LNCS guide](llncscrypto/README.md) covers theorem extensions, references, notes and preprint settings.
 
 Eudoxus supplies its own mathematical setup and should be used separately from csmath and csthm. Tcscrypto includes complexity notation; do not also load `complexity.sty`.
 
-### License
+## License
 
 Agni Datta. LaTeX Project Public License v1.3c or later; see [LICENSE](LICENSE) and [lppl.txt](lppl.txt).

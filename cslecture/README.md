@@ -1,20 +1,10 @@
----
-title: README
-aliases: README
-linter-yaml-title-alias: README
-date created: Monday, October 12th 2026, 12:22:57 am
-date modified: Wednesday, October 14th 2026, 3:27:55 am
----
-
-<!-- @format -->
-
-## cslecture 4.0.2
+# cslecture 4.0.2
 
 One lecture framework for individual notes, course books and scribe notes. It uses [csmath](../csmath/README.md) for fonts and [csthm](../csthm/README.md) for theorems. By default, fonts come from the document class and theorems use the unframed `oldschool` style.
 
 Copy `cslecture.sty`, `csmath.sty` and `csthm.sty` into a vendored project. Optional features require their ordinary TeX distribution packages. LaTeX 2022-06-01 or newer, pdfLaTeX and LuaLaTeX are supported. csmath deliberately rejects XeLaTeX; optional zref-clever has its own newer kernel requirement.
 
-### Examples
+## Examples
 
 ```latex
 \documentclass[11pt]{article}
@@ -66,7 +56,7 @@ See \cref{state}.
 \end{document}
 ```
 
-### Options and defaults
+## Options and defaults
 
 Identical repeated selections are harmless; contradictory or unknown selections give errors. Select fonts, theorem settings, and optional presentation features explicitly.
 
@@ -93,7 +83,7 @@ Identical repeated selections are harmless; contradictory or unknown selections 
 
 Single/scribe use article mathematics; series uses book mathematics and requires chapters. Article/book/report, AMS and KOMA equivalents are accepted. A chapter class must use `mode=series`; add `scribe` or use `\makelecturetitle` for an included scribe lecture. Publisher classes, including LNCS and Beamer, are rejected. No publisher formatting is changed. Explicit `theorems=none` or `inherit` leaves theorem ownership disabled/inherited; do not request proof-style solutions or extended declarations without an owning provider.
 
-### Optional features
+## Optional features
 
 | Feature                     | Provider and packages                                                                                                                                           |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -117,7 +107,7 @@ Single/scribe use article mathematics; series uses book mathematics and requires
 
 These are direct feature groups, not exhaustive transitive package lists. The minimal profile does not load indexing, professional tables, captions, geometry, titlesec, hyperref, TikZ or mdframed. csthm’s retained xcolor contract includes array/colortbl; mathtools also brings graphicx during document initialization.
 
-### Metadata and titles
+## Metadata and titles
 
 `\course{…}`, `\coursetitle{…}`, `\lecturer{…}`, `\scribe{…}`, `\lecturenumber{…}`, `\lecturetitle{…}`, `\lecturedate{…}`, `\lectureterm{…}` and `\lectureinstitution{…}` are stored once. Metadata assignments respect grouping. Course and lecture titles are distinct. `\title`, `\author` and `\date` retain their ordinary storage meanings; rendering does not clear them. Explicit lecture titles take precedence in compact/single headings. Compact/scribe headings use the supplied `\lecturedate`; ordinary lecture and course titles also render the native `\date`. Optional fields disappear when absent or empty.
 
@@ -134,13 +124,13 @@ These are direct feature groups, not exhaustive transitive package lists. The mi
 
 A two-sided course cover finishes its blank verso before front matter, without PDF page anchors on those cover pages. Title rendering never changes theorem counters or caller PDF metadata. Long material wraps, but a boxed title must fit on one page. `\maketitle` may be repeated intentionally; it prints the current metadata again.
 
-### Fonts and theorems
+## Fonts and theorems
 
 The named fonts and engine restrictions are listed in the csmath guide. Under pdfLaTeX, `font=kpfonts` falls back to Latin Modern; `font-policy=strict` makes this an error.
 
 Theorem settings come from csthm. `solution=proof` selects an unnumbered proof with a local diamond and optional complete heading. It does not advance theorem counters and cannot be chosen after numbered solutions have been declared. `families=extended,solution=theorem` supplies the numbered solution family instead. `\SetQEDSymbol`, `\setqedsymbol`, `\SetTheoremEndSymbol`, `\settheoremendsymbol`, proof helpers and `\CsthmSetupFamily` retain their foundation contracts. Family typography changes are preamble-only.
 
-### References and algorithms
+## References and algorithms
 
 Ordinary `\label`/`\ref` need no enhanced provider. Use `references=cleveref` for `\cref`/`\Cref`, or `references=zref` for native `\zlabel`/`\zcref`. `references=both` enables both independent stores. cslecture registers csthm’s declared families with zref-clever through its public language/type interface. User type-specific zref names take precedence. Set custom cleveref names after package loading. Existing hyperref options, link colors and PDF metadata are retained.
 
@@ -158,7 +148,7 @@ Load algorithms and deferred proofs explicitly:
 
 Use native `\zlabel` as well as `\label` when both stores are needed. codelines owns unique line identities. Print captured proofs with `\printDeferredProofs`, or select an explicit `unprinted=ignore` policy for deliberate omission. Lecture code never changes the proof queue or algorithm counters.
 
-### Single lecture entry point
+## Single lecture entry point
 
 Course books use the ordinary `book` class with `mode=series`. Individual
 
@@ -189,6 +179,6 @@ Csmath annotations retain `\added` and `\changed` text in final output, omit rem
 
 Compatible preloaded csmath is checked through its public configuration API. Omitted font/theorem/feature settings inherit the established configuration; explicit conflicts error. Generic csmath layout already owns titles/chapters: use class inheritance or load cslecture first with lecture layout. amsthm and competing theorem systems remain incompatible with csthm. Eudoxus remains incompatible in both orders.
 
-### License
+## License
 
 Author: Agni Datta. License: LPPL 1.3c.

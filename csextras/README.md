@@ -1,14 +1,4 @@
----
-title: README
-aliases: README
-linter-yaml-title-alias: README
-date created: Monday, October 12th 2026, 12:22:57 am
-date modified: Wednesday, October 14th 2026, 3:27:55 am
----
-
-<!-- @format -->
-
-## csextras 2.1.0
+# csextras 2.1.0
 
 Explicit optional features for mathematical and TCS documents. Requires LaTeX 2022-06-01 or later. Supports pdfLaTeX and LuaLaTeX; XeLaTeX is rejected. Optional dependencies can require a newer kernel.
 
@@ -38,7 +28,7 @@ See \cref{alg:first,line:init} and \zcref{zalg:first,zline:init}.
 \end{document}
 ```
 
-### Configuration
+## Configuration
 
 All Boolean options default to false. A bare name means true; `=false` disables
 
@@ -74,7 +64,7 @@ parskip, indentfirst, tocbibind, abstract and epigraph. Independent utilities
 
 remain available.
 
-### Options and direct dependencies
+## Options and direct dependencies
 
 The packages below are direct feature requests; those packages may load their
 
@@ -135,7 +125,7 @@ Layout refuses to overwrite an already loaded geometry provider. Neither preset
 
 changes hbadness/vbadness/hfuzz/vfuzz, equation numbering or section depths.
 
-### Updating older documents
+## Updating older documents
 
 | Removed option   | Replacement                                                                         |
 | ---------------- | ----------------------------------------------------------------------------------- |
@@ -146,7 +136,7 @@ changes hbadness/vbadness/hfuzz/vfuzz, equation numbering or section depths.
 | `crazynumbering` | Set the `secnumdepth` and `tocdepth` counters to 5 and 6.                           |
 | `nagmode`        | Load `nag[l2tabu,orthodox]` and `onlyamsmath[all,error]` directly.                  |
 
-### Commands
+## Commands
 
 - Palette: accentcolor, bordercolor, figurecolor, backgroundcolor,
   diagrambackground, diagramborder, draftcolor; SetExtraColor changes a named color.
@@ -178,7 +168,7 @@ changes hbadness/vbadness/hfuzz/vfuzz, equation numbering or section depths.
 - Native references: `\Zcref[options]{labels}` is a capitalized zcref convenience,
   never an impersonation of cleveref’s Cref.
 
-### References, bibliography and execution
+## References, bibliography and execution
 
 Ordinary labels and native zref labels are independent. Use both commands at the
 
@@ -218,7 +208,7 @@ a document needing a frozen-cache workflow should configure minted directly.
 
 Listings and codelines need no external execution.
 
-### Installation
+## Installation
 
 Select extra X11/DVIPS palettes at the first xcolor load. Boxes use the ordinary backend and square corners by default;
 

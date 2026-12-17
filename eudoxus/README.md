@@ -1,14 +1,4 @@
----
-title: README
-aliases: README
-linter-yaml-title-alias: README
-date created: Monday, October 12th 2026, 12:22:57 am
-date modified: Wednesday, October 14th 2026, 3:27:55 am
----
-
-<!-- @format -->
-
-## eudoxus 2.1.0
+# eudoxus 2.1.0
 
 Eudoxus is an independent mathematical-writing package for **pdfLaTeX producing PDF**, with article, amsart, and the modern SIAM journal class. It does not load csmath or csthm. LuaLaTeX and XeLaTeX fail before options, fonts, mathematics, or layout initialize. Do not combine it with csmath or the lecture framework. Direct csthm co-loading is also rejected in both orders.
 
@@ -31,7 +21,7 @@ See Theorem~\ref{main}.
 \end{document}
 ```
 
-### Defaults
+## Defaults
 
 | Setting             | article                               | amsart         | siamart                               |
 | ------------------- | ------------------------------------- | -------------- | ------------------------------------- |
@@ -48,7 +38,7 @@ All feature flags are false except `math=true`. The named fonts and theorem pres
 
 `layout=inherit` leaves geometry, native section/paragraph commands, title, paragraph spacing, bibliography, captions, and floats untouched. Explicit typography options can override that choice under article/amsart; SIAM rejects conflicting options. No geometry, titlesec, sectsty or setspace is loaded in inheritance mode. No default TikZ, PGFPlots, mdframed, professional tables, enhanced references, or annotation infrastructure is loaded.
 
-### Options
+## Options
 
 Native kernel keys require LaTeX 2022-06-01 or newer. Unknown keys, invalid choices, and contradictory explicit selections error. Repeating the same selection is harmless. Boolean feature keys accept a bare option or `true`/`false`.
 
@@ -77,7 +67,7 @@ Native kernel keys require LaTeX 2022-06-01 or newer. Unknown keys, invalid choi
 
 `theorems=inherit` and `none` both avoid declarations; neither removes environments already owned by a class/document. On article, inherited numbering for a newly declared counter means continuous numbering; to retain an existing theorem system, select `theorems=inherit`. SIAM numbering must be selected through its class options.
 
-#### Layout presets
+### Layout presets
 
 Values apply to the document’s selected paper size. Geometry dimensions are margins around the text block; headers/footers retain their class definitions.
 
@@ -93,7 +83,7 @@ Balanced/compact/spacious are article-only. They use bold large section headings
 
 The three presets intentionally differ in text width and density. They are design choices, not publisher specifications. Very long unbreakable formulas still require author line breaking. Explicit margin/stretch/paragraph keys override preset values. `hacks` sets stretch 1.075, indent 1.75 em, paragraph skip zero, emergency stretch 2 em, display-break level 2, and ragged bottom; explicit individual keys take precedence. `layout=legacy` is available for article/amsart, but no layout option implicitly changes bibliography typography.
 
-### Fonts and mathematical alphabets
+## Fonts and mathematical alphabets
 
 `font=latinmodern` loads Latin Modern text/math and preserves the historical CM calligraphic, BBOLDX blackboard, Dutch Calligraphic script, and Zapf Chancery alphabets. `font=pazobiolinum` loads `mathpazo[sc,noBBpl]`, Type 1 Biolinum scaled 1.085 and Inconsolata scaled 1.03; calligraphic mathematics uses STIX. All are TeX Live fonts, with no private system-font dependency.
 
@@ -101,7 +91,7 @@ Both named configurations provide `\mathbb`, `\mathbfbb`, `\mathcal`, `\mathbfca
 
 `font=inherit` changes none of these alphabets and creates no replacement for an absent script/bold alphabet. Load the desired font provider yourself. pdfTeX still has a 16-family limit: adding many external symbol/alphabet packages can exhaust it; select only the symbol facilities you use. Adding `bbm,vectors,upright-greek` and using every alphabet in the same document can raise the explicit “Too many math alphabets” error; no glyph is silently substituted. The optional bbm font may be Type 3, while the named-font core uses Type 1 fonts.
 
-### Theorems, proofs and numbering
+## Theorems, proofs and numbering
 
 Article/amsart use amsthm-compatible declarations. All 51 historical numbered families share `theorem`, normally reset by section. The family declarations in `eudoxus.sty` include theorem, lemma, definition, remark, criterion, informaltheorem, metatheorem, solution, discussion and syntax.
 
@@ -113,7 +103,7 @@ The preamble helpers `\edxnewtheoremsection{name}{Heading}`, `\edxnewtheoremsibl
 
 SIAM owns its five native families, shared counter, proof implementation, and typography. `theorems=extended` adds only missing families with `\newsiamthm`/`\newsiamremark`. Native ntheorem automatically creates starred companions; **those retain SIAM’s stepping behavior**, unlike the nine amsthm stars. Their use emits a warning explaining this distinction. No native SIAM environment is redeclared. Use class `onethmnum` for continuous numbering, rather than eudoxus reset options. SIAM’s native definition body remains italic. `\SetQEDSymbol` targets the active ntheorem proof symbol only when explicitly called.
 
-### References
+## References
 
 Ordinary `\label`/`\ref` need no optional provider. The reference selector loads hyperref only when requested; existing options, colors and PDF metadata are preserved.
 
@@ -138,7 +128,7 @@ Ordinary value \ref{lem:a}; native value \zref{zlem:a}; \zcref{zlem:a}.
 
 `references=legacy` selects zref-clever/vario, capitalized names, section-sign names, breakcites and page backreferences, including historical `\backref`/`\backrefalt` rendering. It does not restore forced colors or metadata. Use `\texorpdfstring{mathematics}{plain text}` for mathematical titles/bookmarks rather than relying on broad global PDF-string substitutions.
 
-### Paragraphs, titles and bibliography
+## Paragraphs, titles and bibliography
 
 `\parhead{…}` and `\subparhead{…}` explicitly start small-caps run-in headings. A final period is added only when the purified heading does not end in `.`, `?`, `!`, or `:`. Original tokens are typeset once; formatting, expandable macros and mathematics are supported. Opaque nonexpandable macros may require explicit punctuation. The following text is not consumed.
 
@@ -148,7 +138,7 @@ Article presets select these renderers for `\paragraph`/`\subparagraph`. Their s
 
 `bibliography=compact` selects small bibliography text and compact list spacing. `legacy` additionally selects line stretch 1.075, independently of geometry. SIAM requires inheritance. Neither selects citations or a bibliography processor. Native BibTeX/natbib/biblatex workflows remain document-owned; inheritance is the least intrusive choice. Use the bibliography setup required by your class.
 
-### Optional dependency groups
+## Optional dependency groups
 
 These are exact direct requests; transitive dependencies belong to their providers. A class may already load some packages independently.
 
@@ -184,7 +174,7 @@ These are exact direct requests; transitive dependencies belong to their provide
 
 Todonotes loads TikZ, so annotations are intentionally optional. No bespoke accepted/deleted-text commands are added: eudoxus historically exposed third-party note facilities, not the csmath revision-command API. The package never discards mathematical body arguments in final mode.
 
-### Updating older documents
+## Updating older documents
 
 Use the current keys in the table when moving a document from an older release.
 
@@ -208,7 +198,7 @@ Historical `\ifeudox…` conditional queries remain resolved snapshots. Their tr
 
 Named fonts include their script alphabets; with `font=inherit`, load a script font separately if needed. Supported classes are article, amsart and siamart.
 
-### Class examples
+## Class examples
 
 AMS, preserving class formatting and fonts:
 
@@ -270,7 +260,7 @@ Both \cref{thm:bound} and \zcref{zthm:bound} refer to the estimate.
 \end{document}
 ```
 
-### Installation
+## Installation
 
 Vendor `eudoxus.sty` beside the main source. Use pdfLaTeX with shell escape disabled; include ordinary PDF/PNG/JPG figures and all nonstandard styles. For BibTeX, include the generated `.bbl` along with the source bibliography. Include `.ind` if your document independently uses indexing. Eudoxus performs no network access, external conversion, shell command, Python/Lua execution, or automatic bibliography/index generation.
 

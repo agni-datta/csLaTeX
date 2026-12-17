@@ -1,18 +1,8 @@
----
-title: README
-aliases: README
-linter-yaml-title-alias: README
-date created: Monday, October 12th 2026, 12:22:57 am
-date modified: Wednesday, October 14th 2026, 3:27:55 am
----
-
-<!-- @format -->
-
-## csdeferproofs 3.1.0
+# csdeferproofs 3.1.0
 
 In-memory deferred proofs for conference and full-version sources. Author: Agni Datta. License: LPPL v1.3c. Requires LaTeX 2022-06-01 or newer. It loads no theorem package, reference package, or external proof framework and writes no external proof-body file.
 
-### One source, two modes
+## One source, two modes
 
 ```latex
 \usepackage{csmath} % or an independent theorem provider
@@ -41,7 +31,7 @@ With `appendix=true`, the statement stays in place and the proof is printed at t
 
 For an intentionally shortened submission that omits collected proofs, explicitly select `unprinted=ignore` (or `warning`). The default error prevents accidental loss of full arguments.
 
-### Options
+## Options
 
 Native kernel keys validate choices and reject unknown options. Repeated identical selections are harmless; contradictory repeated selections are errors. Blank text options retain their historical fallback defaults.
 
@@ -55,7 +45,7 @@ Native kernel keys validate choices and reject unknown options. Repeated identic
 
 If your document passes the old `category` option, delete it from the package options.
 
-### Complete command and environment API
+## Complete command and environment API
 
 | Interface                                                           | Signature and behavior                                                                                                                                                    |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -80,7 +70,7 @@ The base theorem environment must exist when used. Wrappers do not declare, shar
 \end{proofE}
 ```
 
-### Association and duplicate policy
+## Association and duplicate policy
 
 In appendix mode, a wrapped statement receives a private label and a unique identifier. Its ordinary or native zref labels are associated with that identifier while the current reference value/counter belongs to the statement. Labeled equations inside a statement do not become statement aliases. Private identifiers use their own integer and never step theorem counters.
 
@@ -104,13 +94,13 @@ An explicit reference to an ordinary theorem works without a wrapper:
 
 In inline mode, association is unnecessary: proofs print at their source location. The explicit label is retained for source sharing but does not create an appendix heading.
 
-### Queue safety
+## Queue safety
 
 Printing removes the current queue before typesetting it. Calling the print command again emits “No new deferred proofs to print” and produces no repeated body. An initially empty queue behaves the same way. Proofs collected later remain in the queue for a subsequent print. Recursive printing from a queued body is an error.
 
 At document end, remaining captured bodies trigger the configured unprinted policy and report their count. This concerns captured proof bodies, not statements for which no proof was supplied. `appendix=false` does not collect bodies and produces no unprinted-proof diagnostic.
 
-### References
+## References
 
 The default `commandref=cref` does **not** load cleveref. Load its provider in the preamble, or choose `commandref=ref` for ordinary LaTeX references. `Cref` and custom one-argument commands are also supported. Command names may contain letters and `@`; pass the name without `\`.
 
@@ -135,7 +125,7 @@ Native zref is a separate label store:
 
 Modern llncscrypto keeps cleveref and zref-clever separate; use the selected provider’s proper label store and reference command. Codelines references can occur inside stored proofs without changing theorem association.
 
-### Proof headings and end marks
+## Proof headings and end marks
 
 When `proof` exists, both modes use that environment with the resolved optional heading. The active theorem system owns font, spacing and QED placement; csdeferproofs appends no extra mark. Its documented symbol setters remain effective. Display endings follow that provider’s rules: with amsthm, use its `\qedhere` when a mark inside the display is wanted. No automatic amsthm display-placement extension is claimed.
 
@@ -153,7 +143,7 @@ Independent usage:
 
 Csthm, csmath and LNCS documents keep their existing proof environments.
 
-### Body capture and limitations
+## Body capture and limitations
 
 Bodies and custom headings are retained as unexpanded tokens. Label names are expanded and frozen at capture time, so redefining a label-name macro cannot redirect a later proof heading. Displays, alignments, lists, equation labels, references, footnotes, formatting and tcscrypto notation execute when the proof prints. Footnotes, equation counters and embedded algorithm line counters therefore belong to the print location in appendix mode. Inline mode executes them at the source location.
 
@@ -161,7 +151,7 @@ Macro meanings are **not snapshotted**. Define delayed notation globally or keep
 
 A queue can contain many or long proofs, subject to the TeX engine’s ordinary memory limits. No serialization, shell escape, runtime Python, or external proof file is used.
 
-### Migration from 2.0
+## Migration from 2.0
 
 The old implementation overwrote the previous pending statement, retained printed bodies, omitted unprinted bodies silently, and required an undocumented parhead provider. These are corrected. Unknown options now error. Declarations work in both modes, and identical alias declarations are harmless.
 

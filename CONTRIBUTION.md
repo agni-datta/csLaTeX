@@ -1,11 +1,3 @@
----
-title: CONTRIBUTION
-aliases: CONTRIBUTION
-linter-yaml-title-alias: CONTRIBUTION
-date created: Monday, October 12th 2026, 12:22:57 am
-date modified: Wednesday, October 14th 2026, 3:27:53 am
----
-
 ## Contributing to csLaTeX
 
 Read the package guide and keep changes within that package’s purpose. Csmath handles shared mathematics and fonts, csthm handles theorems and proofs, codelines handles pseudocode lines, and csdeferproofs handles deferred proofs. Eudoxus is a separate mathematical framework.

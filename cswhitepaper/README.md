@@ -1,30 +1,20 @@
----
-title: README
-aliases: README
-linter-yaml-title-alias: README
-date created: Monday, October 12th 2026, 12:22:57 am
-date modified: Wednesday, October 14th 2026, 3:27:55 am
----
-
-<!-- @format -->
-
-## cswhitepaper 5.3
+# cswhitepaper 5.3
 
 A style for collaborative white papers and technical reports. It combines ruled theorem formatting, author notes, revision markers, and draft or final modes.
 
-### Requirements
+## Requirements
 
 - Works with `article` and `report` classes. Not designed for `book` or `beamer`.
 - Do not load `amsthm` or `thmtools`. The package contains its own `ntheorem` setup.
 - Loads `babel` without language options. Choose document languages through the class options or load `babel` explicitly before `cswhitepaper`.
 
-### Usage
+## Usage
 
 ```latex
 \usepackage[options]{cswhitepaper}
 ```
 
-### Minimal Example
+## Minimal Example
 
 ```latex
 \documentclass{article}
@@ -49,25 +39,25 @@ A style for collaborative white papers and technical reports. It combines ruled 
 \end{document}
 ```
 
-### Options
+## Options
 
 | Option                   | Effect                                                                                                                                   |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `draft` or `draft=true`  | Enables notes, revision highlights, and margin markers, including markers for unresolved references.                                     |
 | `final` or `draft=false` | Uses the default final form. The package prints `\added` and `\changed` as ordinary text and hides deletions, notes, and margin markers. |
 
-### API
+## API
 
-#### Global configuration
+### Global configuration
 
 - `\documentaccentcolor{color}`: sets the primary accent color used for ruled lines, section headings, theorem decorations, and hyperref links. Call once in the preamble. Accepts any color name known to `xcolor`. Default: `SteelBlue4`.
 
-#### Sectioning
+### Sectioning
 
 - `\parhead{text}`: bold inline heading with automatic trailing period. Use in place of `\paragraph` for named steps, cases, or subsections that do not warrant a numbered heading.
 - `\subparhead{text}`: small-caps inline heading with automatic trailing period. Use for finer-grained structure below `\parhead`.
 
-#### Annotation commands
+### Annotation commands
 
 General annotations:
 
@@ -96,7 +86,7 @@ Per-author markers:
 \matteo{Agreed, I will handle it.}
 ```
 
-### Theorem Environments
+## Theorem Environments
 
 `cswhitepaper` provides a complete theorem suite with ruled aesthetics controlled by `\documentaccentcolor`:
 
@@ -112,17 +102,17 @@ All environments are numbered per section, accept optional titles, and are regis
 
 `\setqedsymbol{symbol}` changes the proof-end symbol, and `\settheoremendsymbol{symbol}` changes theorem-end markers where those markers are used. The capitalized forms remain available as compatibility aliases.
 
-### Caveats
+## Caveats
 
 - The `final` option suppresses annotations entirely: it does not warn about unfilled `\missing{}` or unresolved `\todo{}` calls. Run a `draft` build and search the PDF for annotation markers before switching to `final`.
 - `\newguymarker` defines a new command at call time. If two authors call it with the same command name, the second definition silently overwrites the first. Use distinct command names per author.
 - Do not load `amsthm` or `thmtools` before or after this package.
 - Revision tracking commands (`\added`, `\changed`, `\removed`) render in `draft` mode only. In `final` mode, `\added` and `\changed` render their argument as plain text; `\removed` renders nothing. This means `\removed{text}` actually removes the text from the final output, which is intentional but requires care: do not use `\removed` for text you might want to keep.
 
-### License
+## License
 
 LaTeX Project Public License v1.3c.
 
-### Author
+## Author
 
 Agni Datta: [agni-datta/csLaTeX](https://github.com/agni-datta/csLaTeX)

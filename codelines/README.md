@@ -1,14 +1,4 @@
----
-title: README
-aliases: README
-linter-yaml-title-alias: README
-date created: Monday, October 12th 2026, 12:22:57 am
-date modified: Wednesday, October 14th 2026, 3:27:55 am
----
-
-<!-- @format -->
-
-## codelines 2.2.0
+# codelines 2.2.0
 
 Ordinary LaTeX pseudocode, with numbered `\item` lines, ten nesting levels, and optional references. Author: Agni Datta. License: LPPL v1.3c. Requires LaTeX 2022-06-01 or later.
 
@@ -27,7 +17,7 @@ See line~\ref{line:update}.
 
 This prints logical lines 1, 2, 3, 4. A subsequent block continues at 5. The environment is not a float and introduces no caption machinery or specialized pseudocode language.
 
-### Configuration
+## Configuration
 
 Use package options or locally scoped `\CodelinesSetup{keys}`. Repeated options follow ordinary sequential key-setting semantics. Unknown keys and invalid choices give errors. Dimension controls accept TeX dimensions; width, separation and indentation must be nonnegative.
 
@@ -68,7 +58,7 @@ Size names are `normal`, `tiny`, `scriptsize`, `footnotesize`, `small`, `normals
  \codecomment{A local variation.}}
 ```
 
-### Comments and typography scope
+## Comments and typography scope
 
 `\codecomment{Explanation}` prints **two text asterisks followed by a space and the explanation**, all italic grey at the surrounding size. It works within a sentence, after inline mathematics, inside a box, and in nested or wrapped lines. It does not call `\item`. Mathematical material in the argument retains its normal math fonts. Face, size and color changes are grouped and do not leak.
 
@@ -83,7 +73,7 @@ Body settings are local to a codelines environment. These commands control line 
 
 The public length registers `\codelineslinenrsymbolwidth`, `\codelineslinenrwidth`, `\codelineslinenrsep`, `\codelinescurrentboxwidth`, `\codelinesextraboxwidth` remain. The first two describe measured/reserved number geometry; the last two describe the local box, with extra width now zero.
 
-### Numbering, nesting and width
+## Numbering, nesting and width
 
 - `\begin{codelines}[n]` and `\codelinessetlinenr{n}` set the **next** logical number to n. Arguments are TeX integer expressions with nonnegative results (including counter values).
 - `\codelinesresetlinenr` selects the configured `start`, normally 1. Use `start=0` to reproduce historical zero-based starts/resets. A runtime `\CodelinesSetup{start=n}` changes the reset value; call the reset command to restart the current sequence.
@@ -94,7 +84,7 @@ The public length registers `\codelineslinenrsymbolwidth`, `\codelineslinenrwidt
 
 Padding affects labels only; a visual `0007` has reference value `7`. Digit count is a minimum, never a truncation limit. Its zero-glyph width is reserved even with `number-padding=false`; actual wider labels can enlarge that column. Auto width measures number labels and records one maximum width per outer block in the ordinary auxiliary file. It does not capture or re-typeset the algorithm. Rerun after a number grows beyond the prior estimate; on the first pass the right-aligned label may extend left of its reserved column, but is not clipped. With `\nofiles`, choose sufficient `number-digits` or `number-width` explicitly. Changes to block order or typography can require another run.
 
-### References and hyperlinks
+## References and hyperlinks
 
 Ordinary `\label`/`\ref` needs no reference package. Load hyperref for links. Number resets do not reset destination identity: a private, never-reset reference counter supplies distinct `csCodeLine` destinations and comparison identities. Its printed representation is frozen to the logical line number. Spaced identities prevent false automatic range compression across resets; explicit range commands remain available. This also prevents cleveref from collapsing two different lines that both print as 1. No manual prefix is needed for uniqueness. Recompile references after upgrading; documents using external references to old anchor names should both be rebuilt.
 
@@ -144,7 +134,7 @@ Cleveref and zref-clever can coexist. Zref-clever currently mirrors ordinary lab
 
 Reference packages may precede or follow codelines in the preamble. Obey their own load-order rules (hyperref before cleveref). Names are registered by package hooks; codelines never loads cleveref or zref after document start. Csextras can select both providers with `references=both`.
 
-### Layout helpers
+## Layout helpers
 
 - `\codelinesbox{width}{content}` is a top-aligned parbox using its **local width**, including inside nested lists, minipages and two-column pages. Use `\linewidth` for the currently available line.
 - `\codelinesrightalign{content}` and `\codelinescenteralign{content}` add horizontal fill within that line; their content is grouped. With `align-style=annotation`, right-aligned content is set as a small grey italic note between asterisks.
@@ -152,7 +142,7 @@ Reference packages may precede or follow codelines in the preamble. Obey their o
 
 Unbreakable formulas can still exceed a narrow line; supply mathematical break points or a wider layout. No overflow warning is suppressed. Place labels on the intended numbered item, before stepping a different equation/theorem counter.
 
-### Code figures
+## Code figures
 
 The `figures` option, as in `\usepackage[figures]{codelines}`, adds a framed `codebox` for pseudocode figures together with a few helpers. Without the option the package loads no box package and defines none of these commands.
 
@@ -163,7 +153,7 @@ The `figures` option, as in `\usepackage[figures]{codelines}`, adds a framed `co
 
 The commands are provided at the end of the preamble and only when the document has not defined them, so a preamble definition takes precedence. The option is valid only at load time.
 
-### Dependencies
+## Dependencies
 
 Codelines requires enumitem and xcolor. The `figures` option also loads varwidth and tcolorbox with its skins library. Load hyperref, cleveref or zref-clever separately when using their reference commands.
 
