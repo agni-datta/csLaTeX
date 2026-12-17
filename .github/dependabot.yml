@@ -1,0 +1,10 @@
+# One grouped pull request per ecosystem each month keeps CI runs rare.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github_actions:
+        patterns: ["*"]
