@@ -20,6 +20,6 @@ jobs:
     timeout-minutes: 20
     container: texlive/texlive:latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Compile the package tests
         run: sh scripts/run-tests.sh "$RUNNER_TEMP/tests"
