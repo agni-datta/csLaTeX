@@ -23,3 +23,17 @@ jobs:
       - uses: actions/checkout@v6
       - name: Compile the package tests
         run: sh scripts/run-tests.sh "$RUNNER_TEMP/tests"
+
+  lint:
+    # The house linter from csScripts checks the Python and Markdown files.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install cs
+        run: python -m pip install --quiet "csscripts @ git+https://github.com/agni-datta/csScripts@main"
+      - name: Lint
+        run: cs lint --only python markdown

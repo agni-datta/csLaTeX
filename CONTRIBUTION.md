@@ -1,4 +1,4 @@
-## Contributing to csLaTeX
+# Contributing to csLaTeX
 
 Read the package guide and keep changes within that package’s purpose. Csmath handles shared mathematics and fonts, csthm handles theorems and proofs, codelines handles pseudocode lines, and csdeferproofs handles deferred proofs. Eudoxus is a separate mathematical framework.
 
