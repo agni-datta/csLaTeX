@@ -2,9 +2,9 @@
 
 Explicit optional features for mathematical and TCS documents. Requires LaTeX 2022-06-01 or later. Supports pdfLaTeX and LuaLaTeX; XeLaTeX is rejected. Optional dependencies can require a newer kernel.
 
-A blank `\usepackage{csextras}` loads only xcolor and supplies the historical
+A blank `\usepackage{csextras}` loads only xcolor and supplies an
 
-seven-color palette and `\SetExtraColor{name}{color}`. It selects no fonts,
+eight-color palette and `\SetExtraColor{name}{color}`. It selects no fonts,
 
 theorems, layout, citation backend, reference provider, index or algorithm.
 
@@ -138,8 +138,9 @@ changes hbadness/vbadness/hfuzz/vfuzz, equation numbering or section depths.
 
 ## Commands
 
-- Palette: accentcolor, bordercolor, figurecolor, backgroundcolor,
-  diagrambackground, diagramborder, draftcolor; SetExtraColor changes a named color.
+- Palette: accentcolor and bordercolor (375D8C), mutedcolor (4C566A), figurecolor
+  and diagramborder (2B6B62), backgroundcolor (EBEFF4), diagrambackground (8FBCBB)
+  and draftcolor (6959CD); SetExtraColor changes a named color.
 - Boxes: openproblemframe, questionbox, proofbox, diagramframe, figurebox;
   optional mdframed settings remain available. Defaults are unbroken boxes with
   square corners. Override `nobreak=false` for suitable multipage material.

@@ -4,7 +4,7 @@
 % Author: Agni Datta. https://github.com/agni-datta/csLaTeX
 % Maintained work, LPPL 1.3c.
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{csextras}[2026/11/27 v2.1.0 Explicit optional facilities for csLaTeX]
+\ProvidesPackage{csextras}[2026/12/24 v2.2.0 Explicit optional facilities for csLaTeX]
 \ExplSyntaxOn
 \msg_new:nnn {csextras} {configuration} {#1}
 \cs_new_protected:Npn \csExtrasError #1
@@ -344,13 +344,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \RequirePackage {xcolor}
-\providecolor {accentcolor} {RGB} {54,100,139}
-\providecolor {bordercolor} {RGB} {54,100,139}
-\providecolor {figurecolor} {RGB} {139,58,58}
-\providecolor {backgroundcolor} {RGB} {202,225,255}
-\providecolor {diagrambackground} {RGB} {180,205,205}
-\providecolor {diagramborder} {RGB} {83,134,139}
-\providecolor {draftcolor} {RGB} {139,62,47}
+\providecolor {accentcolor} {HTML} {375D8C}
+\providecolor {mutedcolor} {HTML} {4C566A}
+\providecolor {bordercolor} {HTML} {375D8C}
+\providecolor {figurecolor} {HTML} {2B6B62}
+\providecolor {backgroundcolor} {HTML} {EBEFF4}
+\providecolor {diagrambackground} {HTML} {8FBCBB}
+\providecolor {diagramborder} {HTML} {2B6B62}
+\providecolor {draftcolor} {HTML} {6959CD}
 \NewDocumentCommand \SetExtraColor {mm}
 {
     \colorlet {#1} {#2}
@@ -689,7 +690,7 @@
         }
         \RenewDocumentCommand \Affilfont {}
         {
-            \normalfont \small \sffamily \color {accentcolor!70}
+            \normalfont \small \sffamily \color {mutedcolor}
         }
         \pretitle
         {
@@ -708,7 +709,7 @@
         \preauthor
         {
             \begin {flushleft}
-            \normalfont \Large \sffamily \color {accentcolor!60}
+            \normalfont \Large \sffamily \color {accentcolor}
         }
         \postauthor
         {
@@ -1052,7 +1053,7 @@
         }
         \RenewDocumentCommand \LettrineTextFont {}
         {
-            \scshape \color {accentcolor!70}
+            \scshape \color {mutedcolor}
         }
         \NewDocumentCommand \dropcap {mm}
         {
@@ -1510,7 +1511,7 @@
         basicstyle = \small \ttfamily ,
         breaklines = true,
         breakatwhitespace = true,
-        commentstyle = \color {accentcolor!60}
+        commentstyle = \color {mutedcolor}
         \itshape ,
         keywordstyle = \color {accentcolor}
         \bfseries ,
