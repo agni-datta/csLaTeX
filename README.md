@@ -15,7 +15,7 @@ The papers carry copies of these files. So change a package here, bump its versi
 | [csextras](csextras/README.md)              | 2.1.0   | Optional tables, diagrams, lists, bibliography and other utilities.  |
 | [cslecture](cslecture/README.md)            | 4.0.2   | Individual lectures, course books and scribe notes.                  |
 | [cspresentation](cspresentations/README.md) | 4.1.1   | Flat Nord Beamer themes with sans-serif text and mathematics.        |
-| [csresume](csresume/README.md)              | 5.15.0  | Academic CVs and résumés.                                            |
+| [csresume](csresume/README.md)              | 5.16.0  | Academic CVs and résumés.                                            |
 | [csthesis](csthesis/README.md)              | 1.1.0   | Classic and Nord thesis layouts with title pages and contents.       |
 | [csthm](csthm/README.md)                    | 4.2.3   | Theorem and proof environments.                                      |
 | [cswhitepaper](cswhitepaper/README.md)      | 5.3     | Technical reports and author annotations.                            |

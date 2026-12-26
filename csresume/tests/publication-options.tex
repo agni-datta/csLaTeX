@@ -1,0 +1,37 @@
+\documentclass[british,a4paper,11pt]{article}
+% Tint circles, a smaller gap, the AI star and labelled links of known hosts.
+\usepackage[theme=nord,badges=tint,publication-gap=0.25\baselineskip]{csresume}
+\addbibresource{csresume/tests/publication-options.bib}
+\cvpublicationcategory{examplecrypto}{nord8}{hexagon-paper}
+\cvpublicationcategory{exampleproofs}{nord14}{plain-url}
+\cvpublicationhost{papers.example.org}{Example}
+
+\ExplSyntaxOn
+\msg_new:nnn {csresume-test}{value}{Expected~#1~to~equal~#2.}
+\cs_new_protected:Npn \__csresume_test_colour:nn #1#2
+{
+  \extractcolorspec{#1}\l_tmpa_tl
+  \extractcolorspec{#2}\l_tmpb_tl
+  \tl_if_eq:NNF \l_tmpa_tl \l_tmpb_tl
+  {\msg_error:nnnn {csresume-test}{value}{#1}{#2}}
+}
+\dim_compare:nNnF {\bibitemsep} = {0.25\baselineskip}
+{\msg_error:nnnn {csresume-test}{value}{bibitemsep}{the~chosen~gap}}
+\group_begin:
+\__csresume_bib_badge_colours:n {nord8}
+\__csresume_test_colour:nn {csresumeBadgeFill}{nord8!28}
+\__csresume_test_colour:nn {csresumeBadgeText}{nord8!45!nord0}
+\group_end:
+% The circle colours stay local, so the digit colour of the theme returns.
+\__csresume_test_colour:nn {csresumeBadgeText}{nord0}
+\__csresume_test_colour:nn {csresumeStar}{nord11}
+\ExplSyntaxOff
+
+\begin{document}
+\begin{cvsection}{Publications}
+  A star \cvailegend\ marks papers with help from AI, and
+  \cvauthorshiplegend\ marks randomised author order.
+  \nocite{*}
+  \cvpublicationgroup{unpublished}{Preprints}
+\end{cvsection}
+\end{document}

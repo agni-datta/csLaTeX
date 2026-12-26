@@ -11,7 +11,7 @@ status=0
 for test in "$root"/*/tests/*.tex; do
 	name=$(basename "$test" .tex)
 	folder=$(dirname "$test")
-	if (cd "$folder" && TEXINPUTS="$paths" latexmk -r "$root/latexmkrc" -pdf -quiet \
+	if (cd "$folder" && TEXINPUTS="$paths" BIBINPUTS="$root:" latexmk -r "$root/latexmkrc" -pdf -quiet \
 		-outdir="$out/$name" "$name.tex" >"$out/$name.log" 2>&1); then
 		echo "ok    ${test#"$root"/}"
 	else
