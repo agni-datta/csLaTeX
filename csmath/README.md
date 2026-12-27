@@ -1,6 +1,6 @@
 # csmath
 
-A mathematical foundation with explicit font selection, theorem integration through `csthm`, and optional manuscript utilities. Author: Agni Datta. License: LPPL v1.3c. Version 1.3.3.
+A mathematical foundation with explicit font selection, theorem integration through `csthm`, and optional manuscript utilities. Author: Agni Datta. License: LPPL v1.3c. Version 1.3.4.
 
 Requires LaTeX 2022-06-01 or newer, pdfLaTeX or LuaLaTeX, and `csthm` 4.2.1 or newer. Distribute **both** `csmath.sty` and `csthm.sty`. XeLaTeX is not supported. Documents select their own languages.
 

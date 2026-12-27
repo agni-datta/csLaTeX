@@ -4,7 +4,7 @@
 % Author: Agni Datta | https://github.com/agni-datta/csLaTeX
 % License: LaTeX Project Public License v1.3c
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{csmath}[2026/12/12 v1.3.3 Mathematical foundation and document utilities]
+\ProvidesPackage{csmath}[2026/12/27 v1.3.4 Mathematical foundation and document utilities]
 \makeatletter
 \ExplSyntaxOn
 
@@ -3140,69 +3140,41 @@
         }{.5em}{\csMathPunctuate}
         \titlespacing*{\subsubsection}{0pt}{3.25ex plus 1ex minus .2ex}{1em}
 
-        % The article title block is compact: a large bold title, the authors in
-        % small capitals at small size, affiliations and date at footnote size,
-        % with grouped \centering instead of center environments, so no list
-        % separation pads the block. \authorfont and \institutefont still apply.
-        \def \csMathAuthorFont
-        {%
-            \small \scshape
-        }
-        \def \csMathInstituteFont
-        {%
-            \footnotesize \normalfont
-        }
-        \setlength{\droptitle}{-1.5em}
-        \setlength{\affilsep}{0.3em}
         \pretitle
         {%
-            \begingroup
-            \centering
-            \csMathTitleFont \bfseries \large
+            \begin{center}%
+            \csMathTitleFont \bfseries \Large
         }
         \posttitle
         {%
             \par
-            \ifx \csMathSubtitle \@empty
-            \else
-                {%
-                    \normalsize \csMathSubtitleFont \csMathSubtitle\par
-                }%
-            \fi
-            \endgroup
-            \vskip 0.9em\relax
+            {%
+                \large \csMathSubtitleFont \csMathSubtitle\par
+            }%
+            \end{center}%
         }
         \preauthor
         {%
-            \begingroup
-            \centering
+            \begin{center}%
             \csMathAuthorFont
         }
         \postauthor
         {%
             \par
-            \ifx \csMathInstitute \@empty
-            \else
-                {%
-                    \csMathInstituteFont \csMathInstitute\par
-                }%
-            \fi
-            \endgroup
-            \vskip 0.5em\relax
+            {%
+                \csMathInstituteFont \csMathInstitute\par
+            }%
+            \end{center}%
         }
         \predate
         {%
-            \begingroup
-            \centering
-            \footnotesize \csMathDateFont
+            \begin{center}%
+            \small \csMathDateFont
         }
-        % titling adds 1.5em after the date block; the negative skip leaves
-        % about 0.6em between the date and the abstract.
         \postdate
         {%
             \par
-            \endgroup
-            \vskip -0.9em\relax
+            \end{center}%
         }
         \RenewExpandableDocumentCommand{\Authfont}{}{\csMathAuthorFont}
         \RenewExpandableDocumentCommand{\Affilfont}{}{\csMathInstituteFont}
