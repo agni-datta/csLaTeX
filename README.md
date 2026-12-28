@@ -17,7 +17,7 @@ The papers carry copies of these files. So change a package here, bump its versi
 | [cspresentation](cspresentations/README.md) | 4.1.1   | Flat Nord Beamer themes with sans-serif text and mathematics.        |
 | [csresume](csresume/README.md)              | 5.16.0  | Academic CVs and résumés.                                            |
 | [csthesis](csthesis/README.md)              | 1.1.0   | Classic and Nord thesis layouts with title pages and contents.       |
-| [csthm](csthm/README.md)                    | 4.2.4   | Theorem and proof environments.                                      |
+| [csthm](csthm/README.md)                    | 4.2.5   | Theorem and proof environments.                                      |
 | [cswhitepaper](cswhitepaper/README.md)      | 5.3     | Technical reports and author annotations.                            |
 | [eudoxus](eudoxus/README.md)                | 2.1.0   | An independent pdfLaTeX mathematics framework.                       |
 | [llncscrypto](llncscrypto/README.md)        | 4.2.0   | Extensions for Springer LNCS papers.                                 |

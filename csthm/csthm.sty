@@ -6,7 +6,7 @@
 % License : LPPL v1.3c
 
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{csthm}[2026/12/28 v4.2.4 Theorem environment suite for theoretical computer science]
+\ProvidesPackage{csthm}[2026/12/28 v4.2.5 Theorem environment suite for theoretical computer science]
 
 \makeatletter
 \ExplSyntaxOn
@@ -475,7 +475,10 @@
         \if@newlist \@noitemerr \fi
         \ifhmode
             \ifdim \lastskip >\z@ \unskip \fi
-            #1\unskip\par
+            % An empty list means that a display has just ended. We then leave the
+            % mark to ntheorem, which sets it on the last line of the display.
+            \int_compare:nNnF {\lastnodetype} = {-1} {#1}
+            \unskip\par
         \fi
         \if@noparlist \else
             \ifdim \lastskip >\z@

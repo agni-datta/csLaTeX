@@ -1,4 +1,4 @@
-# csthm 4.2.4
+# csthm 4.2.5
 
 Standalone theorem environments for theoretical computer science, built on `ntheorem`. Requires LaTeX **2022-06-01** or later. Supports pdfLaTeX, LuaLaTeX and XeLaTeX.
 
@@ -92,7 +92,7 @@ Each of these accepts an optional title and has an unnumbered `*` variant, for e
 | `\settheoremendsymbol{content}`, `\SetTheoremEndSymbol{content}` | Replace the theorem end symbol globally.                                         |
 | `\NoEndMark`                                                     | Suppress the current environment’s final mark (provided by `ntheorem`).          |
 
-Accent changes can occur in the preamble or between environments and affect subsequent default marks. They do **not** recolor ruled frames, headers, or the fixed `fancy` palette. A replacement symbol controls its own color unless it explicitly uses a colored command. `fancy` still omits theorem end marks after global symbol customization; an explicit family `end-symbol` enables them. The `ntheorem` proof controls, including `\qed`, remain available; compile three times when checking marks after displays or lists.
+Accent changes can occur in the preamble or between environments and affect subsequent default marks. They do **not** recolor ruled frames, headers, or the fixed `fancy` palette. A replacement symbol controls its own color unless it explicitly uses a colored command. `fancy` still omits theorem end marks after global symbol customization; an explicit family `end-symbol` enables them. The `ntheorem` proof controls, including `\qed`, remain available; compile three times when checking marks after displays or lists. A proof that ends with a display carries its mark on the last line of the display; versions before 4.2.5 set it alone on the following line.
 
 ## References and package order
 
