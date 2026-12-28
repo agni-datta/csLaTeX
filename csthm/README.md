@@ -1,4 +1,4 @@
-# csthm 4.2.3
+# csthm 4.2.4
 
 Standalone theorem environments for theoretical computer science, built on `ntheorem`. Requires LaTeX **2022-06-01** or later. Supports pdfLaTeX, LuaLaTeX and XeLaTeX.
 
@@ -48,7 +48,7 @@ By default, all 45 environment types have **independent counters**: a theorem an
 | `fancy`     | Colored sans-serif headers; roman bodies except sans-serif highlights.             | Colored left bars and tinted backgrounds; no theorem end marks.                                    |
 | `oldschool` | Small-caps headers and roman bodies; highlights use sans-serif headers and bodies. | Unframed; definition, remark, and highlight families have end marks, theorem-like families do not. |
 
-The fixed `fancy` header palette is `SeaGreen4` (theorems), `RoyalBlue2` (definitions), `Aquamarine4` (remarks), and `DeepPink4` (highlights). All fancy bars use `DeepPink4`; backgrounds use `DeepPink4!5`. Optional titles are printed in normal font. Proof QED marks are available in every configuration.
+The `fancy` palette is `SeaGreen4` (theorems), `RoyalBlue2` (definitions), `SpringGreen4` (remarks), and `IndianRed4` (highlights). Each family draws its header, its left bar and its `!5` background tint in its own colour, held in `csThmTheoremColor`, `csThmDefinitionColor`, `csThmRemarkColor` and `csThmHighlightColor`; a `\colorlet` of these names in the preamble recolours a family. Versions before 4.2.4 gave every frame the colour of the highlight family. Optional titles are printed in normal font. Proof QED marks are available in every configuration.
 
 ## Complete environment API
 
@@ -174,7 +174,7 @@ Preamble typography can also be changed without redeclaring environments:
 \CsthmSetupFamily{remark}{end-symbol={}}
 ```
 
-The four settings are `head-font`, `body-font`, `start-symbol`, and `end-symbol`. Font values accept raw switches or `normal`, `roman`, `bold`, `boldsans`, `italic`, `italics`, `sans`, `smallcaps`; each heading starts from `\normalfont`, so a heading font never inherits the body font of its environment. An empty symbol disables it. These are group settings, not individual-environment overrides. `\CsthmSetupFamily` is preamble-only and requires a selected theorem style. Start marks precede the heading, in its font, with a nonbreaking space. Optional titles retain the existing normal-font rendering. Fancy colors remain fixed unless an explicit custom header font overrides its color.
+The four settings are `head-font`, `body-font`, `start-symbol`, and `end-symbol`. Font values accept raw switches or `normal`, `roman`, `bold`, `boldsans`, `italic`, `italics`, `sans`, `smallcaps`; each heading starts from `\normalfont`, so a heading font never inherits the body font of its environment. An empty symbol disables it. These are group settings, not individual-environment overrides. `\CsthmSetupFamily` is preamble-only and requires a selected theorem style. Start marks precede the heading, in its font, with a nonbreaking space. Optional titles retain the existing normal-font rendering. Fancy colors follow the four `csThm…Color` names, and an explicit custom header font that sets its own color overrides the header alone.
 
 `\CsthmStartMark` renders a diamond; `\SetTheoremStartSymbol{content}` replaces it. It is used by the legacy book definition group, or when explicitly selected. Existing end/QED setters and `\NoEndMark` remain available. `\CsthmConfiguration{key}` expands to the resolved `style`, `numberwithin`, `cleveref`, `counters`, `families`, `starred`, or `appearance` value for integration checks (unknown query keys return empty).
 
